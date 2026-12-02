@@ -1,0 +1,273 @@
+{
+  "name": "Midnight94 2.0",
+  "target": {
+    "open_field": "0.35",
+    "base": 53,
+    "loader": "N2",
+    "op_1_field_os": "1.7.3+0",
+    "upstream_commit": "25caaab406da7d3ea96a781cd769f8badddcbb86",
+    "base_bytes": 427365,
+    "base_sha256": "a53ce279dabf4192c9c43c349ea606af22a344b4861c8e5dc7f0ad0f1ad6a22b",
+    "base_bundled": false
+  },
+  "packs": [
+    {
+      "id": "bark",
+      "version": 16,
+      "bytes": 83046,
+      "sha256": "14d226d5eef705a1c9f28d8030fb5396057fc6cac14d3c58a9dd25b836bdb08f",
+      "path": "packs/bark.pack",
+      "install": "user/pk/bark.pack",
+      "source": "source/main/src/bark",
+      "kind": "synth"
+    },
+    {
+      "id": "fret",
+      "version": 12,
+      "bytes": 66488,
+      "sha256": "a4aa1f5098b1fbdab97b9a535093b1c596a64b006f458859cfd4f88fccb42bd0",
+      "path": "packs/fret.pack",
+      "install": "user/pk/fret.pack",
+      "source": "source/main/src/fret",
+      "kind": "synth"
+    },
+    {
+      "id": "optic",
+      "version": 19,
+      "bytes": 165448,
+      "sha256": "258f442001ceb092bf3d746d889174b7de58bc47ef1c77de68b70c025c456d78",
+      "path": "packs/optic.pack",
+      "install": "user/pk/optic.pack",
+      "source": "source/optic",
+      "kind": "synth"
+    },
+    {
+      "id": "organ",
+      "version": 7,
+      "bytes": 161898,
+      "sha256": "4db08b447cb5175d7d5efef4d147fed7a22d154e77817729e5336da5fa874ec6",
+      "path": "packs/organ.pack",
+      "install": "user/pk/organ.pack",
+      "source": "source/main/src/organ",
+      "kind": "synth"
+    },
+    {
+      "id": "plonk",
+      "version": 11,
+      "bytes": 60425,
+      "sha256": "fe06052389acc5b7badeb9bac80579a532b50b1450da9967067089a61bce5f11",
+      "path": "packs/plonk.pack",
+      "install": "user/pk/plonk.pack",
+      "source": "source/main/src/plonk",
+      "kind": "synth"
+    },
+    {
+      "id": "sid",
+      "version": 11,
+      "bytes": 46389,
+      "sha256": "07c1f9d9b23483fff0a62bf8dc6117b30fb7867e823c79856f12d761610ec174",
+      "path": "packs/sid.pack",
+      "install": "user/pk/sid.pack",
+      "source": "source/main/src/sid",
+      "kind": "synth"
+    },
+    {
+      "id": "virus",
+      "version": 10,
+      "bytes": 27858,
+      "sha256": "500245d8322da78f2f14de46b72f0ea4573622dfd4ede6a1fca13fc83774da38",
+      "path": "packs/virus.pack",
+      "install": "user/pk/virus.pack",
+      "source": "source/virus",
+      "kind": "synth"
+    },
+    {
+      "id": "wave",
+      "version": 23,
+      "bytes": 195795,
+      "sha256": "4d08b1a277df90885091b78b6abdd061121768f79bba547151829202c2f73ddb",
+      "path": "packs/wave.pack",
+      "install": "user/pk/wave.pack",
+      "source": "source/ui/src/wave",
+      "kind": "synth"
+    },
+    {
+      "id": "ampig",
+      "version": 16,
+      "bytes": 159202,
+      "sha256": "797ed9ecdcdb52b4c2a9a17c5752161018d78ff31c8f31b6898c32a40928c2a9",
+      "path": "packs/ampig.pack",
+      "install": "user/pk/ampig.pack",
+      "source": "source/main/extra/ampig",
+      "kind": "effect"
+    },
+    {
+      "id": "cube",
+      "version": 9,
+      "bytes": 18714,
+      "sha256": "f0917b1ba9bc586fc255f93f24d59eef30e990bf1b4c6352546ea842e49597b6",
+      "path": "packs/cube.pack",
+      "install": "user/pk/cube.pack",
+      "source": "source/main/src/cube",
+      "kind": "effect"
+    },
+    {
+      "id": "orbit",
+      "version": 9,
+      "bytes": 24600,
+      "sha256": "6847e49229af157e09e25fefb327b7ea9df1273574c5074e7e902ce5811ad2bf",
+      "path": "packs/orbit.pack",
+      "install": "user/pk/orbit.pack",
+      "source": "source/ui/src/orbit",
+      "kind": "effect"
+    },
+    {
+      "id": "pong",
+      "version": 18,
+      "bytes": 148298,
+      "sha256": "c2f8150760cb72f586cfbc44e245b0335d89c5392ad9e1251ac852778a82d46a",
+      "path": "packs/pong.pack",
+      "install": "user/pk/pong.pack",
+      "source": "source/pong",
+      "kind": "effect"
+    },
+    {
+      "id": "skatter",
+      "version": 11,
+      "bytes": 151915,
+      "sha256": "de78fbe3ab43dcba63c4388cb24a9b71b6208d52787fbda814adfa46d0b06c28",
+      "path": "packs/skatter.pack",
+      "install": "user/pk/skatter.pack",
+      "source": "source/main/src/skatter",
+      "kind": "effect"
+    },
+    {
+      "id": "split",
+      "version": 9,
+      "bytes": 60241,
+      "sha256": "627a65831f4ba138d1c05b3e9dee7fb3e18135a12e100e8c4f8ff35a528c798f",
+      "path": "packs/split.pack",
+      "install": "user/pk/split.pack",
+      "source": "source/main/src/split",
+      "kind": "effect"
+    },
+    {
+      "id": "squash",
+      "version": 9,
+      "bytes": 63293,
+      "sha256": "4825dd8962895387c222da3a0646c1f1cf59bf76d1ab0c8cd780d314604025af",
+      "path": "packs/squash.pack",
+      "install": "user/pk/squash.pack",
+      "source": "source/main/extra/squash",
+      "kind": "effect"
+    },
+    {
+      "id": "syrup",
+      "version": 12,
+      "bytes": 230823,
+      "sha256": "ce27ef00d07e62d32bf837fbeda1b9ade8b04ce9749c0e51a3b45ff6ec8f9a85",
+      "path": "packs/syrup.pack",
+      "install": "user/pk/syrup.pack",
+      "source": "source/main/src/syrup",
+      "kind": "effect"
+    }
+  ],
+  "companions": [
+    {
+      "path": "companions/wave-banks/Late Night Tenor.wav",
+      "install": "user/pf/wave-banks/Late Night Tenor.wav",
+      "bytes": 32812,
+      "sha256": "64d2b7eb1dc26b222b929b21a0a302c0bfe3a4552b63a3eaaf0017c6726450a1"
+    },
+    {
+      "path": "companions/wave-banks/Plastic Alto.wav",
+      "install": "user/pf/wave-banks/Plastic Alto.wav",
+      "bytes": 32812,
+      "sha256": "42125cf13b86045596bea661040a81ca94f45769a51dd73db4e5e4d4ea106a60"
+    },
+    {
+      "path": "companions/wave-banks/Cup Mute.wav",
+      "install": "user/pf/wave-banks/Cup Mute.wav",
+      "bytes": 32812,
+      "sha256": "b070407debc5de2535c514af23f70eda91c0b3ca6c3cc9434c3a0a8bfd6181e7"
+    },
+    {
+      "path": "companions/wave-banks/Bottle Mouth.wav",
+      "install": "user/pf/wave-banks/Bottle Mouth.wav",
+      "bytes": 32812,
+      "sha256": "840cf07147d322e6730bb9021c930414afe250e751c1d824d3cb177086938513"
+    },
+    {
+      "path": "companions/wave-banks/Tape Choir.wav",
+      "install": "user/pf/wave-banks/Tape Choir.wav",
+      "bytes": 32812,
+      "sha256": "6695217ac0938ea9eb82b0160d771e6dce98eab5e91216d482d2c76a5900238e"
+    },
+    {
+      "path": "companions/wave-banks/Bowed Cymbal.wav",
+      "install": "user/pf/wave-banks/Bowed Cymbal.wav",
+      "bytes": 32812,
+      "sha256": "6e0b7f1c8e43f8d9b7cc6a7b4cab08e302af73642a4af72dd6bfcc7843735782"
+    },
+    {
+      "path": "companions/wave-banks/AM Ghost.wav",
+      "install": "user/pf/wave-banks/AM Ghost.wav",
+      "bytes": 32812,
+      "sha256": "a70b9e63189c0ad9ffa3bf0e87da3ca1df3fbc0e62e5b21be86325bd0c77cfb3"
+    },
+    {
+      "path": "companions/wave-banks/Rubber Teeth.wav",
+      "install": "user/pf/wave-banks/Rubber Teeth.wav",
+      "bytes": 32812,
+      "sha256": "8dd0d05b2df865af9b96441f17813ce8b7728796cc5f93aaba01acec97e673fc"
+    },
+    {
+      "path": "companions/optic-3/C5 Grand Single.sfz",
+      "install": "user/pf/optic-3/C5 Grand Single.sfz",
+      "bytes": 3292,
+      "sha256": "9d68f2b0a816091fe4605c7ae6c2539baddb3c4456efe2c87cfdf3ee3d608858"
+    },
+    {
+      "path": "companions/optic-3/C5 Grand Single.wav",
+      "install": "user/pf/optic-3/C5 Grand Single.wav",
+      "bytes": 11366444,
+      "sha256": "0547974225617adfa88c02f88bac6a622bd83529b71b2bfbd820188d2df21f4f"
+    },
+    {
+      "path": "companions/optic-3/Felt Upright.sfz",
+      "install": "user/pf/optic-3/Felt Upright.sfz",
+      "bytes": 4842,
+      "sha256": "75028e6f442a40599f931d2577b86712ebc03c514a0fc8e94144b661f671cfdc"
+    },
+    {
+      "path": "companions/optic-3/Felt Upright.wav",
+      "install": "user/pf/optic-3/Felt Upright.wav",
+      "bytes": 11957480,
+      "sha256": "cb77da1daa7d2b243ca162bd783a22177aba67cf83cb8553aab92ef434d7ba7f"
+    },
+    {
+      "path": "companions/optic-3/Spanish Nylon.sfz",
+      "install": "user/pf/optic-3/Spanish Nylon.sfz",
+      "bytes": 1476,
+      "sha256": "35c37ad9553373db52745610329363dc5f684d49d0234b66c209388c6bc82452"
+    },
+    {
+      "path": "companions/optic-3/Spanish Nylon.wav",
+      "install": "user/pf/optic-3/Spanish Nylon.wav",
+      "bytes": 2419468,
+      "sha256": "d340b2e3efadec2f249a40a01136885ac1e45d5af7102b1ac26debe5f52551f4"
+    },
+    {
+      "path": "companions/optic-3/Wurlitzer EP200.sfz",
+      "install": "user/pf/optic-3/Wurlitzer EP200.sfz",
+      "bytes": 2591,
+      "sha256": "9f214833b250b955920b5ab43887aec3f319070904ccf7c85857c0499a467760"
+    },
+    {
+      "path": "companions/optic-3/Wurlitzer EP200.wav",
+      "install": "user/pf/optic-3/Wurlitzer EP200.wav",
+      "bytes": 2857100,
+      "sha256": "723b7f2c4ac9b06c93e7d2a306280597ceb3330fad45d70d4841f5de4a8160e9"
+    }
+  ]
+}
