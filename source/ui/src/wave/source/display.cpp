@@ -6,6 +6,7 @@
 #include "../../common/sample_shelf.hpp"
 #include "../../common/bounded_name.hpp"
 #include "../../common/kept_drive.hpp"
+#include "../../common/numeric.hpp"
 
 extern "C" int ppg_v2_read_fast_q30(unsigned, unsigned, unsigned, unsigned, unsigned);
 extern "C" const Op1fCard op1f_card_wave OP1F_NAMED("op1f_card_wave");
@@ -25,6 +26,7 @@ constexpr char banks[8][7] = {"hollow","glass","metal","reed","choir","pulse","o
 constexpr u32 motion_of[] = {0,0,1,0,2};
 constexpr int motion_preset[] = {0,2,4};
 constexpr const char* motion_names[] = {"fall","rise","cycle"};
+constexpr const char* motion_choices[] = {"Fall","Rise","Cycle"};
 constexpr char value_ids[4][12] = {"ppgText4","ppgText5","ppgText6","ppgText7"};
 constexpr char label_ids[4][12] = {"ppgText0","ppgText1","ppgText2","ppgText3"};
 static void* document;
@@ -47,6 +49,10 @@ static void* browser;
 static bool prior_shift;
 static bool motion_notice;
 static unsigned motion_until;
+static void* motion_card;
+static void* motion_icons[3];
+static bool motion_title_bound, motion_card_visible;
+static int motion_choice_bound=-1;
 static volatile bool picker_up;
 static bool picker;
 static unsigned pick;
@@ -66,6 +72,67 @@ static field_ui::PanelTurns turns;
 static field_ui::KeptDrive drive("wave_drive");
 
 struct Point { int x,y; };
+
+bool update_motion_card(bool show, unsigned motion) {
+    if (show && motion_card) {
+        if (!motion_title_bound) {
+            motion_title_bound=op1f_text_set(document,"smTitle","Sweep Motion",165,OP1F_CENTRE) &&
+                               op1f_text_width(document,"smTitle")>0;
+        }
+        if (motion_title_bound && motion_choice_bound!=int(motion)) {
+            if (op1f_text_set(document,"smChoice",motion_choices[motion],165,OP1F_CENTRE) &&
+                op1f_text_width(document,"smChoice")>0) {
+                for (unsigned i=0;i<3;++i) field_ui::show(motion_icons[i],i==motion);
+                motion_choice_bound=int(motion);
+            } else {
+                motion_choice_bound=-1;
+            }
+        }
+    }
+    const bool visible=show && motion_title_bound && motion_choice_bound==int(motion);
+    if (visible!=motion_card_visible) {
+        field_ui::show(motion_card,visible);
+        motion_card_visible=visible;
+    }
+    return visible;
+}
+
+// The canvas is drawn over the SVG. Paint only the parts of each live trace
+// outside the card, with room for the widest (three-pixel) stroke.
+bool paint_outside_edge(void* canvas, Point& a, Point& b, bool x_axis, int edge,
+                        bool low, int width, u32 color) {
+    const int u=x_axis?a.x:a.y, v=x_axis?b.x:b.y;
+    const bool a_out=low?u<=edge:u>=edge, b_out=low?v<=edge:v>=edge;
+    if (a_out && b_out) {
+        op1f_paint_line(canvas,a.x,a.y,b.x,b.y,width,color);
+        return true;
+    }
+    if (a_out!=b_out) {
+        Point& from=a_out?a:b;
+        const Point& to=a_out?b:a;
+        const int distance=low?edge-(a_out?u:v):(a_out?u:v)-edge;
+        const int span=low?(a_out?v-u:u-v):(a_out?u-v:v-u);
+        const int cross_axis=x_axis?to.y-from.y:to.x-from.x;
+        const unsigned step=field_dsp::divide(unsigned(distance)*unsigned(cross_axis<0?-cross_axis:cross_axis),
+                                               unsigned(span));
+        const int offset=cross_axis<0?-int(step):int(step);
+        const Point cut=x_axis?Point{edge,from.y+offset}:Point{from.x+offset,edge};
+        if (distance) op1f_paint_line(canvas,from.x,from.y,cut.x,cut.y,width,color);
+        from=cut;
+    }
+    return false;
+}
+
+void paint_live_line(void* canvas, Point a, Point b, int width, u32 color) {
+    if (!motion_card_visible) {
+        op1f_paint_line(canvas,a.x,a.y,b.x,b.y,width,color);
+        return;
+    }
+    if (paint_outside_edge(canvas,a,b,true,107,true,width,color)) return;
+    if (paint_outside_edge(canvas,a,b,true,373,false,width,color)) return;
+    if (paint_outside_edge(canvas,a,b,false,73,true,width,color)) return;
+    paint_outside_edge(canvas,a,b,false,147,false,width,color);
+}
 struct SampleAt { int x; u32 phase; };
 constexpr SampleAt trace[] = {
 #include "core/field-trial/ppg_trace_coordinates.inc"
@@ -150,10 +217,10 @@ void draw_wave(void* canvas, WaveTrace& cached, u32 bank, u32 frame, u32 pulse, 
     Point previous=cached.samples[0];
     for (unsigned i=1; i<trace_points; ++i) {
         const Point next=cached.samples[i];
-        op1f_paint_line(canvas,previous.x,previous.y,next.x,next.y,2,color);
+        paint_live_line(canvas,previous,next,2,color);
         previous=next;
     }
-    op1f_paint_line(canvas,cached.mark_top.x,cached.mark_top.y,cached.mark_bottom.x,cached.mark_bottom.y,3,color);
+    paint_live_line(canvas,cached.mark_top,cached.mark_bottom,3,color);
 }
 void sweep_end(void* canvas, int x, int y, int direction) {
     if (!direction) {
@@ -204,6 +271,11 @@ void attach(u32 now) {
         main_twin=op1f_node(document,"mainTwin");
         twin_value=op1f_node(document,"twinValue");
         browser=op1f_node(document,"waveBrowser");
+        motion_card=op1f_node(document,"sweepMotionCard");
+        field_ui::show(motion_card,false);
+        motion_icons[0]=op1f_node(document,"smFall");
+        motion_icons[1]=op1f_node(document,"smRise");
+        motion_icons[2]=op1f_node(document,"smCycle");
         field_ui::show(overview,false);
         field_ui::show(drive_tab,false);
         field_ui::show(pulse_tab,false);
@@ -421,7 +493,12 @@ extern "C" int wave_input(const Op1fInput* e) {
 extern "C" void wave_frame(const Op1fFrame* now) OP1F_NAMED("wave_frame");
 extern "C" void wave_frame(const Op1fFrame* now) {
     if (!now || now->bytes<40) return;
-    if (now->disk) { disk_seen=true; return; }
+    if (now->disk) {
+        disk_seen=true;
+        motion_notice=false;
+        update_motion_card(false,0);
+        return;
+    }
     drive.restore(&op1f_card_wave);
     const bool ready=wave_tables_ready()!=nullptr;
     wave_tables_frame();
@@ -429,7 +506,11 @@ extern "C" void wave_frame(const Op1fFrame* now) {
     // Do not overlap the initial factory expansion and file-I/O callbacks.
     if (ready || wave_tables_wait_expired()) refresh_files();
     const unsigned slot=shown_slot, flags=shown_flags;
-    if (slot>=8 || !(flags&OP1F_SHOWN_UP) || now->page!=&op1f_card_wave) return;
+    if (slot>=8 || !(flags&OP1F_SHOWN_UP) || now->page!=&op1f_card_wave) {
+        motion_notice=false;
+        update_motion_card(false,0);
+        return;
+    }
     if (field_ui::active(flags)) {
         attach(now->ms);
         drive.apply(&op1f_card_wave,slot,turns);
@@ -452,6 +533,7 @@ extern "C" void wave_frame(const Op1fFrame* now) {
     if (shifted || picker || now->popup || !field_ui::active(flags) ||
         int(now->ms-motion_until)>=0) motion_notice=false;
     if (picker) {
+        update_motion_card(false,0);
         if (stood) bank_name.paint(canvas,bank_name_width,26,ink);
         draw_picker(canvas);
         return;
@@ -466,6 +548,7 @@ extern "C" void wave_frame(const Op1fFrame* now) {
     }
     const bool motion_known=available[7] && values[7]>=0 && values[7]<5;
     const unsigned motion=motion_known?motion_of[values[7]]:0;
+    update_motion_card(motion_notice && motion_known && canvas && stood && !(flags&OP1F_SHOWN_OFF),motion);
     motion_cue.show(motion);
     for (unsigned axis=0;axis<4;++axis) {
         if (shifted && axis==3) continue;
@@ -501,11 +584,9 @@ extern "C" void wave_frame(const Op1fFrame* now) {
     if (available[2] && available[6]) {
         const int knee=352+((field_dsp::unit(values[2])*56)>>15);
         const int peak=109-((field_dsp::unit(values[6])*23)>>15);
-        op1f_paint_line(canvas,349,109,knee,peak,1,field_ui::grey);
-        op1f_paint_line(canvas,knee,peak,425,132,1,field_ui::grey);
+        paint_live_line(canvas,{349,109},{knee,peak},1,field_ui::grey);
+        paint_live_line(canvas,{knee,peak},{425,132},1,field_ui::grey);
     }
-    if (motion_notice && motion_known && !(flags&OP1F_SHOWN_OFF))
-        field_ui::click_notice(canvas,"sweep motion",motion_names[motion],field_ui::ochre,2,motion);
     if (flags&OP1F_SHOWN_OFF) op1f_paint_text(canvas,164,103,"switched off",red,2);
     else if (requested[slot][0] && !file && !shelf.scanning && shelf.scanned)
         op1f_paint_text(canvas,310,145,"bank missing",ochre,1);

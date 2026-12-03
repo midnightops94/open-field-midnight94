@@ -29,6 +29,10 @@ static void* shift_tabs;
 static void* main_labels[4];
 static void* drive_value;
 static void* env_needle;
+static void* oscillator_card;
+static void* oscillator_marks[2];
+static bool oscillator_card_visible, oscillator_card_title;
+static int oscillator_card_mode=-1;
 static field_ui::PanelTurns turns;
 static bool added, tried, prior_shift;
 static int prior_mode=-1;
@@ -49,6 +53,10 @@ static void attach() {
         shift_tabs=op1f_node(doc,"shift");
         drive_value=op1f_node(doc,"value3");
         env_needle=op1f_node(doc,"envNeedle");
+        oscillator_card=op1f_node(doc,"oscCard");
+        field_ui::show(oscillator_card,false);
+        oscillator_marks[0]=op1f_node(doc,"oscIcon0");
+        oscillator_marks[1]=op1f_node(doc,"oscIcon1");
         field_ui::show(shift_tabs,false);
         for(unsigned n=0;n<4;++n) {
             char l[]="l0",s[]="s0",m[]="main0";
@@ -61,6 +69,32 @@ static void attach() {
         oscillator_cue.bind(doc,0);
     }
     if(doc && !added) added=op1f_page_stand_in(&op1f_card_virus,0,doc)!=0;
+}
+
+static void show_oscillator_card(bool visible) {
+    if(visible==oscillator_card_visible)return;
+    field_ui::show(oscillator_card,visible);
+    oscillator_card_visible=visible;
+}
+
+static void update_oscillator_card(bool wanted,unsigned mode) {
+    if(!wanted || !oscillator_card) {
+        show_oscillator_card(false);
+        return;
+    }
+    // Use the same 15 px native-label anchors and 165 px text lane as Orbit.
+    // Keep the card hidden until both real text rows have been laid out.
+    if(!oscillator_card_title)
+        oscillator_card_title=op1f_text_set(doc,"oscTitle","oscillators",165,OP1F_CENTRE) &&
+                              op1f_text_width(doc,"oscTitle")>0;
+    if(oscillator_card_title && oscillator_card_mode!=int(mode) &&
+       op1f_text_set(doc,"oscChoice",modes[mode],165,OP1F_CENTRE) &&
+       op1f_text_width(doc,"oscChoice")>0) {
+        field_ui::show(oscillator_marks[0],mode==0);
+        field_ui::show(oscillator_marks[1],mode==1);
+        oscillator_card_mode=int(mode);
+    }
+    show_oscillator_card(oscillator_card_title && oscillator_card_mode==int(mode));
 }
 
 static void show_envelope(int value) {
@@ -181,11 +215,17 @@ extern "C" void virus_frame(const Op1fFrame* f) {
     }
     attach();
     const unsigned slot=shown_slot;
-    if(slot>=8 || f->page!=&op1f_card_virus || !(flags&OP1F_SHOWN_UP)) return;
+    if(slot>=8 || f->page!=&op1f_card_virus || !(flags&OP1F_SHOWN_UP)) {
+        show_oscillator_card(false);
+        return;
+    }
     if(field_ui::active(flags)) turns.apply(&op1f_card_virus,slot);
     int v[8];
     for(unsigned n=0;n<8;++n)
-        if(op1f_param_heard(&op1f_card_virus,0,slot,n,&v[n])!=0) return;
+        if(op1f_param_heard(&op1f_card_virus,0,slot,n,&v[n])!=0) {
+            show_oscillator_card(false);
+            return;
+        }
     // Read the mode from its kept member; all eight stock lanes are sound controls.
     unsigned mode=virus_mode(slot);
     if(field_ui::active(flags)) {
@@ -221,15 +261,18 @@ extern "C" void virus_frame(const Op1fFrame* f) {
         if(shown==screen[n])continue;
         if(field_ui::number(doc,anchor,value,n<2)) screen[n]=shown;
     }
+    if (mode_notice && (shift || f->popup || (flags&OP1F_SHOWN_OFF) ||
+                         !field_ui::active(flags) || int(f->ms-mode_notice_until)>=0))
+        mode_notice=false;
+    update_oscillator_card(mode_notice && f->canvas,mode);
     if(!f->canvas) return;
     static unsigned count[8], tick[8];
     const unsigned steps=life[slot];
     if(steps!=count[slot]) { count[slot]=steps;tick[slot]=f->ms; }
     const unsigned signal=f->ms-tick[slot]<110 ? pixels[slot] : 0;
-    scene(f->canvas,v,mode,signal);
-    if (mode_notice && (shift || f->popup || !field_ui::active(flags) || int(f->ms-mode_notice_until)>=0)) mode_notice=false;
-    if (f->canvas && mode_notice && !f->popup && field_ui::active(flags))
-        field_ui::click_notice(f->canvas, "oscillators", modes[mode],field_ui::blue,0,mode);
+    // The SDK's canvas paints after the SVG. Give the confirmation card the
+    // center lane instead of drawing the animated colony over its letters.
+    if(!oscillator_card_visible) scene(f->canvas,v,mode,signal);
     if(flags&OP1F_SHOWN_OFF) op1f_paint_text(f->canvas,168,149,"switched off",hot,2);
 }
 

@@ -297,4 +297,14 @@
   <g id="pickerSource"><path d="M240,140V132" fill="none" stroke="#aeb3b1" stroke-width="1"/></g>
   <g id="pickerHelp"><path d="M240,158V148" fill="none" stroke="#dddac4" stroke-width="1"/></g>
 </g>
+<g id="sweepMotionCard" display="none">
+  <rect fill="#cdd0c2" x="109" y="75" width="262" height="70" rx="11"/>
+  <rect fill="#b28859" x="115" y="81" width="57" height="58" rx="6"/>
+  <rect fill="#000000" x="179" y="81" width="186" height="58" rx="6"/>
+  <g id="smTitle"><path d="M273.5,104.25V89.25" fill="none" stroke="#cdd0c2" stroke-width="1"/></g>
+  <g id="smChoice"><path d="M273.5,129.35V114.35" fill="none" stroke="#cdd0c2" stroke-width="1"/></g>
+  <g id="smFall" display="none"><path d="M129 101L156 118M147 118H156V109" fill="none" stroke="#cdd0c2" stroke-width="2"/></g>
+  <g id="smRise" display="none"><path d="M129 118L156 101M147 101H156V110" fill="none" stroke="#cdd0c2" stroke-width="2"/></g>
+  <g id="smCycle" display="none"><path d="M129 118L156 101M147 101H156V110M129 101L156 118M147 118H156V109" fill="none" stroke="#cdd0c2" stroke-width="2"/></g>
+</g>
 </svg>
