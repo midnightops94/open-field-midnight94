@@ -77,14 +77,20 @@ struct Kernel {
     void targets(const int controls[4],unsigned mode) {
         const int d=q15_to_unit(controls[0]),s=q15_to_unit(controls[1]),t=q15_to_unit(controls[2]);
         driveTo=control_table(curves::drive,d);
-        // Retain the baseline trim and factory/lower settings exactly.
-        // Valve is the circuit with excess gain; Diode and Starved
-        // already compress or sag at the top, so do not trim them again.
+        // Retain the previous wet trim, then temper the upper Drive knee
+        // for Valve and Diode. Starved already loses level as its supply sags.
         const int upper=within(mul(d-q(.34),q(1/.66)));
         trimTo=one-mul(q(.31),upper);
-        if((mode&3)==0) {
+        const unsigned circuit=mode&3;
+        if(circuit==0) {
             const int aboveFactory=within(mul(d-q15_to_unit(11141),q(1/.66)));
             trimTo-=mul(q(.17),aboveFactory);
+        }
+        const int trimStart=q15_to_unit(22937); // 70% Drive
+        if(circuit<2 && d>trimStart) {
+            const int highDriveTrim=within(mul(d-trimStart,q(1/.20)));
+            const int depth=circuit==0?q(.43):q(.49);
+            trimTo=mul(trimTo,one-mul(depth,highDriveTrim));
         }
         supplyTo=control_table(curves::supply,s);
         filterTo=control_table(curves::tone,t);

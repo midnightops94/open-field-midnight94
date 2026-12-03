@@ -93,9 +93,9 @@
     },
     {
       "id": "ampig",
-      "version": 16,
-      "bytes": 159202,
-      "sha256": "797ed9ecdcdb52b4c2a9a17c5752161018d78ff31c8f31b6898c32a40928c2a9",
+      "version": 17,
+      "bytes": 159490,
+      "sha256": "4da56a8e6cad43aa508065d943a4ad3e34fa79ffa635a6863cbc4f3003787774",
       "path": "packs/ampig.pack",
       "install": "user/pk/ampig.pack",
       "source": "source/main/extra/ampig",
