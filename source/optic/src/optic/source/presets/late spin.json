@@ -1,0 +1,1 @@
+{"adsr":[1536,15000,30000,10400,4000,64,8192,24576],"fx_active":false,"fx_params":[12672,16448,3584,6663,8000,8000,8000,8000],"fx_type":"spring","knobs":[17700,12600,22100,23100,0,3600,24200,25400],"lfo_active":false,"lfo_params":[4773,-26,264,12409,0,0,0,0],"lfo_type":"tremolo","name":"late spin","octave":0,"synth_version":3,"type":"dsynth","op1f_engine":"optic"}

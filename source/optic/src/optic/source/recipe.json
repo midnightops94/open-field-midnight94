@@ -1,9 +1,9 @@
 {
   "about": "Bright Rim disc sampler and preloaded SFZ key and velocity zones.",
   "name": "optic",
-  "version": 19,
+  "version": 21,
   "interface": 1,
-  "build": "optic_v19_c5_display",
+  "build": "optic_v21_three_choirs",
   "sources": [
     "examples/optic/optic.cpp",
     "examples/optic/bank/optic_pcm.cpp",
@@ -104,36 +104,16 @@
         ],
         "sounds": [
           {
+            "name": "clean choir",
+            "file": "presets/clean choir.json"
+          },
+          {
             "name": "paper choir",
             "file": "presets/paper choir.json"
           },
           {
-            "name": "glass flute",
-            "file": "presets/glass flute.json"
-          },
-          {
-            "name": "film strings",
-            "file": "presets/film strings.json"
-          },
-          {
-            "name": "reed projector",
-            "file": "presets/reed projector.json"
-          },
-          {
-            "name": "hollow pipe",
-            "file": "presets/hollow pipe.json"
-          },
-          {
-            "name": "wire chime",
-            "file": "presets/wire chime.json"
-          },
-          {
-            "name": "nasal brass",
-            "file": "presets/nasal brass.json"
-          },
-          {
-            "name": "brittle glass",
-            "file": "presets/brittle glass.json"
+            "name": "late spin",
+            "file": "presets/late spin.json"
           }
         ]
       },

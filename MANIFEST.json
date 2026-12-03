@@ -33,9 +33,9 @@
     },
     {
       "id": "optic",
-      "version": 19,
-      "bytes": 165448,
-      "sha256": "258f442001ceb092bf3d746d889174b7de58bc47ef1c77de68b70c025c456d78",
+      "version": 21,
+      "bytes": 163340,
+      "sha256": "f744646797fb14474c39a9b8c3e6faacc429baf90d6876a490b83725b6b2c3ae",
       "path": "packs/optic.pack",
       "install": "user/pk/optic.pack",
       "source": "source/optic",
