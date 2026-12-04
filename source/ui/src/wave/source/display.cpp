@@ -56,6 +56,12 @@ static int motion_choice_bound=-1;
 static volatile bool picker_up;
 static bool picker;
 static unsigned pick;
+struct PickerPosition {
+    char name[40];
+    unsigned row;
+    bool visited;
+};
+static PickerPosition picker_positions[8];
 static int encoder_rest;
 static field_ui::Gestures gestures;
 static field_pcm::Shelf<20,36864,true> shelf;
@@ -386,9 +392,32 @@ void draw_bank(void* canvas, unsigned slot, unsigned bank, const unsigned char* 
     // The base writes its own engine name when the authored stand-in is missing.
     if (stood) bank_name.paint(canvas,bank_name_width,26,ink);
 }
+unsigned restore_picker(const PickerPosition& position) {
+    if (position.row<8) return position.row;
+    for (unsigned i=0;i<shelf.size;++i)
+        if (field_pcm::equal(shelf.entries[i].name,position.name)) return 8+i;
+    return 0;
+}
+void remember_picker(unsigned slot) {
+    PickerPosition& position=picker_positions[slot];
+    position.visited=true;
+    position.row=pick;
+    position.name[0]=0;
+    if (pick>=8 && pick-8<shelf.size) {
+        const char* name=shelf.entries[pick-8].name;
+        unsigned i=0;
+        for (;i+1<sizeof(position.name) && name[i];++i) position.name[i]=name[i];
+        position.name[i]=0;
+    }
+}
 void refresh_files() {
     const unsigned count = shelf.size;
     shelf.frame(&op1f_card_wave,2,0);
+    const unsigned slot=shown_slot;
+    if (picker && slot<8 && count!=shelf.size) {
+        pick=restore_picker(picker_positions[slot]);
+        last_pick=-1;
+    }
     const unsigned changes = reload;
     reload = 0;
     for (unsigned i=0;i<8;++i) {
@@ -418,6 +447,8 @@ void apply_gestures(unsigned slot,unsigned ms) {
                 pick=unsigned(field_dsp::clamp(bank,0,7));
                 for (unsigned i=0;i<shelf.size;++i)
                     if (field_pcm::equal(shelf.entries[i].name,requested[slot])) pick=8+i;
+                if (picker_positions[slot].visited) pick=restore_picker(picker_positions[slot]);
+                remember_picker(slot);
                 set_picker(true);
             } else {
                 const char* name=pick>=8 ? shelf.entries[pick-8].name : nullptr;
@@ -431,6 +462,7 @@ void apply_gestures(unsigned slot,unsigned ms) {
             set_picker(false);
         } else if (e.lane==2 && picker) {
             pick=field_ui::browse(pick,8+shelf.size,e.delta,encoder_rest);
+            remember_picker(slot);
         } else if (e.lane==3 && !picker) {
             int mode=0;
             if (!op1f_param_get(&op1f_card_wave,0,slot,7,&mode) && mode>=0 && mode<5 &&

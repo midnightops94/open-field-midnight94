@@ -19,8 +19,9 @@ struct OrbitState {
     short delay[2][ring_size];
     unsigned phase[3], head, history, magic;
     int tone[2], step, depth, lag, drift, space, mix, shade, wave[3];
+    int low_difference[2];
 };
-static_assert(sizeof(OrbitState) <= 8268, "Orbit working memory");
+static_assert(sizeof(OrbitState) == 8272, "Orbit working memory");
 
 static int as_setting(unsigned word,unsigned n) { return int((word >> (7*n)) & 127u); }
 static unsigned setting(unsigned place) {
@@ -78,6 +79,13 @@ static int step_toward(int from,int to) {
 static void* doc;
 static void* shift_group;
 static void* drift_value;
+static void* speed_value;
+static void* fine_value;
+static void* fine_title;
+static void* depth_title;
+static volatile bool fine_rate;
+static bool fine_visible;
+static int fine_presented=-1;
 static void* main_labels[4];
 static void* off_group;
 static bool off_visible;
@@ -140,6 +148,12 @@ static void attach() {
             op1f_text_set(doc,label,labels[i],0,i<2?OP1F_LEFT:OP1F_RIGHT);
         }
         drift_value=op1f_node(doc,"driftValue");
+        speed_value=op1f_node(doc,"v0");
+        fine_value=op1f_node(doc,"rateFine");
+        fine_title=op1f_node(doc,"rateTitle");
+        depth_title=op1f_node(doc,"s0");
+        field_ui::show(fine_title,false);
+        field_ui::show(fine_value,false);
         shape_card=op1f_node(doc,"modShapeCard");
         field_ui::show(shape_card,false);
         const int width=op1f_text_width(doc,"l0");
@@ -204,6 +218,8 @@ extern "C" void orbit_process(const Op1fEffectBlock* b) {
     const unsigned code=setting(b->place), mode=code>>21;
     const int speed=unit(b->values[0]), drift=unit(b->values[1]);
     const int space=unit(b->values[2]), mix=unit(b->values[3]);
+    // Give the first half of Drift more room to be heard without moving Velvet.
+    const int drift_target=drift<17000 ? drift+mul(drift,17000-drift) : drift;
     const int step=(55+mul(4900,mul(speed,speed)))*97;
     const int depth=as_setting(code,0)*1000; // Q8 frames. Max +/- 8.77 ms.
     const int lag=(12*44*256)+as_setting(code,1)*1900; // 12..29 ms.
@@ -212,7 +228,8 @@ extern "C" void orbit_process(const Op1fEffectBlock* b) {
         s.magic=0x4f524254u;
         s.phase[0]=0; s.phase[1]=0x55555555u; s.phase[2]=0xaaaaaaaau;
         s.head=s.history=0; s.tone[0]=s.tone[1]=0;
-        s.step=step; s.depth=depth; s.drift=drift; s.lag=lag;
+        s.low_difference[0]=s.low_difference[1]=0;
+        s.step=step; s.depth=depth; s.drift=drift_target; s.lag=lag;
         s.space=space; s.mix=mix; s.shade=shade;
         for(unsigned k=0;k<3;++k) s.wave[k]=shape(s.phase[k],mode);
     }
@@ -224,7 +241,7 @@ extern "C" void orbit_process(const Op1fEffectBlock* b) {
         s.step=step_toward(s.step,step);
         s.depth=step_toward(s.depth,depth);
         s.lag=step_toward(s.lag,lag);
-        s.drift=step_toward(s.drift,drift);
+        s.drift=step_toward(s.drift,drift_target);
         s.space=step_toward(s.space,space);
         s.mix=step_toward(s.mix,mix);
         s.shade=step_toward(s.shade,shade);
@@ -235,7 +252,7 @@ extern "C" void orbit_process(const Op1fEffectBlock* b) {
         s.phase[0]+=unsigned(s.step);
         s.phase[1]+=unsigned(s.step-wander);
         s.phase[2]+=unsigned(s.step+(wander>>1));
-        int wet_l=0,wet_r=0;
+        int wet_l=0,wet_r=0,centre_l=0,centre_r=0;
         const unsigned stereo=unsigned(s.space)<<15;
         const int wing=clamp(mul(47000,width),0,s.lag-s.depth-512);
         const int pan=mul(outer,width)>>1;
@@ -248,9 +265,21 @@ extern "C" void orbit_process(const Op1fEffectBlock* b) {
             const int r=s.lag+mul(s.depth>>2,clamp(stereo_wave+(s.wave[k]-wave),-32767,32767))*4-wide;
             const int balance=k==0 ? 0 : (k==1 ? pan : -pan);
             const int weight=k==0?centre:outer;
-            wet_l+=mul(tap(s,0,l),weight+balance);
-            wet_r+=mul(tap(s,1,r),weight-balance);
+            const int signal_l=tap(s,0,l), signal_r=tap(s,1,r);
+            if(k==0) { centre_l=signal_l; centre_r=signal_r; }
+            wet_l+=mul(signal_l,weight+balance);
+            wet_r+=mul(signal_r,weight-balance);
         }
+        // At high Space, replace the low-frequency difference between the
+        // three-tap blend and the middle tap. All taps remain audible above
+        // the corner, and each dry channel stays untouched.
+        const int protect=clamp((width-22500)*3,0,24576);
+        const int error_l=wet_l-centre_l-s.low_difference[0];
+        const int error_r=wet_r-centre_r-s.low_difference[1];
+        s.low_difference[0]+=(error_l+(error_l>0?31:0))>>5;
+        s.low_difference[1]+=(error_r+(error_r>0?31:0))>>5;
+        wet_l-=mul(s.low_difference[0],protect);
+        wet_r-=mul(s.low_difference[1],protect);
         s.tone[0]+=mul(wet_l-s.tone[0],s.shade);
         s.tone[1]+=mul(wet_r-s.tone[1],s.shade);
         if(s.mix) {
@@ -286,6 +315,7 @@ extern "C" void orbit_shown(unsigned place,unsigned flags) {
     if(place!=shown_place || !field_ui::active(flags)) {
         gestures.clear();
         mode_notice=false;
+        fine_rate=false;
         for(auto& v:turn_rest) v=0;
     }
     shown_place=place;shown_flags=flags;
@@ -296,11 +326,18 @@ extern "C" int orbit_input(const Op1fInput*) OP1F_NAMED("orbit_input");
 extern "C" int orbit_input(const Op1fInput* e) {
     if(!e || e->thread!=OP1F_KEY_THREAD || !e->mine || shown_place>=places ||
        !field_ui::active(shown_flags)) return 0;
+    if(!e->shift) fine_rate=false;
+    if(e->shift && e->key==54 && !(shown_flags&OP1F_SHOWN_OFF) &&
+       (e->what==OP1F_DOWN_SHIFT || e->what==OP1F_DOWN)) {
+        fine_rate=!fine_rate;
+        return 1;
+    }
     if(e->what==OP1F_UP) return 1;
     if(e->what==OP1F_DOWN && e->key==54 && !e->shift) {
         gestures.push(4); return 1;
     }
     if(e->what!=OP1F_TURN || e->key>=4) return 0;
+    if(e->shift && e->key==0 && fine_rate) return turns.take(*e,0);
     if(e->shift && e->key!=1) {
         gestures.push(e->key,e->turn);
         return 1;
@@ -328,6 +365,17 @@ extern "C" void orbit_frame(const Op1fFrame* f) {
     if(off!=off_visible) { field_ui::show(off_group,off); off_visible=off; }
     const unsigned code=setting(p);
     const bool shift=f->shift!=0;
+    if(!shift || off || f->popup || !field_ui::active(flags)) fine_rate=false;
+    const bool fine=shift && fine_rate;
+    if(!fine && fine_visible) {
+        fine_visible=false;
+        fine_presented=-1;
+        presented[0]=-1;
+        field_ui::show(depth_title,true);
+        field_ui::show(speed_value,true);
+        field_ui::show(fine_title,false);
+        field_ui::show(fine_value,false);
+    }
     const bool shift_changed=shift!=prior_shift;
     if(shift_changed) {
         field_ui::show(shift_group,shift);
@@ -355,6 +403,35 @@ extern "C" void orbit_frame(const Op1fFrame* f) {
     for(unsigned i=0;i<4;++i) {
         int v=0;
         if(op1f_param_heard(&op1f_card_orbit,0,p,i,&v)!=0) continue;
+        if(i==0 && fine) {
+            const int s=unit(v);
+            const unsigned hz=(55+mul(4900,mul(s,s)));
+            // Exact mHz from the 32-bit phase step at 44.1 kHz.
+            // The Q27 loss term fits in a word across the entire range.
+            const unsigned milli=hz-((hz*539603u+(1u<<26))>>27);
+            const unsigned tens=(milli*6554u)>>16;
+            const unsigned hundreds=(tens*6554u)>>16;
+            const unsigned units=(hundreds*6554u)>>16;
+            const char rate[]={char('0'+units),'.',char('0'+hundreds-10*units),
+                char('0'+tens-10*hundreds),char('0'+milli-10*tens),0};
+            if(milli==unsigned(fine_presented) || (fine_title && fine_value &&
+               (fine_visible || op1f_text_set(doc,"rateTitle","rate Hz",72,OP1F_CENTRE)) &&
+               op1f_text_set(doc,"rateFine",rate,70,OP1F_LEFT))) {
+                fine_presented=int(milli);
+                fine_visible=true;
+                field_ui::show(depth_title,false);
+                field_ui::show(speed_value,false);
+                field_ui::show(fine_title,true);
+                field_ui::show(fine_value,true);
+                continue;
+            }
+            fine_rate=fine_visible=false;
+            fine_presented=presented[0]=-1;
+            field_ui::show(depth_title,true);
+            field_ui::show(speed_value,true);
+            field_ui::show(fine_title,false);
+            field_ui::show(fine_value,false);
+        }
         if(shift && i!=1) v=as_setting(code,i==0?0:i-1)*331;
         const int n=int(field_ui::percent(v));
         if(n!=presented[i] && field_ui::number(doc,names[i],v,i<2)) presented[i]=n;

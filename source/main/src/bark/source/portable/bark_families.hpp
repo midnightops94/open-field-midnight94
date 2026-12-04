@@ -43,22 +43,22 @@ inline Coefficients coefficients(unsigned family,const i32* p) {
         k.r1=4096;k.r2=28692;
         k.third=900+mul(color,4600)+mul(mul(color,color),3800);
         k.strike=mul(strike,8700);k.pm=700+mul(strike,7400);
-        k.body_decay=32660+mul(bark,87);k.hit_decay=30400+mul(strike,1900);k.level=5400;
+        k.body_decay=32660+mul(bark,87);k.hit_decay=30400+mul(strike,1900);k.level=4810;
     } else if(family==Wurli) {
         k.second=1000+mul(color,6600);k.third=650+mul(color,4300);
         k.strike=mul(strike,5800);
-        k.body_decay=32630+mul(bark,105);k.hit_decay=29900+mul(strike,950);k.level=5000;
+        k.body_decay=32630+mul(bark,105);k.hit_decay=29900+mul(strike,950);k.level=5280;
     } else if(family==Pianet) {
         k.r1=12288;k.r2=20480;
         k.second=900+mul(color,4200);k.third=700+mul(color,3800);
         k.strike=mul(strike,9200);
-        k.body_decay=32510+mul(bark,195);k.hit_decay=28600+mul(strike,1450);k.level=5400;
+        k.body_decay=32510+mul(bark,195);k.hit_decay=28600+mul(strike,1450);k.level=5650;
     } else {
         // Preserve the stretched strings, with more upper string at high Color.
         k.r1=8197+static_cast<u32>(mul(color,5));k.r2=16412+static_cast<u32>(mul(color,16));
         k.second=1500+mul(color,3100);k.third=350+mul(color,8400);
         k.strike=mul(strike,6400);
-        k.body_decay=32670+mul(bark,76);k.hit_decay=30000+mul(strike,900);k.level=5200;
+        k.body_decay=32670+mul(bark,76);k.hit_decay=30000+mul(strike,900);k.level=4680;
     }
     return k;
 }
@@ -113,16 +113,19 @@ __attribute__((always_inline)) inline void render_style(Voice&v,i32*out,Pitch pi
         return step>=0x70000000u?0:clamp(static_cast<i32>((0x70000000u-step)>>13),0,32768);
     };
     const i32 band1=modeband(k.r1),band2=modeband(k.r2);
-    const i32 depth=mul(wag,20500),width=mul(wag,15500);
+    const i32 depth=mul(wag,18000),width=mul(wag,8000);
     // 48kHz audition coefficient assumption, retained separately from Field
     // physical timing. Wag0 freezes phase and guarantees equal stereo gains.
     const u32 step=wag?100000u+static_cast<u32>(mul(wag,22000))*12u:0;
     const u32 endwag=v.wag+step*128;
     const i32 w0=wag?sine(v.wag):0,w1=wag?sine(endwag):0;
     const i32 p0=wag?sine(v.wag+0x40000000u):0,p1=wag?sine(endwag+0x40000000u):0;
-    const i32 a0=32768-(depth>>1)+mul(depth>>1,w0),a1=32768-(depth>>1)+mul(depth>>1,w1);
-    const i32 l0=mul(a0,32768-mul(width,16384+(p0>>1))),l1=mul(a1,32768-mul(width,16384+(p1>>1)));
-    const i32 r0=mul(a0,32768-mul(width,16384-(p0>>1))),r1=mul(a1,32768-mul(width,16384-(p1>>1)));
+    // Keep the pan gains complementary. Changing the stereo width alone
+    // should not attenuate the centre signal or obscure the tremolo.
+    const i32 a0=32768-(depth>>2)+mul(depth>>1,w0),a1=32768-(depth>>2)+mul(depth>>1,w1);
+    const i32 pan0=mul(width,p0),pan1=mul(width,p1);
+    const i32 l0=mul(a0,32768-pan0),l1=mul(a1,32768-pan1);
+    const i32 r0=mul(a0,32768+pan0),r1=mul(a1,32768+pan1);
     // Body colour remains after the strike has decayed. Hold the oscillator
     // bands and fixed gains for the block to keep them out of the sample loop.
     const i32 second=mul(k.second,band1),third=mul(k.third,band2);

@@ -93,6 +93,11 @@ void target(Coeff& c,const int* raw,unsigned step){
     }
     c.bodyLoss=mix(loss[s][d][mi][0],loss[s][d][mi+1][0],(mute&511)<<6);
     c.biteLoss=mix(loss[s][d][mi][1],loss[s][d][mi+1][1],(mute&511)<<6);
+    // Concentrate palm pressure at the closed end so a pocket note still rings.
+    const int palm=(mute>8192 ? ((mute-8192)*43691)>>15 : 0);
+    const int pressure=(palm*palm)>>15;
+    c.bodyLoss+=((c.bodyLoss*pressure)>>14);
+    c.biteLoss+=((c.biteLoss*pressure)>>15);
     const int releaseSpan=(d==0?5292:d==1?4057:2646);
     const int releaseFrames=1058+((releaseSpan*(32768-((mute*3)>>2)))>>15);
     c.releaseLoss=divide_pos(32u<<20,unsigned(releaseFrames));
@@ -153,6 +158,9 @@ extern "C" void fret_render(const Op1fVoiceBlock* b){
     ++bus.turn;
     if(b->events&OP1F_VOICE_FRESH){v.active=0;bus.weight[voice]=0;}
     const bool attackNote=(b->events&OP1F_VOICE_BEGINS)!=0;
+    // A reused live voice can end far from zero. Bridge only that first
+    // 32-frame group. Fresh voices and continuous pitch changes skip it.
+    const int retrigger = attackNote && v.active ? clamp((v.dcOut+2048)>>12,-8192,8191) : 0;
     if(attackNote){
         v.phase=v.metal=v.age=v.released=0;v.lastNoise=v.dcIn=v.dcOut=0;v.active=1;v.serial=++serial[b->slot];v.rand=seedNote(b->step,v.serial);
         v.ring=v.bite=v.gate=1<<24;v.registerLevel=unity;
@@ -245,6 +253,12 @@ extern "C" void fret_render(const Op1fVoiceBlock* b){
             output[i]=clamp(filtered,-8192,8191)*262144;
             const unsigned mag=unsigned(filtered<0?-filtered:filtered);if(mag>peak)peak=mag;
             ph+=b->step;ring+=dr;gate+=dg;
+        }
+        if (group==0 && retrigger) {
+            for (unsigned i=0;i<32;++i) {
+                const int next=output[i] / 262144;
+                output[i]=(next+(((retrigger-next)*int(32-i))>>5))*262144;
+            }
         }
         v.phase=ph;v.dcIn=dcIn;v.dcOut=dcOut;
         if(v.age<0x7fff0000u)v.age+=32;

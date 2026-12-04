@@ -5,18 +5,16 @@ Use the public [Open-Field SDK](https://github.com/LaP0573/open-field) checkouts
 The reference Linux BF707 `bfin-elf-g++` reports 8.0.0 20171013 and SHA-256 `28a1009c58cb99cdb3c58a0f455818831bfc39ac3b79acdabc62a9eae9cff47d`. Set `SDK20`, `SDK49` and an empty `OUT` to absolute paths and add the toolchain `bin` folder to `PATH`. From the repository root, run:
 
 ```sh
-python3 source/main/tools/build_release.py --sdk20 "$SDK20" --sdk49 "$SDK49" \
-  --out "$OUT/core" --compare "$PWD/packs" --device bark --device fret --device organ \
-  --device plonk --device sid --device cube --device skatter --device split --device syrup
-python3 source/main/tools/build_extra.py source/main "$OUT/extra" --sdk20 "$SDK20" \
-  --sdk49 "$SDK49" --compare "$PWD/packs" ampig squash
-python3 source/ui/tools/build_new.py orbit --sdk "$SDK49" --out "$OUT/orbit.pack"
-sh source/ui/src/wave/build.sh "$SDK49" "$OUT/wave.pack"
-python3 source/optic/tools/build_new.py optic --sdk "$SDK49" --out "$OUT/optic.pack"
-python3 source/virus/tools/build_new.py virus --sdk "$SDK49" --out "$OUT/virus.pack"
-sh source/pong/build.sh "$SDK20" "$OUT/pong.pack"
-for device in orbit wave optic virus pong; do cmp "$OUT/$device.pack" "packs/$device.pack"; done
-for device in ampig squash; do cmp "$OUT/extra/$device/$device.pack" "packs/$device.pack"; done
+python3 source/build-approved.py "$OUT/candidates"
+for device in bark fret plonk organ virus wave cube orbit skatter split squash syrup; do
+  cmp "$OUT/candidates/$device.pack" "packs/$device.pack"
+done
+# The original 2.0 commands below remain applicable to unchanged stable
+# Ampig 17, SID 11 and Pong 18. Optic 21 is separately catalog-pinned;
+# this stable tree retains its original Optic 19 source and pack.
+python3 source/main/extra/ampig/build.py "$SDK20" "$SDK20/open-xy/local/toolchain" "$OUT/preserved"
+sh source/main/src/sid/build.sh "$SDK20" "$OUT/preserved/sid.pack"
+sh source/pong/build.sh "$SDK20" "$OUT/preserved/pong.pack"
 ```
 
-Check release assets from the repository root with `sha256sum -c SHA256SUMS`. The install archive has its own checksum list using the on-device paths.
+Check release assets from the repository root with `sha256sum -c SHA256SUMS`. The original 2.0 install archive has its own checksum list; it is a historical snapshot.

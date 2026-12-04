@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "version": 14,
+      "items": [
+        "Give low and mid cutoff more travel.",
+        "Refine driven resonance and wet headroom."
+      ]
+    }
+  ]
+}

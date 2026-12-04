@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "version": 12,
+      "items": [
+        "Keep more rhythm at low Scatter.",
+        "Smooth capture release."
+      ]
+    }
+  ]
+}

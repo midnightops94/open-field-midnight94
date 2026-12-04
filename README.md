@@ -8,11 +8,13 @@ Sixteen synths and effects by [midnight94](https://github.com/midnightops94/open
 ## Install
 
 1. Back up your current packs, presets and any files in the two destination folders below. Check for names that differ only in capitalization.
-2. Unzip `Midnight94-2.0-Field.zip`. In Disk mode, copy the contents of `user/pk/` to the matching pack folder on the Field. Copy the chosen companion files to their matching paths in `user/pf/optic-3/` and `user/pf/wave-banks/`. Keep existing files with different names. A different file at the same destination can be replaced, so save a copy before confirming.
+2. Download the current files from `packs/` or select the devices in the Open-Field installer. In Disk mode, copy each selected `.pack` to `user/pk/` on the Field. The existing `Midnight94-2.0-Field.zip` is the original 2.0 snapshot and does not contain these later pack updates. Copy the chosen companion files to their matching paths in `user/pf/optic-3/` and `user/pf/wave-banks/`. Keep existing files with different names. A different file at the same destination can be replaced, so save a copy before confirming.
 3. Leave Disk mode and restart. Choose a synth through Shift + T1 or an effect through Shift + T3 in Instrument or Master. In Optic and Wave, click the blue encoder to browse, turn it to move, click it again to choose and use red click to go back.
 4. To roll back, restore your previous pack files and any same-path companions from backup. Remove only the companion files you added. Keep any file referenced by a saved sound you still use.
 
-The Open-Field catalog can include the files beside Optic and Wave once their listings are accepted. A local `+` pack upload sends only the pack. Catalog companion transfers require base 52 or newer. On an older setup, update Open-Field first and reconnect after it restarts. The full set is 32 transfers with base 53 already installed. Use smaller batches if the installer reports a lower available limit. [Catalog companion rules](https://github.com/LaP0573/open-field/blob/25caaab406da7d3ea96a781cd769f8badddcbb86/docs/catalog.md#files-for-the-packs-folders)
+The Open-Field catalog supplies the files beside Optic and Wave when their listings include them. A local `+` pack upload sends only the pack. Catalog companion transfers require base 52 or newer. On an older setup, update Open-Field first and reconnect after it restarts. The full set is 32 transfers with base 53 already installed. Use smaller batches if the installer reports a lower available limit. [Catalog companion rules](https://github.com/LaP0573/open-field/blob/25caaab406da7d3ea96a781cd769f8badddcbb86/docs/catalog.md#files-for-the-packs-folders)
+
+The stable repository retains Optic 19 at `packs/optic.pack`; the Open-Field catalog separately pins Optic 21 with the same eight companion files. Use the catalog entry if you want Optic 21.
 
 ## Starter sounds
 

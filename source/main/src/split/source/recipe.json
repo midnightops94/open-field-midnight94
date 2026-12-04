@@ -1,9 +1,9 @@
 {
   "about": "split stereo effect, approved audition source 67bd993aeb9cc98b38540457da9dc181c53ea725",
   "name": "split",
-  "version": 9,
+  "version": 10,
   "interface": 1,
-  "build": "split_v9",
+  "build": "split_v10",
   "sources": [
     "examples/split/audio.cpp",
     "examples/split/state.cpp",

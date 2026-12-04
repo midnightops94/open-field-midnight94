@@ -1,9 +1,9 @@
 {
   "about": "Cube stereo resonator with fuller body and a wider upper room range",
   "name": "cube",
-  "version": 9,
+  "version": 10,
   "interface": 1,
-  "build": "cube_v9",
+  "build": "cube_v10_resonance",
   "sources": [
     "examples/cube/cube.cpp",
     "examples/cube/standard_turns.cpp",

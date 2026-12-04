@@ -93,7 +93,14 @@ struct Kernel {
             if(glideModes)for(unsigned k=0;k<4;++k)modes[k]=follow(modes[k],modeTo[k],smooth);
             coeff=follow(coeff,coeffTo,smooth);
             const int la=values[1],ha=values[2],mix=values[3];
-            const int lg=one+18*mul(la,la),hg=one+mul(22*one+20*modes[2],mul(ha,ha));
+            const int foldDepth=modes[2]&&ha>q(.65)?within(mul(ha-q(.65),q(1/.35))):0;
+            const int lg=one+18*mul(la,la);
+            const int hg=one+mul(22*one+20*mul(modes[2],foldDepth),mul(ha,ha));
+            const int drive=mag_max(la,ha);
+            // Match useful insertion levels near the factory setting. Full
+            // drive retains the deliberate lift, while Mix zero stays dry.
+            const int trim=drive<q(.40)?mul(drive,q(.80)):mul(one-drive,q(.32/.60));
+            const int wetLevel=one-trim;
             const int ll=inverse_makeup(one+mul(lg-one,q(.12))),hl=inverse_makeup(one+mul(hg-one,q(.13)));
             const int focus=mul(modes[0],q(.8));
             int* out[2]={left+i,right+i};
@@ -111,7 +118,7 @@ struct Kernel {
                 if(mix && (colour || modes[3])){
                     const int normal=modes[3]<one?headroom(dry,colour):0;
                     const int wet=modes[3]?blend(normal,headroom(0,colour),modes[3]):normal;
-                    *out[c]=to_pcm(blend(dry,wet,mix));
+                    *out[c]=to_pcm(blend(dry,mul(wet,wetLevel),mix));
                 }
             }
         }

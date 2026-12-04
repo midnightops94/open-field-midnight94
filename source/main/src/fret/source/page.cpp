@@ -11,20 +11,44 @@ int fret_input(const Op1fInput*) OP1F_NAMED("fret_input");
 }
 
 namespace {
-// The native text width is available after setting the title.
-void set_click_cue(void* doc,const char* label,const char* id,int x,bool left,int fallback) {
+constexpr char pickup_caption[]="Pickup";
+constexpr char pickup_anchor[]="frLabel1";
+constexpr int pickup_x=13, pickup_width=64, pickup_gap=7;
+constexpr int pickup_fallback_y=160;
+constexpr unsigned pickup_ink=OP1F_COLOUR(0x8a,0x65,0x3c);
+bool pickup_bitmap;
+
+void move_cue(void* doc,const char* id,int x) {
     void* cue=op1f_node(doc,id);
     if(!cue)return;
-    const int actual=op1f_text_width(doc,label);
-    const int width=actual>0?actual:fallback;
-    const int dx=left?x+width+4:x-width-16;
-    const int matrix[]={1024,0,0,0,1024,0,dx*1024,0,1024};
+    const int matrix[]={1024,0,0,0,1024,0,x*1024,0,1024};
     op1f_move(cue,matrix);
 }
 
+void set_click_cue(void* doc,const char* label,const char* id,int x,bool left,int fallback) {
+    const int actual=op1f_text_width(doc,label);
+    const int width=actual>0?actual:fallback;
+    move_cue(doc,id,left?x+width+4:x-width-16);
+}
+
+void set_pickup_caption(void* doc) {
+    // Lay out all six glyphs at the same SVG anchor height as the AMP label.
+    // Moving the native text node would also replace its placement transform.
+    const bool laid=op1f_text_set(doc,pickup_anchor,pickup_caption,0,OP1F_LEFT)>0;
+    const int measured=laid?op1f_text_width(doc,pickup_anchor):0;
+    pickup_bitmap=measured<=0 || measured>pickup_width;
+    int used=measured+1;
+    if(pickup_bitmap) {
+        void* node=op1f_text_node(doc,pickup_anchor);
+        if(!node)node=op1f_node(doc,pickup_anchor);
+        if(node)op1f_show(node,false);
+        used=op1f_paint_text(nullptr,0,0,pickup_caption,pickup_ink,1);
+    }
+    move_cue(doc,"m94Cue1",pickup_x+used+pickup_gap);
+}
 
 #include "picture_tables.inc"
-constexpr const char* captions[]={"hand","position","mute","amp"};
+constexpr const char* captions[]={"hand","Pickup","mute","amp"};
 constexpr const char* popup_names[]={"strings","pickup","mute","amp"};
 constexpr const char* choices[4][3]={
     {"roundwound","flatwound","steel"},{"single coil","split coil","twin coil"},
@@ -83,12 +107,16 @@ void bind() {
         show(card_lanes[lane],false);
         char label[]="frLabel0";
         label[7]=char('0'+lane);
-        op1f_text_set(picture,label,captions[lane],0,lane<2?OP1F_LEFT:OP1F_RIGHT);
         controls_cue[lane].bind(picture,lane);
-        char cue[]="m94Cue0";
-        cue[6]+=lane;
-        constexpr int estimated_width[]={31,58,31,24};
-        set_click_cue(picture,label,cue,lane<2?13:467,lane<2,estimated_width[lane]);
+        if(lane==1) {
+            set_pickup_caption(picture);
+        } else {
+            op1f_text_set(picture,label,captions[lane],0,lane<2?OP1F_LEFT:OP1F_RIGHT);
+            char cue[]="m94Cue0";
+            cue[6]+=lane;
+            constexpr int estimated_width[]={31,49,31,24};
+            set_click_cue(picture,label,cue,lane<2?13:467,lane<2,estimated_width[lane]);
+        }
         line[8]=char('0'+lane);
         for(unsigned side=0;side<2;++side) {
             line[9]=char('0'+side);
@@ -339,6 +367,8 @@ extern "C" void fret_frame(const Op1fFrame* frame) {
         hardware(values,modes,frame->ms);
         popup(modes,frame->ms);
         wave(frame->canvas,values[3],modes[3],frame->ms);
+        if(pickup_bitmap && frame->canvas)
+            op1f_paint_text(frame->canvas,pickup_x,pickup_fallback_y,pickup_caption,pickup_ink,1);
     }
     if((flags&OP1F_SHOWN_OFF) && frame->canvas)
         op1f_paint_text(frame->canvas,164,103,"switched off",OP1F_COLOUR(0xcc,0x1f,0x00),2);

@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "version": 12,
+      "items": [
+        "Shape Strike decay across a wider useful range.",
+        "Add Warm Mallet and Odd Resonator factory sounds."
+      ]
+    }
+  ]
+}

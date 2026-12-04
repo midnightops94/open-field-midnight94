@@ -1,9 +1,9 @@
 {
   "about": "Eight factory banks, WaveEdit WAV picker, and resonant per-voice low-pass.",
   "name": "wave",
-  "version": 24,
+  "version": 25,
   "interface": 1,
-  "build": "wave_v24",
+  "build": "wave_v25",
   "sources": [
     "examples/wave/audio.cpp",
     "examples/wave/audio_build.cpp",

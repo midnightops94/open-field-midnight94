@@ -66,7 +66,7 @@ struct Voice {
     int contour_lp, contour_hp, shape, spread, drive, sub, secondary;
     int last_output, fade_from;
     unsigned sub_phase, last_step, fade, slot;
-    bool started, held, active;
+    bool started, held, active, stacked;
 };
 static_assert(sizeof(Voice)<=144,"Virus per-voice size");
 struct Meter { unsigned energy, edge, envelope, phase; };
@@ -123,7 +123,8 @@ static inline int saturate(int x, int drive) {
                    gain<lower ? lower+((gain-lower)>>3) : gain;
     const int colored=lerp(x,clamp(knee,-23800,23800),drive);
     // Preserve subtle lift into the knee, especially for quiet playing.
-    return mul(colored,32767-(drive>>2));
+    const int compensation=32767-(drive>>2)-(mul(drive,drive)>>3);
+    return mul(colored,compensation);
 }
 static inline int nudge(int from,int to) {
     const int diff=to-from;
@@ -150,6 +151,14 @@ static void process(Voice& v,int* out,const int* words,unsigned step,unsigned mo
     const int contour=unit(words[4]), sub=unit(words[5]), resonance=unit(words[6]);
     const int amount=clamp(words[7],-16384,16383)*2;
     const bool initial=!v.started;
+    const bool stacked=mode!=0;
+    if (!initial && v.stacked!=stacked) {
+        // Retain all oscillator phases. Shape the output edge with the
+        // existing half-rate retrigger ramp, without running two banks.
+        v.fade_from=v.last_output;
+        v.fade=64;
+    }
+    v.stacked=stacked;
     if(initial) {
         v.shape=shape;v.spread=spread;v.drive=drive;v.sub=sub;v.secondary=contour;
     }

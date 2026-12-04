@@ -1,9 +1,9 @@
 {
   "about": "Original two-oscillator or three-saw virtual analog, with resonant filter and reactive virus dish.",
   "name": "virus",
-  "version": 11,
+  "version": 12,
   "interface": 1,
-  "build": "virus_v11",
+  "build": "virus_v12",
   "sources": [
     "examples/virus/virus.cpp",
     "examples/virus/card.s",

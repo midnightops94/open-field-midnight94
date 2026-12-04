@@ -1,8 +1,8 @@
 {
   "name": "bark",
-  "version": 16,
+  "version": 17,
   "interface": 1,
-  "build": "bark_v16",
+  "build": "bark_v17",
   "sources": [
     "examples/bark/bark.cpp",
     "examples/bark/page.cpp",

@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "version": 11,
+      "items": [
+        "Refine Cushion and detector timing.",
+        "In Pump, Shift-click gray for Free or Tempo release."
+      ]
+    }
+  ]
+}

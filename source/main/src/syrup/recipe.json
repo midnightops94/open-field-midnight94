@@ -1,8 +1,8 @@
 {
   "name": "syrup",
-  "version": 12,
+  "version": 14,
   "interface": 1,
-  "build": "syrup",
+  "build": "syrup_v14",
   "sources": [
     "audio.cpp",
     "dsp/core.cpp",

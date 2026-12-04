@@ -52,6 +52,23 @@ void Engine::controls(const Controls&c){c_=c;
  auto clamp=[](uint32_t x,uint32_t lo,uint32_t hi){return x<lo?lo:x>hi?hi:x;};
  c_.window=clamp(c.window,2646,22050);c_.grain=clamp(c.grain,529,7056);c_.speed=clamp(c.speed,32768,131072);
  c_.wu=min(c.wu,one);c_.gu=min(c.gu,one);c_.scatter=min(c.scatter,one);c_.mix=min(c.mix,one);c_.direction=c.direction>2?1:c.direction;
+ // Keep the published 30% starting point. Below it the live pattern
+ // approaches the dry rhythm; keep capture at its explicit Mix level.
+ constexpr uint32_t factory_scatter=32769u*9830u;
+ if(!c_.hold && c_.scatter<factory_scatter) {
+  const uint32_t travel=uint32_t(uint64_t(c_.scatter)*one/factory_scatter);
+  c_.mix=mul30(c_.mix,one/4+mul30(3*(one/4),travel));
+ }
+ // Leave more middle travel for reordered rhythm before the full
+ // randomized position, direction and pitch at the upper endpoint.
+ constexpr uint32_t knee=one*3/4;
+ constexpr uint32_t knee_amount=uint32_t(uint64_t(one)*3/5);
+ if(c_.scatter>factory_scatter && c_.scatter<knee) {
+  const uint32_t span=c_.scatter-factory_scatter;
+  c_.scatter=factory_scatter+mul30(span,715830309u);
+ } else if(c_.scatter>=knee) {
+  c_.scatter=knee_amount+uint32_t(uint64_t(c_.scatter-knee)*8/5);
+ }
  random_threshold_=uint32_t(uint64_t(c_.scatter)*4u/5u*4u);
  for(unsigned n=0;n<3;++n){
   const uint32_t speed=n==0 ? (3*c_.speed)>>2 : n==1 ? c_.speed : (3*c_.speed)>>1;
@@ -125,8 +142,10 @@ bool Engine::start_cut(const Cut&cut,uint32_t fade){
 }
 void Engine::tick(int32_t l,int32_t r,int32_t&ol,int32_t&orr){
  if(!ring_){ol=l;orr=r;return;}
- if(was_hold_&&!c_.hold){valid_=count_=mix_=0;saved_=false;repeats_=0;}was_hold_=c_.hold;
- if(!c_.hold&&!c_.bypass){
+ if(was_hold_&&!c_.hold&&!mix_){valid_=count_=0;saved_=false;repeats_=0;was_hold_=false;}
+ const bool releasing=was_hold_&&!c_.hold;
+ if(c_.hold)was_hold_=true;
+ if(!was_hold_&&!c_.bypass){
   store(0,l);store(1,r);write_=(write_+1)&ring_mask;++written_;
   valid_=min(full.frames,valid_+1);
  }
@@ -150,7 +169,7 @@ void Engine::tick(int32_t l,int32_t r,int32_t&ol,int32_t&orr){
   h.logical+=increment;h.pos=(h.pos+static_cast<uint32_t>(increment))&phase_mask;++h.age;if(!--h.left){for(unsigned k=i;k+1<count_;++k)h_[k]=h_[k+1];--count_;}
  }
  if(sum>one){++stats_.normalizations;wl=wl*one/int64_t(sum);wr=wr*one/int64_t(sum);} // audit wide helper before native use
- const uint32_t target=c_.bypass||(!count_&&!sum)?0:min(one,c_.mix),step=(one+44100u/100-1)/(44100u/100);
+ const uint32_t target=c_.bypass||releasing||(!count_&&!sum)?0:min(one,c_.mix),step=(one+44100u/100-1)/(44100u/100);
  if(mix_<target)mix_+=min(step,target-mix_);else mix_-=min(step,mix_-target);
  const uint32_t m=count_||sum?mix_:0;
  if (m == one) {

@@ -1,8 +1,8 @@
 {
   "name": "plonk",
-  "version": 11,
+  "version": 12,
   "interface": 1,
-  "build": "plonk_v11",
+  "build": "plonk_v12",
   "sources": [
     "plonk/plonk_audio.cpp",
     "plonk/plonk_core.cpp",
@@ -107,6 +107,14 @@
           {
             "name": "wood block",
             "file": "patches/wood-block.json"
+          },
+          {
+            "name": "warm mallet",
+            "file": "patches/warm-mallet.json"
+          },
+          {
+            "name": "odd resonator",
+            "file": "patches/odd-resonator.json"
           }
         ]
       }

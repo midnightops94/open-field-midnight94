@@ -5,6 +5,8 @@ namespace squash {
 constexpr int one = 1048576;
 constexpr int db_one = 65536;
 constexpr int db_per_octave = 394566;
+constexpr unsigned tempo_flag = 64;
+constexpr unsigned mode_mask = tempo_flag - 1;
 constexpr unsigned default_modes = 10; // Body, Rubber, Glue, Cool, encoded little-endian.
 
 inline int limit(int x, int lo, int hi) { return x < lo ? lo : x > hi ? hi : x; }
@@ -98,13 +100,23 @@ inline int protect(int x) {
 }
 
 inline int hot(int x) {
-    const int driven = limit(x + (x >> 1), -one, one);
-    return driven - mul(mul(mul(driven, driven), driven), 349525);
+    // Keep the low-level slope at unity and progressively flatten accents.
+    return x - mul(mul(mul(x, x), x), 286720);
 }
 
 struct Settings {
     int threshold, strength, blend, knee, rms, low_cut, character, heat, attack, release, makeup;
 };
+
+inline int tempo_samples(unsigned period, unsigned timing) {
+    // Period is a 96th beat in Q18 samples. Accept 40–300 BPM and ignore
+    // transport; no position, phase, or start/reset is implied.
+    if (period < 24084480 || period > 180633600) return 0;
+    const int half_beat = int((period * 3u) >> 14);
+    // Timing remains an attack control. In Pump Tempo it also chooses a
+    // release time constant from about a quarter to three-quarters beat.
+    return (half_beat >> 1) + product<15>(half_beat, int(timing));
+}
 
 inline Settings settings(const unsigned (&words)[4], unsigned modes) {
     const unsigned detector = modes % 3;
@@ -130,12 +142,18 @@ struct State {
     int rms_power, bass_left, bass_right, reduction;
     unsigned words[4], modes, valid;
 
-    void set(const unsigned (&w)[4], unsigned next_modes) {
+    void set(const unsigned (&w)[4], unsigned mode_word, unsigned period = 0) {
+        const unsigned native_modes = mode_word & mode_mask;
+        const bool tempo = (mode_word & tempo_flag) && (native_modes / 9) % 3 == 2;
+        const int samples = tempo ? tempo_samples(period, w[2]) : 0;
+        // Cache with modes to stay within the existing 128-byte reservation.
+        const unsigned next_modes = native_modes | (unsigned(samples) << 6);
         if (valid && words[0] == w[0] && words[1] == w[1] && words[2] == w[2] && words[3] == w[3]
             && next_modes == modes) return;
         for (unsigned i = 0; i < 4; ++i) words[i] = w[i];
         modes = next_modes;
-        target = settings(w, modes);
+        target = settings(w, native_modes);
+        if (samples) target.release = (one + (samples >> 1)) / samples;
         if (!valid) {
             live = target;
             rms_power = bass_left = bass_right = reduction = 0;

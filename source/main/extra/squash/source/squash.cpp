@@ -16,8 +16,8 @@ const char* const modes[][3] = {{"peaks", "body", "bass safe"}, {"rubber", "hard
                                {"tight", "glue", "pump"}, {"cool", "hot", nullptr}};
 
 struct Choice {
-    volatile unsigned events[4], recent, active;
-    unsigned seen[4];
+    volatile unsigned events[5], recent, active;
+    unsigned seen[5];
     bool save;
 };
 Choice choices_by_place[places]{};
@@ -32,6 +32,7 @@ unsigned current_modes(unsigned place) {
 }
 
 unsigned mode_at(unsigned all, unsigned lane) {
+    all &= squash::mode_mask;
     switch (lane) {
     case 0: return all % 3;
     case 1: return (all / 3) % 3;
@@ -53,10 +54,15 @@ void update_modes(unsigned place, unsigned now) {
         const int read = op1f_value_get(&op1f_card_squash, file, slot, "squash_modes", buf, sizeof(buf));
         if (read == OP1F_NOT_NOW) return;
         unsigned value = squash::default_modes;
-        if (read == 1 && buf[0] >= '0' && buf[0] <= '9') value = unsigned(buf[0] - '0');
-        if (read == 2 && buf[0] >= '1' && buf[0] <= '5' && buf[1] >= '0' && buf[1] <= '9') {
-            const unsigned n = unsigned(buf[0] - '0') * 10 + unsigned(buf[1] - '0');
-            if (n < 54) value = n;
+        if (read >= 1 && read <= 3 && (read == 1 || buf[0] != '0')) {
+            unsigned n = 0;
+            bool numeric = true;
+            for (int i = 0; i < read; ++i) {
+                const unsigned digit = unsigned(buf[i] - '0');
+                if (digit > 9) numeric = false;
+                n = n * 10 + digit;
+            }
+            if (numeric && n < 128 && (n & squash::mode_mask) < 54) value = n;
         }
         choice.active = value + 1;
     }
@@ -73,6 +79,13 @@ void update_modes(unsigned place, unsigned now) {
             choice.seen[lane] = seen;
         }
     }
+    const unsigned tempo_events = choice.events[4];
+    const unsigned tempo_steps = tempo_events - choice.seen[4];
+    choice.seen[4] = tempo_events;
+    if (tempo_steps & 1) {
+        next ^= squash::tempo_flag;
+        clicked = true;
+    }
     if (clicked) {
         choice.active = next + 1;
         choice.save = true;
@@ -82,8 +95,9 @@ void update_modes(unsigned place, unsigned now) {
         }
     }
     if (choice.save) {
-        char encoded[] = {char('0' + next / 10), char('0' + next % 10), 0};
-        choice.save = op1f_value_set(&op1f_card_squash, file, slot, "squash_modes", encoded + (next < 10)) != 0;
+        char encoded[] = {char('0' + next / 100), char('0' + (next / 10) % 10), char('0' + next % 10), 0};
+        const unsigned first = next < 10 ? 2 : next < 100 ? 1 : 0;
+        choice.save = op1f_value_set(&op1f_card_squash, file, slot, "squash_modes", encoded + first) != 0;
     }
 }
 
@@ -177,7 +191,7 @@ void animate(const int (&words)[4], unsigned all, unsigned pressure) {
     const unsigned cushion_mode = mode_at(all, 1);
     const unsigned spring_mode = mode_at(all, 2);
     const unsigned hot = mode_at(all, 3);
-    const int lid_y = 101 * 1024 + (22 * words[0] >> 5) + int(17 * pressure);
+    const int lid_y = 104 * 1024 + int(30 * pressure);
     const int width = 860 + (195 * words[1] >> 15) + int(123 * pressure >> 10);
     const int top = lid_y + 11 * 1024;
     const int height = (177 * 1024 - top) / 48;
@@ -215,16 +229,14 @@ extern "C" void squash_process(const Op1fEffectBlock* block) {
     if (block->fresh) state->valid = 0;
     unsigned words[4];
     for (unsigned i = 0; i < 4; ++i) words[i] = unsigned(squash::limit(block->values[i], 0, 32767));
-    state->set(words, current_modes(block->place));
-    int crest = 0;
+    state->set(words, current_modes(block->place), block->bytes >= 44 ? block->period : 0);
     for (unsigned i = 0; i < block->frames; ++i) {
         int l = block->left[i], r = block->right[i];
         state->step(l, r);
         block->left[i] = l;
         block->right[i] = r;
-        if (state->reduction > crest) crest = state->reduction;
     }
-    if (block->place < places) pressure_by_place[block->place] = unsigned(squash::limit(squash::mul(crest, 683), 0, 1024));
+    if (block->place < places) pressure_by_place[block->place] = unsigned(squash::limit(squash::mul(state->reduction, 683), 0, 1024));
 }
 
 extern "C" void squash_changed(unsigned where, unsigned slot, unsigned how) OP1F_NAMED("squash_changed");
@@ -236,7 +248,7 @@ extern "C" void squash_changed(unsigned where, unsigned slot, unsigned how) {
     auto& choice = choices_by_place[place];
     choice.active = 0;
     choice.save = false;
-    for (unsigned i = 0; i < 4; ++i) choice.seen[i] = choice.events[i];
+    for (unsigned i = 0; i < 5; ++i) choice.seen[i] = choice.events[i];
 }
 
 extern "C" void squash_shown(unsigned place, unsigned flags) OP1F_NAMED("squash_shown");
@@ -249,9 +261,19 @@ extern "C" void squash_shown(unsigned place, unsigned flags) {
 extern "C" int squash_input(const Op1fInput* event) OP1F_NAMED("squash_input");
 extern "C" int squash_input(const Op1fInput* event) {
     const unsigned place = shown_place;
-    if (!event || event->bytes < 40 || !event->mine || event->shift || event->thread != OP1F_KEY_THREAD ||
+    if (!event || event->bytes < 40 || !event->mine || event->thread != OP1F_KEY_THREAD ||
         place >= places || (shown_flags & ready) != OP1F_SHOWN_UP || event->key < 54 || event->key > 57) return 0;
     const unsigned lane = event->key - 54;
+    if (event->shift) {
+        if (lane != 2 || mode_at(current_modes(place), lane) != 2) return 0;
+        if (event->what == OP1F_DOWN_SHIFT || event->what == OP1F_DOWN) {
+            auto& choice = choices_by_place[place];
+            ++choice.events[4];
+            choice.recent = lane;
+            return 1;
+        }
+        return event->what == OP1F_UP;
+    }
     if (event->what == OP1F_DOWN) {
         auto& choice = choices_by_place[place];
         ++choice.events[lane];
@@ -278,14 +300,17 @@ extern "C" void squash_frame(const Op1fFrame* frame) {
     for(unsigned i=0;i<3;++i) main_cues[i].show(mode_at(mode,i));
     heat_cue.show(mode_at(mode,3));
     const unsigned lane = choices_by_place[place].recent;
-    const int popup = popup_open && !covered && !bypass ? int(lane * 4 + mode_at(mode, lane)) : -1;
+    const bool pump = lane == 2 && mode_at(mode, lane) == 2;
+    const bool sync = pump && (mode & squash::tempo_flag);
+    const int popup = popup_open && !covered && !bypass ? int(lane * 4 + mode_at(mode, lane) + (sync ? 16 : 0)) : -1;
     if (popup != previous_popup) {
         visible(overlay, popup >= 0);
         if (popup >= 0) {
             const unsigned tile = lane == 3 ? lane + mode_at(mode, lane) : lane;
             for (unsigned i = 0; i < 5; ++i) visible(icon[i], i == tile);
             op1f_text_set(document, "modeTitle", titles[lane], 165, OP1F_CENTRE);
-            op1f_text_set(document, "modeValue", modes[lane][mode_at(mode, lane)], 165, OP1F_CENTRE);
+            op1f_text_set(document, "modeValue", pump ? (sync ? "pump tempo" : "pump free") :
+                          modes[lane][mode_at(mode, lane)], 165, OP1F_CENTRE);
         }
         previous_popup = popup;
     }

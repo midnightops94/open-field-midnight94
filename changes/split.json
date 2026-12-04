@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "version": 10,
+      "items": [
+        "Reduce insertion gain at typical settings.",
+        "Make Fold build later in its range."
+      ]
+    }
+  ]
+}

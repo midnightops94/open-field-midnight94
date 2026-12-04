@@ -160,8 +160,13 @@ void render(Voice& v, Controls params, u32 step, i32* __restrict out, unsigned c
         for (unsigned i = 0; i < 2*count; ++i) out[i] = 0;
         return;
     }
-    const i32 strike2 = q15(params.strike, params.strike);
-    const i32 decay_time = q12(287 + q15(7086, strike2), v.time_variation);
+    // Match the dry and sustained endpoints. Space intermediate detents
+    // in time ratios so the control has useful travel around a tuned mallet.
+    constexpr i32 times[] = {287, 418, 595, 863, 1240, 1820, 2720, 4420, 7373};
+    const unsigned strike = unsigned(params.strike);
+    const i32 duration = strike == unity ? times[8]
+        : lookup(times, strike >> 12, (strike >> 4) & 255u);
+    const i32 decay_time = q12(duration, v.time_variation);
     const u32 decay_samples = (static_cast<u32>(decay_time) * 22050u + 512) >> 10;
     if (v.cached_decay_samples != decay_samples) {
         v.cached_decay_samples = decay_samples;

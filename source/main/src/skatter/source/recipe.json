@@ -1,9 +1,9 @@
 {
   "about": "skatter stereo effect for Open-Field 0.12",
   "name": "skatter",
-  "version": 11,
+  "version": 12,
   "interface": 1,
-  "build": "skatter_v11",
+  "build": "skatter_v12",
   "sources": [
     "examples/skatter/skatter.cpp",
     "examples/skatter/standard_turns.cpp",

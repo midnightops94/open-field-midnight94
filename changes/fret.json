@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "version": 16,
+      "items": [
+        "Tighten upper palm damping and smooth active-note retriggers.",
+        "Pickup label leaves room for the click cue."
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "about": "Three moving stereo taps with independently shaped motion and wet tone.",
   "name": "orbit",
-  "version": 9,
+  "version": 11,
   "interface": 1,
-  "build": "orbit_v9",
+  "build": "orbit_v11_fine_rate_centre",
   "sources": [
     "examples/orbit/orbit.cpp",
     "examples/orbit/card.s",
@@ -35,7 +35,7 @@
         "tails": false,
         "wagons": true,
         "cycles": 56000,
-        "state_bytes": 8268,
+        "state_bytes": 8272,
         "state_align": 4,
         "process": "orbit_process",
         "reset": "orbit_reset",

@@ -15,6 +15,8 @@
 <g id="sat2" transform="translate(62 0)"><path d="M248,108C248,112 244,116 240,116C236,116 232,112 232,108C232,104 236,100 240,100C244,100 248,104 248,108Z" fill="#0c1014" stroke="#de5b46" stroke-width="1"/><path d="M244,108C244,110 242,112 240,112C238,112 236,110 236,108C236,106 238,104 240,104C242,104 244,106 244,108Z" fill="#de5b46"/><g id="halo2"><path d="M252,108C252,115 247,120 240,120C233,120 228,115 228,108C228,101 233,96 240,96C247,96 252,101 252,108Z" fill="none" stroke="#de5b46" stroke-width="1"/></g></g>
 <g id="main0"><g id="l0"><path d="M13,20V10" fill="none" stroke="#7caacb" stroke-width="1"/></g><g id="orbitSine" display="none"><g transform="translate(0 10)"><path d="M1 7c2 0 2-4 4-4s2 4 4 4h2" fill="none" stroke="#7caacb" stroke-width="1.35"/></g></g><g id="orbitTriangle" display="none"><g transform="translate(0 10)"><path d="M1 6l2-3 5 5 3-3" fill="none" stroke="#7caacb" stroke-width="1.35"/></g></g><g id="orbitSlip" display="none"><g transform="translate(0 10)"><path d="M1 7c3 0 5 0 6-4l2 2 2 1" fill="none" stroke="#7caacb" stroke-width="1.35"/></g></g></g>
 <g id="v0"><path d="M13,68V33" fill="none" stroke="#cdd0c2" stroke-width="1"/></g>
+<g id="rateFine" display="none"><path d="M13,49V33" fill="none" stroke="#cdd0c2" stroke-width="1"/></g>
+<g id="rateTitle" display="none"><path d="M49,22V8" fill="none" stroke="#e5e8dd" stroke-width="1.65"/></g>
 <g id="driftTitle"><g id="l1"><path d="M13,166V156" fill="none" stroke="#b28859" stroke-width="1"/></g></g>
 <g id="driftValue"><g id="v1"><path d="M13,212V177" fill="none" stroke="#cdd0c2" stroke-width="1"/></g></g>
 <g id="main2"><g id="l2"><path d="M467,20V10" fill="none" stroke="#aeb3b1" stroke-width="1"/></g></g>

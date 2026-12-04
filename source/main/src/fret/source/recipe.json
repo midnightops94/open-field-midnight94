@@ -1,8 +1,8 @@
 {
   "name": "fret",
-  "version": 12,
+  "version": 16,
   "interface": 1,
-  "build": "fret_v12",
+  "build": "fret_v16_native_pickup_anchor",
   "sources": [
     "fret/audio.cpp",
     "fret/page.cpp",
@@ -44,7 +44,7 @@
             "start": 12451
           },
           {
-            "name": "position",
+            "name": "pickup position",
             "low": 0,
             "high": 32767,
             "start": 16384
@@ -68,7 +68,7 @@
             "start": 0
           },
           {
-            "name": "pickup",
+            "name": "pickup type",
             "low": 0,
             "high": 32767,
             "start": 16384

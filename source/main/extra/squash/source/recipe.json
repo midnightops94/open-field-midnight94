@@ -1,9 +1,9 @@
 {
   "about": "Squash stereo compressor for the Open-Field effect interface",
   "name": "squash",
-  "version": 9,
+  "version": 11,
   "interface": 1,
-  "build": "squash_v9",
+  "build": "squash_v11_pump_tempo",
   "sources": [
     "examples/squash/squash.cpp",
     "examples/squash/page_math.cpp",

@@ -100,7 +100,9 @@ static inline void set_target(Engine& e, Controls p) {
     const uint32_t shape_edge = s > 19660u ? (s - 19660u) * 5u / 2u : 0;
     const uint32_t morph_edge = m > 19660u ? (m - 19660u) * 5u / 2u : 0;
     const uint32_t edge = shape_edge > morph_edge ? shape_edge : morph_edge;
-    const uint32_t rq = lookup(cube::q_q12, r) + 3u * squared + 14u * edge;
+    const uint32_t upper_resonance = r > 24576u ? (r - 24576u) * 4u : 0;
+    const uint32_t crown = (upper_resonance * upper_resonance) >> 15;
+    const uint32_t rq = lookup(cube::q_q12, r) + 3u * squared + 14u * edge + 12u * crown;
     // Recover body at low and middle settings. Back the direct branch
     // away where the narrow modes are intended to dominate the sound.
     e.target_direct = uint16_t(27600u - ((r * 8500u) >> 15) - ((edge * 12400u) >> 15));
@@ -122,6 +124,11 @@ static inline void set_target(Engine& e, Controls p) {
     // the middle band further in the opposite direction.
     constexpr int32_t shape_spread[] = {-93500, 40000, 139000};
     constexpr int32_t morph_spread[] = {66000, -102000, 132000};
+    // Near the middle Shape family, stretch the second and third formants
+    // farther at either Morph edge while leaving the Wood and Metal anchors.
+    const uint32_t distance_from_voice = s > 16384u ? s - 16384u : 16384u - s;
+    const uint32_t voice_focus = distance_from_voice >= 8192u ? 0u : 32767u - 4u * distance_from_voice;
+    const int32_t vowel = step(0, int32_t(m) - 16384, voice_focus, 15);
 
     for (unsigned band = 0; band < 3u; ++band) {
         const unsigned f0 = family * 6u + band;
@@ -130,7 +137,8 @@ static inline void set_target(Engine& e, Controls p) {
         const int32_t hi = lerp(log_frequencies[f1], log_frequencies[f1 + 3u], m);
         const int32_t spread = step(0, shape_spread[band], shape_edge, 15) +
                                step(0, morph_spread[band], morph_edge, 15);
-        const int32_t tuned = lerp(lo, hi, shape) + spread;
+        const int32_t vowel_spread = band == 1u ? vowel * 2 : band == 2u ? -vowel : 0;
+        const int32_t tuned = lerp(lo, hi, shape) + spread + vowel_spread;
         const uint32_t log = uint32_t(tuned < 360448 ? 360448 :
                                      tuned > 884736 ? 884736 : tuned);
         const unsigned octave = log >> 16;
@@ -155,7 +163,8 @@ static inline void set_target(Engine& e, Controls p) {
         const unsigned correction = unsigned(b0_remainder != 0) + unsigned(b0_remainder > den - b0_remainder);
         const int32_t a2 = int32_t(one - 2u * uint32_t(b0) - correction);
         const int32_t family_gain = lerp(weights[family][band], weights[family + 1u][band], shape);
-        const unsigned emphasis = (edge * (band == 1 ? 15300u : 10800u)) >> 15;
+        const unsigned emphasis = ((edge * (band == 1 ? 15300u : 10800u)) >> 15) +
+                                  ((crown * (band == 1 ? 6800u : 2800u)) >> 15);
         const int32_t original_gain = ((family_gain * int32_t(trim) + 16384) >> 15) + int32_t(emphasis);
         // Slightly lift the resonant bands without overflowing the Q15 word.
         // Keep the existing output soft knee as the final headroom guard.
@@ -218,6 +227,10 @@ template<bool paired_coefficients=false>
 static inline void process(Engine& e, const int32_t* l, const int32_t* r, int32_t* ol,
                     int32_t* or_, unsigned frames, uint16_t mix,
                     ResonanceRoom* room = nullptr, unsigned tail_level = 0, unsigned morph = 0) {
+    // Peak near one-third wet; zero compensation at both endpoints. Compute
+    // once per block and apply only to wet, before the existing soft knee.
+    const uint32_t middle = mix < 10922u ? uint32_t(mix) * 3u : ((32767u - mix) * 3u) >> 1;
+    const uint16_t wet_makeup = uint16_t((middle * 6400u) >> 15);
     // State bounds, pinned gains and Q30 coefficients keep every accumulator below 2^31.
     for (unsigned frame = 0; frame < frames; ++frame) {
         const bool tail = room && (tail_level || room->level);
@@ -251,7 +264,7 @@ static inline void process(Engine& e, const int32_t* l, const int32_t* r, int32_
             }
             if (mix) {
                 constexpr int32_t limit = (1 << 22) - 1;
-                const int32_t w = contain_wet(wet);
+                const int32_t w = contain_wet(wet + gain_q15(wet, wet_makeup));
                 const int32_t scaled = mix == 32767u ? w : clamp_sym(mix_sample(x, w, mix), limit);
                 output[frame] = scaled * 512;
             } else if (output != input) {

@@ -36,14 +36,15 @@ def strength_curve():
         else:
             x = (i - keep) / (256 - keep)
             straight = lower + (upper - lower) * x
-            yield .25 * old + .75 * straight
+            old_weight = .25 if i == 255 else .10
+            yield old_weight * old + (1 - old_weight) * straight
 
 
 data = [
     '/* Generated from the mathematical curves in generate_tables.py. */\n#pragma once\nnamespace squash {\n',
     f'constexpr int smooth = {round(Q * coefficient(7))};\n',
     f'constexpr int rms_speed = {round(Q * coefficient(8))};\n',
-    f'constexpr int bass_speed = {round(Q * (1 - math.exp(-2 * math.pi * 138 / SAMPLE_RATE)))};\n',
+    f'constexpr int bass_speed = {round(Q * (1 - math.exp(-2 * math.pi * 155 / SAMPLE_RATE)))};\n',
     table('log_db', (20 * math.log10(1 + i / 256) for i in range(257)), DB),
     table('root_norm', (math.sqrt(1 + i / 256) for i in range(257))),
     table('make_gain', (10 ** ((-96 + i / 8) / 20) for i in range(865))),
@@ -53,7 +54,7 @@ data = [
     table('strength_curve', strength_curve()),
 ]
 
-for mode, (alo, ahi, rlo, rhi) in enumerate(((.18, 29, 25, 380), (2.2, 55, 65, 650), (.45, 8, 110, 1150))):
+for mode, (alo, ahi, rlo, rhi) in enumerate(((.18, 25, 23, 310), (2.2, 55, 65, 650), (.65, 11, 155, 1250))):
     data += [table(f'attack_{mode}', time_profile(alo, ahi)),
              table(f'hard_{mode}', time_profile(alo, ahi, .36)),
              table(f'release_{mode}', time_profile(rlo, rhi))]

@@ -12,6 +12,7 @@ using u32 = uint32_t;
 constexpr i32 sample_unity = 1 << 27;
 constexpr i32 section_limit = sample_unity * 4;
 constexpr i32 output_knee = sample_unity * 7 / 8;
+constexpr i32 wet_ceiling = sample_unity * 15 / 16; // 0.56 dB wet headroom.
 constexpr unsigned section_count = 3;
 constexpr unsigned values_per_section = 3;
 constexpr unsigned morph_frames = 64;
@@ -67,8 +68,9 @@ struct TablePosition {
 };
 
 TablePosition cutoff_position(u16 control) noexcept {
-    // The breakpoints contain 16%, 66%, and 18% of the control's travel.
-    constexpr u32 mid_low = 10486;
+    // Give 70% of the travel to 180 Hz–5 kHz. The top segment and
+    // open factory setting retain their exact original coefficients.
+    constexpr u32 mid_low = 7864;
     constexpr u32 mid_high = 53739;
     if (control == 65535) return {112, 0};
     if (control >= mid_high) {
@@ -135,7 +137,8 @@ void configure(State& state, const Parameters& parameters) noexcept {
         // Remaining q values are 0.517638, 0.707107, 1.931852 at Res zero.
         // Only the last section's damping changes. Q=16 is a finite hot ring.
         const u32 resonance = parameters.resonance == 65535 ? 65536u : parameters.resonance;
-        const u32 curve = resonance == 65536u ? 65536u : (resonance * resonance) >> 16;
+        const u32 squared = resonance == 65536u ? 65536u : (resonance * resonance) >> 16;
+        const u32 curve = (3 * squared + resonance) >> 2;
         const u32 last_damping = 8481 - ((7457u * curve) >> 16);
         set_section(next, g, 31651);
         set_section(next + values_per_section, g, 23170);
@@ -143,7 +146,15 @@ void configure(State& state, const Parameters& parameters) noexcept {
     }
     const auto drive_position = gain_position(parameters.drive);
     next[pre_gain_index] = static_cast<i32>(table_value(input_gain, drive_position));
-    next[compensation_index] = static_cast<i32>(table_value(drive_compensation, drive_position));
+    const u32 compensation = table_value(drive_compensation, drive_position);
+    const u32 dark = parameters.cutoff < 24576 ? (24576 - parameters.cutoff) >> 3 : 0;
+    const u32 hot_resonance = parameters.resonance > 49152 ? (parameters.resonance - 49152) >> 1 : 0;
+    const u32 hot_drive = parameters.drive > 32768 ? parameters.drive - 32768 : 0;
+    // Dark settings keep up to 1.5 dB more shaped signal. The high-drive,
+    // high-Q corner gives back up to 2.5 dB before the LP stack can ring.
+    const u32 dark_lift = (dark * parameters.drive) >> 16;
+    const u32 peak_trim = (hot_resonance * hot_drive) >> 15;
+    next[compensation_index] = static_cast<i32>((compensation * (16384 + dark_lift - peak_trim)) >> 14);
     next[wet_gain_index] = static_cast<i32>(table_value(trim_gain, gain_position(parameters.wet_trim)));
     next[mix_index] = parameters.mix == 65535 ? 65536 : parameters.mix;
 
@@ -247,7 +258,7 @@ i32 process_channel(State& state, unsigned side, i32 input) noexcept {
     if (mix == 0) return input;
 
     const i32 trimmed = multiply<14>(sample, static_cast<u32>(state.current[wet_gain_index] >> ramp_bits));
-    const i32 wet = compress(trimmed, output_knee, 2, sample_unity - 1);
+    const i32 wet = compress(trimmed, output_knee, 2, wet_ceiling);
     return (dry + multiply<16>(wet - dry, mix)) * 16;
 }
 

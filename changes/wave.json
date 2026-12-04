@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "version": 25,
+      "items": [
+        "Remember the selected bank for each sound slot."
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 namespace organ_drive {
 using organ_fast::product_q15;
 
-enum class Curve { off, first, second, both, continuous };
+enum class Curve { off, first, second, both, continuous, variable };
 struct Plan {
     Curve curve;
     int grit;
@@ -31,7 +31,7 @@ inline Plan prepare(unsigned raw) {
     }
 }
 
-inline int saturate(int x) {
+__attribute__((always_inline)) inline int saturate(int x) {
     const unsigned magnitude = unsigned(x < 0 ? -x : x);
     if (magnitude >= 8u * organ_fixed::one)
         return x < 0 ? -organ_fixed::saturation[256] : organ_fixed::saturation[256];
@@ -41,13 +41,15 @@ inline int saturate(int x) {
     return x < 0 ? -y : y;
 }
 
-inline int apply(const Plan& plan, int mono_q31) {
+template<Curve known = Curve::variable>
+__attribute__((always_inline)) inline int apply(const Plan& plan, int mono_q31) {
     // The complete Drive transfers are preserved at steady settings, here
     // applied to a single voice. Tone is represented in signed Q23 below.
-    if (plan.curve == Curve::off) return mono_q31;
+    const Curve curve = known == Curve::variable ? plan.curve : known;
+    if (curve == Curve::off) return mono_q31;
     const int clean = (mono_q31 >> 9) * 2;
     int output;
-    switch (plan.curve) {
+    switch (curve) {
     case Curve::first:
         output = product_q15(clean, 24576) + (saturate(3 * clean) >> 2);
         break;
@@ -63,5 +65,29 @@ inline int apply(const Plan& plan, int mono_q31) {
         break;
     }
     return organ_fixed::clamp(product_q15(output, plan.gain), -organ_fixed::one, organ_fixed::one - 1) * 256;
+}
+// "dry" came from the oscillator's Q23 output. All five curves also
+// return Q23 in a Q31 word, so the endpoints preserve every rendered bit.
+template<Curve from, Curve to>
+inline int transition(const Plan& previous, const Plan& next, int dry, unsigned pair) {
+    int old_shaped, new_shaped;
+    if (from == Curve::second && to == Curve::both) {
+        // Two detents share this saturator. Keep the Q23 operations in the
+        // same order as each standalone curve.
+        const int clean = (dry >> 9) * 2;
+        const int six = saturate(6 * clean);
+        const int body = clean >> 1;
+        old_shaped = organ_fixed::clamp(product_q15(body + (six >> 1), 12205),
+                                        -organ_fixed::one, organ_fixed::one - 1);
+        new_shaped = organ_fixed::clamp(product_q15(body + (saturate(3 * clean) >> 2) + (six >> 2), 14750),
+                                        -organ_fixed::one, organ_fixed::one - 1);
+    } else {
+        old_shaped = apply<from>(previous, dry) >> 8;
+        new_shaped = apply<to>(next, dry) >> 8;
+    }
+    // Linear Q15 interpolation. The pair indices 0 and 63 land exactly
+    // on 0 and 32768. Interior weights are within one code of pair / 63.
+    const int mix = int(pair) * 520 + ((int(pair) + 7) >> 3);
+    return (old_shaped + product_q15(new_shaped - old_shaped, mix)) * 256;
 }
 }
