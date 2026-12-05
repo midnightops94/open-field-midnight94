@@ -51,5 +51,13 @@
 <g id="v3"><path d="M467,212V177" fill="none" stroke="#cdd0c2" stroke-width="1"/></g>
 <g id="shift"><g id="tab0"><path d="M13,4H76C78,4 79,5 79,7V23C79,25 78,26 76,26H13C11,26 10,25 10,23V7C10,5 11,4 13,4Z" fill="none" stroke="#4c7da8" stroke-width="1"/><g id="s0"><path d="M44,20V10" fill="none" stroke="#e5e8dd" stroke-width="1.65"/></g></g><g id="tab1"><path d="M13,150H68C70,150 71,151 71,153V169C71,171 70,172 68,172H13C11,172 10,171 10,169V153C10,151 11,150 13,150Z" fill="none" stroke="#b28859" stroke-width="1"/><g id="s1"><path d="M40,166V156" fill="none" stroke="#e5e8dd" stroke-width="1.65"/></g></g><g id="tab2"><path d="M388,4H467C469,4 470,5 470,7V23C470,25 469,26 467,26H388C386,26 385,25 385,23V7C385,5 386,4 388,4Z" fill="none" stroke="#cdd0c2" stroke-width="1"/><g id="s2"><path d="M427,20V10" fill="none" stroke="#e5e8dd" stroke-width="1.65"/></g></g><g id="tab3"><path d="M356,150H467C469,150 470,151 470,153V169C470,171 469,172 467,172H356C354,172 353,171 353,169V153C353,151 354,150 356,150Z" fill="none" stroke="#cc1f00" stroke-width="1"/><g id="s3"><path d="M411,166V156" fill="none" stroke="#e5e8dd" stroke-width="1.65"/></g></g></g>
   </g>
-<g id="discName"><path d="M240,28V14" stroke="#cdd0c2" fill="none" stroke-width="1"/></g>
-<g id="browser" display="none"><path d="M73,55H407C412,55 416,59 416,64V169C416,174 412,178 407,178H73C68,178 64,174 64,169V64C64,59 68,55 73,55Z" fill="#0e1a22" stroke="#729cc4" stroke-width="1.2" /><path d="M79,86H401V131H79Z" fill="#233745" /><g id="choiceTitle"><path d="M240,78V63" stroke="#729cc4" fill="none" /></g><g id="choiceName"><path d="M240,119V97" stroke="#cdd0c2" fill="none" /></g><g id="choiceKind"><path d="M240,148V135" stroke="#aeb9bc" fill="none" /></g><g id="choiceHelp"><path d="M240,166V155" stroke="#cdd0c2" fill="none" /></g></g></svg>
+<g id="discName"><path d="M240,31V14" stroke="#cdd0c2" fill="none" stroke-width="1"/></g>
+<g id="browser" display="none">
+  <path d="M72,55H408Q416,55 416,63V170Q416,178 408,178H72Q64,178 64,170V63Q64,55 72,55Z"
+        fill="#101820" stroke="#465d70" stroke-width="1"/>
+  <path d="M84,87H396" fill="none" stroke="#416078" stroke-width="1"/>
+  <g id="choiceTitle"><path d="M84,80V68" fill="none" stroke="#87aac6" stroke-width="1"/></g>
+  <g id="choiceName"><path d="M84,118V96" fill="none" stroke="#e5e8dd" stroke-width="1"/></g>
+  <g id="choiceKind"><path d="M84,140V128" fill="none" stroke="#aeb9bc" stroke-width="1"/></g>
+  <g id="choiceHelp"><path d="M84,163V153" fill="none" stroke="#aeb9bc" stroke-width="1"/></g>
+</g></svg>

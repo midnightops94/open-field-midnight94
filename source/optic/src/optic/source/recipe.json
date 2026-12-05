@@ -1,9 +1,9 @@
 {
   "about": "Bright Rim disc sampler and preloaded SFZ key and velocity zones.",
   "name": "optic",
-  "version": 21,
+  "version": 30,
   "interface": 1,
-  "build": "optic_v21_three_choirs",
+  "build": "optic_v30_disc_availability",
   "sources": [
     "examples/optic/optic.cpp",
     "examples/optic/bank/optic_pcm.cpp",

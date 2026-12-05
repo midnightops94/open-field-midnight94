@@ -1,3 +1,11 @@
+## Optic 30
+
+- Load SFZ instruments with up to 12 MiB of WAV data per instrument.
+- See only the sound title on the main screen, and hide old Disc choices when their bank is missing.
+- The four starter instruments still install with Optic.
+
+Optic 30 retains the four public companion instruments. The optional private audition library is not included.
+
 # Midnight94 2.0 release notes
 
 - **Optic 19** shows the shorter **C5 Grand** title in the picker and on the instrument screen. Saved selections and the starter SFZ/WAV keep the same filenames. The sampled instruments use their original sample rates on disk and the internal sample playback runs at 44.1 kHz, with output at the 88.2 kHz host rate.

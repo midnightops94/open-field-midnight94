@@ -20,3 +20,10 @@ for device in ampig squash; do cmp "$OUT/extra/$device/$device.pack" "packs/$dev
 ```
 
 Check release assets from the repository root with `sha256sum -c SHA256SUMS`. The install archive has its own checksum list using the on-device paths.
+
+## Exact Optic 30 pack
+
+```sh
+python3 source/optic/tools/build_new.py optic --sdk "$SDK49" --out "$OUT/optic.pack"
+cmp "$OUT/optic.pack" "packs/optic.pack"
+```

@@ -24,26 +24,7 @@ using optic_reader::Voice;
 constexpr unsigned slots = 8, voices = 6, library_room = 64;
 constexpr unsigned no_slot = slots;
 enum Folder : unsigned { samples_folder, auditions_folder, third_folder, fourth_folder, folder_count };
-constexpr unsigned starter_header = 44;
 constexpr char c5_starter_map[] = "C5 Grand Single.sfz";
-struct Starter {
-    const char* map;
-    const char* wav;
-    unsigned regions, frames, rate, channels;
-    constexpr unsigned bytes() const { return starter_header + frames * channels * 2; }
-};
-// Only these exact map/WAV pairs in Optic - 3 may read past the ordinary 2 MiB cap.
-constexpr Starter starters[] = {
-    {c5_starter_map, "C5 Grand Single.wav", 24, 2841600, 32000, 2},
-    {"Felt Upright.sfz", "Felt Upright.wav", 36, 2989359, 48000, 2},
-    {"Spanish Nylon.sfz", "Spanish Nylon.wav", 11, 1209712, 32000, 1},
-    {"Wurlitzer EP200.sfz", "Wurlitzer EP200.wav", 19, 1428528, 32000, 1},
-};
-constexpr bool starter_fits(const Starter& starter) {
-    return ((starter.bytes() + 3u) & ~3u) <= arena_bytes;
-}
-static_assert(starter_fits(starters[0]) && starter_fits(starters[1]) &&
-              starter_fits(starters[2]) && starter_fits(starters[3]), "one Optic arena per starter");
 constexpr int disc_step = 4681;  // The eight factory choices use the full saved knob word.
 static_assert(sizeof(Voice) <= 176, "Optic voice memory request");
 constexpr char keep_key[] = "optic_instrument";
@@ -55,12 +36,6 @@ struct Program {
     char name[40];
     Folder folder;
 };
-static const Starter* starter_for(const Program& program) {
-    if (program.folder == third_folder)
-        for (const auto& starter : starters)
-            if (field_pcm::equal(program.name, starter.map)) return &starter;
-    return nullptr;
-}
 struct Bank {
     Instrument data;
     Program program;
@@ -92,8 +67,9 @@ static void load_bonus() {
     if (bonus_ready || bonus_attempted) return;
     if (!bonus_memory) bonus_memory = static_cast<unsigned char*>(op1f_memory(&op1f_card_optic, 3));
     if (!bonus_memory) return;
-    bonus_attempted = true;
     const int got = op1f_read(&op1f_card_optic, 0, "optic-discs.bin", bonus_memory, 688128);
+    if (got == OP1F_NOT_NOW) return;
+    bonus_attempted = true;
     if (got == 688128 && bonus_crc(bonus_memory, 688128) == 0x6cbe3acdu) {
         const unsigned mask = op1f_mask();
         optic_bonus_publish(bonus_memory);
@@ -112,11 +88,14 @@ static bool disk_seen;
 static const char* status;
 static unsigned status_until;
 static volatile unsigned seen_lane[voices], played_voice[voices], rendered, notes;
+static unsigned meter_seen[voices], meter_time[voices];
+constexpr unsigned reader_shift = 28, reader_mask = 3;
+constexpr unsigned voice_quiet_ms = 144;
 static unsigned shown = no_slot, shown_flags;
 
 static volatile bool selector_keys;
 static bool selector;
-static unsigned pick;
+static unsigned pick, picker_discs;
 static int residue;
 static field_ui::Gestures gestures;
 
@@ -165,13 +144,35 @@ static int find_bank(const Program& program) {
             same_program(banks[i].program,program)) return int(i);
     return -1;
 }
-static void detach_bank(unsigned side) {
-    // An old voice checks its latched epoch before every block. Publish the
-    // invalidation before any file read can overwrite the retired buffer.
+static void observe_voices(unsigned now) {
+    for (unsigned i = 0; i < voices; ++i) {
+        const unsigned serial = seen_lane[i];
+        if (serial != meter_seen[i]) {
+            meter_seen[i] = serial;
+            meter_time[i] = now;
+        }
+    }
+}
+static bool reserve_bank(unsigned now) {
+    // A whole-file read may write the staging arena before failing. Never
+    // stage into a slot's selection or into an arena a voice still reads.
     const unsigned mask = op1f_mask();
-    banks[side].epoch = 0;
-    for (unsigned slot = 0; slot < slots; ++slot) if (source[slot] == side + 1) source[slot] = 0;
+    observe_voices(now);
+    unsigned busy = 0;
+    for (unsigned slot = 0; slot < slots; ++slot) busy |= source[slot];
+    for (unsigned i = 0; i < voices; ++i) {
+        if (now - meter_time[i] <= voice_quiet_ms)
+            busy |= (played_voice[i] >> reader_shift) & reader_mask;
+    }
+    const bool available = busy != 3;
+    if (available) {
+        if (busy & (1u << work.side)) work.side ^= 1u;
+        // If the host later hands back a dormant voice, its epoch check
+        // prevents it from observing partly written or replaced samples.
+        banks[work.side].epoch = 0;
+    }
     op1f_unmask(mask);
+    return available;
 }
 static void attach_slot(unsigned slot, unsigned side) {
     source[slot] = side + 1;
@@ -227,19 +228,6 @@ static const char* check_ranges(Instrument& data) {
     return nullptr;
 }
 
-static bool valid_starter_map(const Instrument& data, const Starter& starter) {
-    if (data.count != starter.regions || data.files != 1 || !field_pcm::equal(data.samples[0].name,starter.wav))
-        return false;
-    unsigned next = 0;
-    for (unsigned i = 0; i < data.count; ++i) {
-        const Region& r = data.regions[i];
-        if (r.offset != next || r.end < r.offset || r.end >= starter.frames || r.loop != no_loop)
-            return false;
-        next = r.end + 1;
-    }
-    return next == starter.frames;
-}
-
 static void advance_load(unsigned now) {
     if (!arena) {
         arena = static_cast<unsigned char*>(op1f_memory(&op1f_card_optic, 1));
@@ -249,50 +237,45 @@ static void advance_load(unsigned now) {
             return;
         }
     }
-    if (!work.staged) { detach_bank(work.side); work.staged = true; }
+    if (!work.staged) {
+        if (!reserve_bank(now)) { fail_load("SFZ banks in use", now); return; }
+        work.staged = true;
+    }
     Bank& bank = banks[work.side];
     Instrument& data = bank.data;
-    const Starter* starter = starter_for(work.program);
     if (!work.parsed) {
         const int got = op1f_read(&op1f_card_optic,work.program.folder,work.program.name,map_text,sizeof map_text);
         if (got == OP1F_NOT_NOW) return;
         if (got <= 0) { fail_load(got == OP1F_TOO_LARGE ? "SFZ map over 16 KiB" : "SFZ map missing", now); return; }
-        Parser parser(map_text, unsigned(got), data, starter ? starter->frames - 1 : wav_bytes / 2);
+        if (unsigned(got) > sizeof map_text) { fail_load("SFZ map read failed", now); return; }
+        Parser parser(map_text, unsigned(got), data);
         if (const char* error = parser.parse()) { fail_load(error, now); return; }
-        if (starter && !valid_starter_map(data,*starter)) {
-            fail_load("starter map invalid", now);
-            return;
-        }
         work.parsed = true;
         return;
     }
     if (work.next_file < data.files) {
         Sample& sample = data.samples[work.next_file];
-        const unsigned remaining = arena_bytes - work.used;
-        const unsigned limit = starter ? starter->bytes() : wav_bytes;
-        const unsigned room = remaining < limit ? remaining : limit;
-        if (room < 44) { fail_load("SFZ exceeds 12 MiB", now); return; }
+        // The documented whole-file read checks its room before writing.
+        // Each unique file consumes its complete RIFF bytes plus bank alignment.
+        const unsigned room = arena_bytes - work.used;
+        if (room < wave_header_bytes) { fail_load("SFZ exceeds 12 MiB", now); return; }
         auto* dst = arena + work.side * arena_bytes + work.used;
-        const int got = op1f_read(&op1f_card_optic,work.program.folder,sample.name,dst,room);
+        const int got = op1f_read(&op1f_card_optic, work.program.folder, sample.name, dst, room);
         if (got == OP1F_NOT_NOW) return;
         if (got <= 0) {
-            const char* too_large = room < limit ? "SFZ exceeds 12 MiB" :
-                                     starter ? "starter WAV too large" : "WAV over 2 MiB";
-            fail_load(got == OP1F_TOO_LARGE ? too_large : "sample missing", now);
+            const char* error = got == OP1F_TOO_LARGE ? "SFZ exceeds 12 MiB" :
+                                got == OP1F_NO_FILE ? "sample missing" : "WAV read failed";
+            fail_load(error, now);
             return;
         }
-        if (unsigned(got) > room || (starter && unsigned(got) != limit)) {
+        const unsigned bytes = unsigned(got);
+        if (bytes < wave_header_bytes || bytes > room || field_pcm::u32(dst + 4) != bytes - 8) {
             fail_load("WAV size invalid", now);
             return;
         }
-        sample.wave = field_pcm::parse(dst, unsigned(got));
+        sample.wave = field_pcm::parse(dst, bytes);
         if (!sample.wave.data) { fail_load("use mono/stereo PCM16", now); return; }
-        if (starter && (sample.wave.data != dst + starter_header || sample.wave.frames != starter->frames ||
-                        sample.wave.rate != starter->rate || sample.wave.channels != starter->channels)) {
-            fail_load("starter WAV invalid", now);
-            return;
-        }
-        work.used += (unsigned(got) + 3u) & ~3u;
+        work.used += (bytes + 3u) & ~3u;
         ++work.next_file;
         return;
     }
@@ -352,7 +335,8 @@ static void restore_values() {
         wanted[slot] = kept_program(slot);
         failed_slots &= ~(1u << slot);
         const int cached = find_bank(wanted[slot]);
-        source[slot] = cached < 0 ? 0u : unsigned(cached) + 1;
+        if (cached >= 0) source[slot] = unsigned(cached) + 1;
+        else if (!wanted[slot].name[0]) source[slot] = 0;
         ++revision;
     }
 }
@@ -381,18 +365,21 @@ static void selections(unsigned slot, unsigned now) {
             if (selector) set_selector(false);
             else if (is_loading() && work.manual) { stop_load(); say("load cancelled", now); }
         } else if (g.lane == 2) {
-            if (selector) pick = field_ui::browse(pick, optic_pcm::discs + library_size, g.delta, residue);
+            if (selector) pick = field_ui::browse(pick, picker_discs + library_size, g.delta, residue);
         } else if (!is_loading()) {
             if (!selector) {
                 // Retry on each open so a transient folder read cannot leave an empty picker cached.
                 list_instruments();
                 screen.shown_pick = -1;
-                pick = disc_lane[slot] >> 16;
+                // Keep row indices stable while the optional bank finishes
+                // loading. A newly opened picker sees the updated availability.
+                picker_discs = bonus_ready ? optic_pcm::discs : 1;
+                pick = bonus_ready ? disc_lane[slot] >> 16 : 0;
                 for (unsigned i = 0; i < library_size; ++i)
-                    if (same_program(wanted[slot],library[i])) pick = optic_pcm::discs + i;
+                    if (same_program(wanted[slot],library[i])) pick = picker_discs + i;
                 set_selector(true);
             } else {
-                if (pick < optic_pcm::discs) {
+                if (pick < picker_discs) {
                     if (keep_program(slot,nullptr)) {
                         wanted[slot] = {};
                         source[slot] = 0;
@@ -400,25 +387,70 @@ static void selections(unsigned slot, unsigned now) {
                         if (!op1f_param_set(&op1f_card_optic, 0, slot, 4, word)) cache_disc(slot, word);
                         ++revision;
                     } else say("could not save selection", now);
-                } else start_load(slot, library[pick - optic_pcm::discs], true, now);
+                } else start_load(slot, library[pick - picker_discs], true, now);
                 set_selector(false);
             }
         }
     }
 }
 
-static unsigned meter_seen[voices], meter_time[voices];
 static unsigned previous_glow = ~0u, previous_wear = ~0u, previous_tone = ~0u;
 static int previous_rotor;
-static field_ui::BoundedName disc_name, browser_name;
-// Stock reduced text shifts its committed title anchor on the Field. Keep
-// short titles at full size; wider names use the exactly centered bitmap.
-constexpr int disc_native_width=176, disc_name_width=224, browser_name_width=310;
+constexpr int disc_name_width=254;
+constexpr int browser_x=84, browser_name_width=308;
+static char disc_bitmap[40]{}, browser_bitmap[40]{};
+
+static void abbreviate_title(const char* source, unsigned length, unsigned visible, char (&out)[40]) {
+    if (visible>=length) {
+        copy(out,source);
+        return;
+    }
+    unsigned prefix=(visible*3+2)>>2;
+    unsigned suffix=visible-prefix;
+    while (prefix>1 && source[prefix-1]=='.') --prefix;
+    while (suffix>1 && source[length-suffix]=='.') --suffix;
+    for (unsigned i=0;i<prefix;++i) out[i]=source[i];
+    out[prefix]='.'; out[prefix+1]='.'; out[prefix+2]='.';
+    for (unsigned i=0;i<suffix;++i) out[prefix+3+i]=source[length-suffix+i];
+    out[prefix+3+suffix]=0;
+}
+
+static void fit_title(void* picture, const char* id, const char* source, int budget,
+                      unsigned align, char (&bitmap)[40]) {
+    char label[40];
+    unsigned length=0;
+    while (source[length]) ++length;
+    unsigned visible=length;
+    // Measure at the established title size. Adjust the copy, never the label transform.
+    for (unsigned attempt=0;attempt<3;++attempt) {
+        abbreviate_title(source,length,visible,label);
+        if (!op1f_text_set(picture,id,label,0,align)) break;
+        void* node=op1f_text_node(picture,id);
+        const int width=node ? op1f_text_width(picture,id) : 0;
+        if (width>0 && width<=budget) {
+            op1f_show(node,1);
+            bitmap[0]=0;
+            return;
+        }
+        if (width<=0 || visible<=6) break;
+        const unsigned fit=field_dsp::divide(visible*unsigned(budget-12),unsigned(width));
+        visible=fit>6 ? (fit<36 ? fit : 36) : 6;
+    }
+    if (void* node=op1f_text_node(picture,id)) op1f_show(node,0);
+    const unsigned bitmap_chars=field_dsp::divide(unsigned(budget+2),12);
+    abbreviate_title(source,length,length>bitmap_chars ? bitmap_chars-3 : length,bitmap);
+}
+
 
 static const char* program_title(const Program& program, char (&label)[40]) {
     if (program.folder == third_folder && field_pcm::equal(program.name, c5_starter_map))
         return "C5 Grand";
     return field_pcm::display_name(program.name,label,".sfz");
+}
+
+static void paint_status(void* canvas,const char* message,unsigned ink) {
+    const int width=op1f_paint_text(nullptr,0,0,message,ink,1);
+    op1f_paint_text(canvas,240-width/2,187,message,ink,1);
 }
 
 static void attach() {
@@ -453,8 +485,8 @@ static void attach() {
             s.glow[i] = op1f_node(s.picture,ring);
             s.tones[i] = op1f_node(s.picture,tone);
         }
-        field_ui::text(s.picture,"choiceTitle","optic discs");
-        field_ui::text(s.picture,"choiceHelp","blue select   /   red back");
+        op1f_text_set(s.picture,"choiceTitle","instruments",0,OP1F_LEFT);
+        op1f_text_set(s.picture,"choiceHelp","blue select / red back",0,OP1F_LEFT);
     }
     if (s.picture && !s.stood) s.stood = op1f_page_stand_in(&op1f_card_optic, 0, s.picture) != 0;
 }
@@ -483,9 +515,7 @@ static void draw(const Op1fFrame& frame, unsigned slot) {
     unsigned brightness = 0;
     int warp = 0;
     for (unsigned i = 0; i < voices; ++i) {
-        const unsigned serial = seen_lane[i];
         const unsigned signal = played_voice[i];
-        if (serial != meter_seen[i]) { meter_seen[i] = serial; meter_time[i] = frame.ms; }
         const unsigned age = frame.ms - meter_time[i];
         if (((signal >> 25) & 7u) != slot || age > 144u) continue;
         const unsigned level = signal & 255u;
@@ -522,31 +552,33 @@ static void draw(const Op1fFrame& frame, unsigned slot) {
     if (selected != s.choice || revision != s.drawn_revision) {
         char label[40];
         const char* name = active_source ? program_title(banks[active_source-1].program,label) : disc_names[selected];
-        if (disc_name.set(s.picture,"discName",name,disc_native_width,28,1024)) {
-            s.choice = selected;
-            s.drawn_revision = revision;
-        }
+        fit_title(s.picture,"discName",name,disc_name_width,OP1F_CENTRE,disc_bitmap);
+        s.choice = selected;
+        s.drawn_revision = revision;
     }
     field_ui::show(s.browser,selector);
     if (selector && s.shown_pick != int(pick)) {
         char label[40];
-        const Program* program = pick<optic_pcm::discs ? nullptr : &library[pick-optic_pcm::discs];
+        const Program* program = pick<picker_discs ? nullptr : &library[pick-picker_discs];
         const char* name = program ? program_title(*program,label) : disc_names[pick];
-        if (browser_name.set(s.picture,"choiceName",name,browser_name_width,119) &&
-            op1f_text_set(s.picture,"choiceKind",program ? op1f_card_optic.folders[program->folder].name
-                                                        : "factory disc",0,OP1F_CENTRE))
+        fit_title(s.picture,"choiceName",name,browser_name_width,OP1F_LEFT,browser_bitmap);
+        if (op1f_text_set(s.picture,"choiceKind",program ? op1f_card_optic.folders[program->folder].name
+                                                        : "Included",0,OP1F_LEFT))
             s.shown_pick = int(pick);
     } else if (!selector) s.shown_pick = -1;
     if (!frame.canvas) return;
-    disc_name.paint(frame.canvas,disc_name_width,18,field_ui::cream);
+    if (disc_bitmap[0]) {
+        const int width=op1f_paint_text(nullptr,0,0,disc_bitmap,0,2);
+        op1f_paint_text(frame.canvas,240-width/2,17,disc_bitmap,field_ui::cream,2);
+    }
     if (selector) {
-        browser_name.paint(frame.canvas,browser_name_width,105,field_ui::cream);
+        if (browser_bitmap[0]) op1f_paint_text(frame.canvas,browser_x,101,browser_bitmap,field_ui::cream,2);
         return;
     }
     constexpr unsigned cream = OP1F_COLOUR(0xcd,0xd0,0xc2);
     constexpr unsigned blue = OP1F_COLOUR(0x72,0x9c,0xc4);
     if (is_loading() && work.slot == slot) {
-        op1f_paint_text(frame.canvas,141,187,arena ? "loading SFZ   /   red cancel" : "preparing RAM   /   red cancel",cream,1);
+        paint_status(frame.canvas,arena ? "loading SFZ / red cancel" : "preparing RAM / red cancel",cream);
         const unsigned files = work.parsed ? banks[work.side].data.files : 0;
         if (files) {
             const unsigned fill = field_dsp::divide(work.next_file * 156u, files);
@@ -554,7 +586,7 @@ static void draw(const Op1fFrame& frame, unsigned slot) {
             if (fill) op1f_paint_box(frame.canvas,162,200,int(fill),2,blue);
         }
     } else if (status && int(status_until - frame.ms) > 0) {
-        op1f_paint_text(frame.canvas,160,187,status,cream,1);
+        paint_status(frame.canvas,status,cream);
     }
 }
 }
@@ -598,6 +630,7 @@ extern "C" int optic_input(const Op1fInput* e) {
 extern "C" void optic_frame(const Op1fFrame*) OP1F_NAMED("optic_frame");
 extern "C" void optic_frame(const Op1fFrame* f) {
     if (!f || f->bytes < 40) return;
+    observe_voices(f->ms);
     if (f->disk) { disk_seen = true; return; }
     if (disk_seen) {
         disk_seen = false;
@@ -616,8 +649,14 @@ extern "C" void optic_frame(const Op1fFrame* f) {
         selections(shown, f->ms);
     }
     const unsigned slot = up ? shown : last_played;
-    if (!is_loading() && !selector && slot < slots && !source[slot] && wanted[slot].name[0] && !(failed_slots & (1u << slot)))
-        start_load(slot, wanted[slot], false, f->ms);
+    if (!is_loading() && !selector && slot < slots && wanted[slot].name[0] && !(failed_slots & (1u << slot))) {
+        // An uncached preset recall keeps playing the previous bank until
+        // its replacement has passed validation, just like a picker load.
+        const unsigned active = source[slot];
+        if (!active || !same_program(banks[active - 1].program, wanted[slot]) ||
+            banks[active - 1].directory_revision != directory_revision)
+            start_load(slot, wanted[slot], false, f->ms);
+    }
     if (is_loading()) advance_load(f->ms);
     if (up) { attach(); if (screen.picture) draw(*f, shown); }
 }
@@ -689,7 +728,8 @@ extern "C" void optic_render(const Op1fVoiceBlock* b) {
         } else for (unsigned i = 0; i < b->frames * 2; ++i) b->out[i] = 0;
         const unsigned aperture = v.active ? unsigned(v.aperture >> 7) : 0;
         const int rotor = field_dsp::sine_lut(v.rotor) >> 7;
-        played_voice[b->voice] = (b->slot << 25) | (unsigned(rotor + 256) << 16) |
+        const unsigned reader = v.active && v.bank < 2 ? v.bank + 1 : 0;
+        played_voice[b->voice] = (reader << reader_shift) | (b->slot << 25) | (unsigned(rotor + 256) << 16) |
                                  ((aperture > 255 ? 255 : aperture) << 8) | (peak > 2040 ? 255 : peak >> 3);
         seen_lane[b->voice] = ++rendered;
     } else for (unsigned i = 0; i < b->frames * 2; ++i) b->out[i] = 0;

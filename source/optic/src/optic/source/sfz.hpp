@@ -4,7 +4,8 @@
 namespace optic_sfz {
 namespace {
 constexpr unsigned max_samples = 48, max_regions = 64, map_bytes = 16384;
-constexpr unsigned wav_bytes = 2u * 1024 * 1024, arena_bytes = 12u * 1024 * 1024;
+constexpr unsigned arena_bytes = 12u * 1024 * 1024, wave_header_bytes = 44;
+constexpr unsigned frame_limit = (arena_bytes - wave_header_bytes) / 2 - 1;
 constexpr unsigned unset = 0xffffffffu;
 
 enum Loop : unsigned char { no_loop, one_shot, continuous, sustain };
@@ -82,7 +83,6 @@ class Parser {
     enum Header { none, control, global, master, group, region } header = none;
     Defaults all, master_values, group_values, values;
     Instrument& result;
-    const unsigned frame_limit;
 
     bool comment(const char* at) const {
         return end - at >= 2 && at[0] == '/' && at[1] == '/';
@@ -200,8 +200,8 @@ class Parser {
     }
 
 public:
-    Parser(const char* data, unsigned bytes, Instrument& out, unsigned limit = wav_bytes / 2)
-        : next(data), end(data + bytes), result(out), frame_limit(limit) {}
+    Parser(const char* data, unsigned bytes, Instrument& out)
+        : next(data), end(data + bytes), result(out) {}
     const char* parse() {
         result.count = result.files = 0;
         if (end - next >= 3 && static_cast<unsigned char>(next[0]) == 0xef &&
