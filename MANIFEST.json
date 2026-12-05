@@ -123,9 +123,9 @@
     },
     {
       "id": "pong",
-      "version": 18,
-      "bytes": 148298,
-      "sha256": "c2f8150760cb72f586cfbc44e245b0335d89c5392ad9e1251ac852778a82d46a",
+      "version": 24,
+      "bytes": 266378,
+      "sha256": "7dedfdc378773360a090683f80445547b53d8ba9cd63fc1fc9c7f622213de297",
       "path": "packs/pong.pack",
       "install": "user/pk/pong.pack",
       "source": "source/pong",

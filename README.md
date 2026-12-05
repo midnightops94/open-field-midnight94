@@ -14,7 +14,7 @@ Sixteen synths and effects by [midnight94](https://github.com/midnightops94/open
 
 The Open-Field catalog supplies the files beside Optic and Wave when their listings include them. A local `+` pack upload sends only the pack. Catalog companion transfers require base 52 or newer. On an older setup, update Open-Field first and reconnect after it restarts. The full set is 32 transfers with base 53 already installed. Use smaller batches if the installer reports a lower available limit. [Catalog companion rules](https://github.com/LaP0573/open-field/blob/25caaab406da7d3ea96a781cd769f8badddcbb86/docs/catalog.md#files-for-the-packs-folders)
 
-The stable repository retains Optic 19 at `packs/optic.pack`; the Open-Field catalog separately pins Optic 21 with the same eight companion files. Use the catalog entry if you want Optic 21.
+The stable repository retains Optic 19 at `packs/optic.pack`; the Open-Field catalog lists Optic as a separately pinned update with the same eight companion files. Use the catalog for the current Optic release.
 
 ## Starter sounds
 

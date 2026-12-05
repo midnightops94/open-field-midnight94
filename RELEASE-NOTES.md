@@ -1,3 +1,11 @@
+## Pong 24
+
+- Get a tape-style pitch sweep when turning Table in Tape + MS.
+- Turn Table for smaller time steps, or hold Shift for finer control. Sync divisions are unchanged.
+- Try Tape Bounce and Comp Players. Max Rally and Input hold the loop.
+
+Pong 24 is the approved Field trial. This release does not claim that Open-Field can never disable the effect under a heavy load.
+
 # Approved device updates
 
 These pack updates are individual downloads; the 2.0 install ZIP remains the original snapshot.

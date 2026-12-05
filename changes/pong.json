@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 24,
+      "items": [
+        "Get a tape-style pitch sweep when turning Table in Tape + MS.",
+        "Turn Table for smaller time steps, or hold Shift for finer control. Sync divisions are unchanged.",
+        "Try Tape Bounce and Comp Players. Max Rally and Input hold the loop."
+      ]
+    }
+  ]
+}

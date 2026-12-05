@@ -6,12 +6,29 @@ namespace pong_rally {
 
 constexpr uint32_t legacy_knee = 24576;
 constexpr uint32_t maximum_repeats = 24;
-constexpr uint32_t sustain_rally_start = 30720; // Final 6.25% of Rally.
+constexpr uint32_t sustain_rally_start = 28672; // Final 12.5% of Rally, with the v18 endpoint.
 constexpr uint32_t sustain_input_start = 28672; // Final 12.5% of Input.
+
+inline bool hold(uint32_t rally, uint32_t input) {
+    return rally == 32767u && input == 32767u;
+}
+
+// Normal encoder detents span 983 words. After Hold, interpolate the
+// three finite targets and finish the extended zone at the fourth detent.
+inline uint32_t released_feedback(uint32_t rally, uint32_t input) {
+    constexpr uint32_t detent = 983u;
+    const uint32_t low = rally < input ? rally : input;
+    const uint32_t steps = 32767u - low;
+    if (steps >= 4u * detent) return 0;
+    constexpr uint16_t level[] = {65535, 65012, 63898, 61604, 52000};
+    const uint32_t index = steps / detent;
+    const uint32_t offset = steps - index * detent;
+    return level[index] - ((level[index] - level[index + 1]) * offset) / detent;
+}
 
 inline uint32_t sustain(uint32_t rally, uint32_t input) {
     if (rally <= sustain_rally_start || input <= sustain_input_start) return 0;
-    const uint32_t r = rally >= 32767u ? 65535u : (rally - sustain_rally_start) << 5;
+    const uint32_t r = rally >= 32767u ? 65535u : (rally - sustain_rally_start) << 4;
     const uint32_t i = input >= 32767u ? 65535u : (input - sustain_input_start) << 4;
     const uint32_t curve = (r * r + 65535u) >> 16;
     return (curve * i + 65535u) >> 16;

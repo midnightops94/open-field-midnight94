@@ -19,15 +19,15 @@ void* document;
 void* off_layer;
 
 bool requested, installed;
-void* layers[pong_live_pose::no_arrow], *wall_icons[3];
-void* player_icons[2], *texture_icons[3];
-unsigned shown_sync=2, player_cue=2, texture_cue=3;
+void* layers[pong_live_pose::no_arrow], *wall_icons[4];
+void* player_icons[3], *texture_icons[3];
+unsigned shown_sync=2, player_cue=3, texture_cue=3;
 bool player_measured, texture_measured;
-unsigned live_wall = 3, live_ball = pong_live_pose::no_arrow, live_arrow = pong_live_pose::no_arrow;
+unsigned live_wall = 4, live_ball = pong_live_pose::no_arrow, live_arrow = pong_live_pose::no_arrow;
 constexpr unsigned reference_pose[] = {4, 13, 22, 31, 40, 49};
 static_assert(sizeof(reference_pose) / sizeof(*reference_pose) == pong_live_pose::pose_count,
               "Each texture/player combination needs one mid-axis SVG reference");
-void* bars[12], *frames[2], *tiles[4], *icons[9];
+void* bars[12], *frames[2], *tiles[4], *icons[11];
 void* marks[6], *bodies[2][7], *needle;
 unsigned cached_controls[4], cached_mode = ~0u;
 unsigned drawn_card = ~0u;
@@ -43,10 +43,11 @@ char* digits(char* out, unsigned n) {
 unsigned number(const char* s) {
     unsigned n=0;
     for (; *s; ++s) {
-        if (*s<'0'||*s>'9'||n>35) return 0;
+        if (*s<'0'||*s>'9'||n>111) return 0;
         n=n*10+unsigned(*s-'0');
     }
-    return n<=35?n:0;
+    pong_instrument_choice::Choice decoded{};
+    return n<=111 && pong_instrument_choice::decode(n<<16,decoded)?n:0;
 }
 unsigned kind(unsigned p) {return p<8?unsigned(OP1F_KEEP_SYNTH):p<16?unsigned(OP1F_KEEP_DRUM):unsigned(OP1F_KEEP_MASTER);}
 unsigned slot(unsigned p) {return p<16?(p&7):0;}
@@ -112,14 +113,14 @@ void bind() {
     bind_cues(texture_icons,"px");
     for(unsigned i=0;i<12;++i)bars[i]=numbered("pongmix",i);
     for(unsigned i=0;i<4;++i)tiles[i]=numbered("pct",i);
-    for(unsigned i=0;i<9;++i)icons[i]=numbered("pci",i);
+    for(unsigned i=0;i<11;++i)icons[i]=numbered("pci",i);
     frames[0]=part("pc_frame");frames[1]=part("pc_panel");
     needle=part("pongspinmark");
     text("pongn0","TABLE");text("pongn1","RALLY");text("pongn2","SPIN",OP1F_CENTRE);text("pongn3","INPUT",OP1F_CENTRE);
     // Fit to the actual packed title, including the native renderer's metrics.
     // Match the measured Rally title and leave two more rendered pixels.
     align_cues(wall_icons,"pongn1",13,false,53,6);
-    constexpr int player_edge[]={9599,11573};
+    constexpr int player_edge[]={9599,11573,10880};
     constexpr int texture_edge[]={11753,11264,11264};
     player_measured=align_centered_cues(player_icons,"pongn2",434,player_edge);
     texture_measured=align_centered_cues(texture_icons,"pongn3",434,texture_edge);
@@ -128,10 +129,10 @@ void bind() {
 void draw_pose(pong_live_pose::Controls c,pong_instrument_choice::Choice mode) {
     const unsigned texture=mode.bits==12?0:mode.bits==8?1:2;
     pong_live_pose::Selection selection{};
-    if(!pong_live_pose::select(c,mode.wall,mode.parallel,texture,selection))return;
-    if(live_wall!=selection.material) {
-        if(live_wall<3)show(wall_icons[live_wall],false);
-        live_wall=selection.material;show(wall_icons[live_wall],true);
+    if(!pong_live_pose::select(c,mode.wall==3?1:mode.wall,mode.parallel,texture,selection))return;
+    if(live_wall!=mode.wall) {
+        if(live_wall<4)show(wall_icons[live_wall],false);
+        live_wall=mode.wall;show(wall_icons[live_wall],true);
     }
     if(live_ball!=selection.ball) {
         if(live_ball<pong_live_pose::no_arrow)show(layers[live_ball],false);
@@ -176,22 +177,22 @@ void draw(const unsigned* v,pong_instrument_choice::Choice ch) {
         text("pongn0",ch.sync?"TABLE SYNC":"TABLE MS");
         shown_sync=ch.sync;
     }
-    if(player_measured) show_cue(player_icons,player_cue,ch.parallel);
+    if(player_measured) show_cue(player_icons,player_cue,ch.comp?2u:unsigned(ch.parallel));
     if(texture_measured) show_cue(texture_icons,texture_cue,ch.bits==12?0u:ch.bits==8?1u:2u);
     text("pongv0",ch.sync?divisions[unsigned(pong_sync_word::division(v[0]))]:cv);
     digits(rv,pong_rally::repeats(v[1]));text("pongv1",rv);
     for(unsigned i=0;i<12;++i)show(bars[i],i<((v[3]*12u+16383u)/32767u));
 }
 void card(pong_instrument_choice::Choice c,unsigned selection) {
-    const char* title[]={"TABLE","WALL","PLAYERS","TEXTURE"};
-    const char* walls[]={"FOAM","WOOD","CONCRETE"};
-    const char* values[]={c.sync?"SYNC":"MS",walls[c.wall],c.parallel?"DOUBLES":"SINGLES",
+    const char* title[]={"TABLE","BOUNCE","PLAYERS","TEXTURE"};
+    const char* walls[]={"FOAM","WOOD","CONCRETE","TAPE"};
+    const char* values[]={c.sync?"SYNC":"MS",walls[c.wall],c.comp?"COMP":c.parallel?"DOUBLES":"SINGLES",
                           c.bits==12?"12 BIT":c.bits==8?"8 BIT":"4 BIT"};
-    const unsigned icon[]={8,2-c.wall,c.parallel?4u:3u,c.bits==12?5u:c.bits==8?6u:7u};
+    const unsigned icon[]={8,c.wall==3?9u:2-c.wall,c.comp?10u:c.parallel?4u:3u,c.bits==12?5u:c.bits==8?6u:7u};
     for(auto* f:frames)show(f,selection<4);
     const unsigned tile[]={3,0,1,2};
     for(unsigned i=0;i<4;++i)show(tiles[i],selection<4&&i==tile[selection]);
-    for(unsigned i=0;i<9;++i)show(icons[i],selection<4&&i==icon[selection]);
+    for(unsigned i=0;i<11;++i)show(icons[i],selection<4&&i==icon[selection]);
     // The native label keeps its first-use alignment, including on the empty first frame.
     text("poc_name", selection<4 ? title[selection] : "", OP1F_CENTRE);
     text("poc_value", selection<4 ? values[selection] : "", OP1F_CENTRE);

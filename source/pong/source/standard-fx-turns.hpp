@@ -4,13 +4,13 @@
 
 // Use the synth packs' queued adjustments at the effect's own parameter scale.
 // The key thread records detents. The display frame alone writes knob values.
-template<int Maximum>
+template<int Maximum, class TurnPolicy>
 struct StandardFxTurns {
     static constexpr unsigned places = 17; // eight synth, eight drum, master
     static constexpr int fine_step = (Maximum + 50) / 100;
     static constexpr int coarse_step = (3 * Maximum + 50) / 100;
     struct Move {
-        int offset, low, high;
+        int offset, low, high, limit;
         bool pending;
     };
 
@@ -50,11 +50,13 @@ struct StandardFxTurns {
         rest = total - steps * 1024;
         if (steps) {
             Move& adjustment = move[axis];
-            if (!adjustment.pending) adjustment = {0, 0, Maximum, true};
-            const int delta = steps * (fine ? fine_step : coarse_step);
+            const auto turn=TurnPolicy::select(owner-1,axis,fine,fine_step,coarse_step,Maximum);
+            if (!adjustment.pending)
+                adjustment = {0,0,turn.limit,turn.limit,true};
+            const int delta = steps * turn.step;
             // Composing bounded moves in order preserves reversal at the stops.
-            adjustment.low = clamp(adjustment.low + delta, 0, Maximum);
-            adjustment.high = clamp(adjustment.high + delta, 0, Maximum);
+            adjustment.low = clamp(adjustment.low + delta, 0, turn.limit);
+            adjustment.high = clamp(adjustment.high + delta, 0, turn.limit);
             adjustment.offset = adjustment.low == adjustment.high ? 0 : adjustment.offset + delta;
         }
         op1f_unmask(mask);
@@ -76,7 +78,8 @@ struct StandardFxTurns {
             int saved = 0;
             // Read the stored knob. Heard values are for animation, not edits.
             if (op1f_param_get(card, 0, place, axis, &saved) == 0) {
-                const int next = clamp(saved + adjustment.offset, adjustment.low, adjustment.high);
+                const int from=adjustment.limit==Maximum?saved:clamp(saved,0,adjustment.limit);
+                const int next = clamp(from + adjustment.offset, adjustment.low, adjustment.high);
                 if (next != saved) op1f_param_set(card, 0, place, axis, next);
             }
         }
@@ -90,11 +93,11 @@ inline int standard_fx_input_result(const Op1fInput* event,
     return legacy ? legacy(event) : 0;
 }
 
-#define OP1F_STANDARD_FX_BRIDGE(name, maximum, legacy_input) \
+#define OP1F_STANDARD_FX_BRIDGE(name, maximum, legacy_input, turn_policy) \
     extern "C" const Op1fCard op1f_card_##name OP1F_NAMED("op1f_card_" #name); \
     extern "C" void name##_frame(const Op1fFrame*) OP1F_NAMED(#name "_frame"); \
     extern "C" void name##_shown(unsigned, unsigned) OP1F_NAMED(#name "_shown"); \
-    namespace { StandardFxTurns<maximum> standard_turns; } \
+    namespace { StandardFxTurns<maximum, turn_policy> standard_turns; } \
     extern "C" void name##_standard_frame(const Op1fFrame* f) OP1F_NAMED(#name "_standard_frame"); \
     extern "C" void name##_standard_frame(const Op1fFrame* f) { \
         standard_turns.apply(&op1f_card_##name, f); \

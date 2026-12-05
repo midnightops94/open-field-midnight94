@@ -1,6 +1,7 @@
 #pragma once
 
 #include "source/effects/modulation_math.hpp"
+#include "packed/tables.hpp"
 
 namespace pong_texture {
 using mod_fx::i32;
@@ -19,14 +20,26 @@ constexpr unsigned first_shift12=15u;
 constexpr u32 first_step12=1u<<first_shift12;
 constexpr u32 bias12=256u*first_step12;
 
+// Decode the sign-independent magnitude segment in one fixed lookup.
+// Full-scale negative reaches bucket 257; the old tree capped it at 7.
+static constexpr uint8_t segment12[258]={
+ 0,0,1,1,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,
+ 4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+ 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,
+ 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
+ 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,
+ 6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+ 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+ 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+ 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+ 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+ 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+};
+
 inline i32 encode12(i32 sample){
  const u32 absolute=magnitude(sample);
  if(absolute<first_step12)return 0;
- u32 range=absolute+bias12;
- unsigned segment=0;
- if(range>=16u*bias12){range>>=4;segment+=4;}
- if(range>=4u*bias12){range>>=2;segment+=2;}
- if(range>=2u*bias12)++segment;
+ const unsigned segment=segment12[(absolute+bias12)>>23];
  const u32 step=first_step12<<segment;
  const u32 base=(bias12<<segment)-bias12;
  const u32 code=256u*segment+((absolute-base+step/2u)>>(first_shift12+segment));
@@ -43,6 +56,20 @@ inline i32 decode12(i32 code){
  return code<0?-sample:sample;
 }
 
+// Exact forward map of the existing 8-bit thresholds. Below 1024
+// index every magnitude. Above it at most one edge crosses a 32-word bin.
+#include "encode8_lookup.inc"
+inline u32 encode8(i32 sample){
+ const u32 half=magnitude(sample)>>16;
+ u32 code;
+ if(half<1024u)code=encode8_small[half];
+ else if(half==32768u)code=127;
+ else{
+  code=encode8_coarse[(half>>5)-32u];
+  code+=half>=pong_codec_tables::threshold8[code+1u];
+ }
+ return code|((sample<0&&half)?128u:0u);
+}
 // Keep the signed nibble and its three loudest reconstruction values. Give
 // quiet input three levels with usable returns. Every level's re-entry
 // threshold exceeds its reconstruction multiplied by maximum Rally.
@@ -78,24 +105,42 @@ inline __attribute__((noinline)) u32 rail_fraction(u32 available,u32 required){
  u32 ratio=0;
  for(unsigned i=0;i<12u;++i){
   remainder<<=1;
-  ratio<<=1;
-  if(remainder>=required){remainder-=required;ratio|=1u;}
+  const u32 bit=remainder>=required?1u:0u;
+  remainder-=required&(0u-bit);
+  ratio=(ratio<<1)|bit;
  }
  return ratio<<4;
 }
 
-inline __attribute__((always_inline)) u32 wet_gain(i32 dry,i32 wet,u32 reserve){
+inline u32 wet_room(i32 dry,i32 wet,u32 reserve){
  const u32 room=wet<0?u32(dry)-0x80000000u:0x7fffffffu-u32(dry);
- const u32 available=room>reserve?room-reserve:0;
- const u32 required=magnitude(wet);
- if(required<=available)return mod_fx::unity;
- return available?rail_fraction(available,required):0u;
+ return room>reserve?room-reserve:0u;
 }
-
-inline void mix_wet(i32 dry_l,i32 dry_r,i32 wet_l,i32 wet_r,i32& left,i32& right,u32 reserve=0){
- const u32 a=wet_gain(dry_l,wet_l,reserve),b=wet_gain(dry_r,wet_r,reserve);
- const u32 gain=a<b?a:b;
- if(gain<mod_fx::unity){
+// A shared stereo gain only needs one division, even if both channels
+// hit their limits. Compare exact fractions before their 12-bit rounding.
+struct WideProduct {u32 high,low;};
+inline WideProduct wide_product(u32 a,u32 b){
+ const u32 lo=(a&65535u)*(b&65535u);
+ const u32 cross_a=(a>>16)*(b&65535u),cross_b=(a&65535u)*(b>>16);
+ const u32 mid=(lo>>16)+(cross_a&65535u)+(cross_b&65535u);
+ return {(a>>16)*(b>>16)+(cross_a>>16)+(cross_b>>16)+(mid>>16),
+         (mid<<16)|(lo&65535u)};
+}
+inline __attribute__((noinline)) bool left_is_tighter(u32 left_room,u32 left_signal,u32 right_room,u32 right_signal){
+ const auto a=wide_product(left_room,right_signal),b=wide_product(right_room,left_signal);
+ return a.high<b.high||(a.high==b.high&&a.low<=b.low);
+}
+inline __attribute__((noinline)) u32 clipped_stereo_gain(u32 a,u32 b,u32 x,u32 y){
+ const bool limit_l=x>a,limit_r=y>b;
+ if((limit_l&&!a)||(limit_r&&!b))return 0;
+ if(limit_l&&(!limit_r||left_is_tighter(a,x,b,y)))return rail_fraction(a,x);
+ return rail_fraction(b,y);
+}
+inline __attribute__((always_inline)) void mix_wet(i32 dry_l,i32 dry_r,i32 wet_l,i32 wet_r,i32& left,i32& right,u32 reserve=0){
+ const u32 a=wet_room(dry_l,wet_l,reserve),b=wet_room(dry_r,wet_r,reserve);
+ const u32 x=magnitude(wet_l),y=magnitude(wet_r);
+ if(x>a||y>b){
+  const u32 gain=clipped_stereo_gain(a,b,x,y);
   wet_l=mod_fx::q16mul(wet_l,gain);
   wet_r=mod_fx::q16mul(wet_r,gain);
  }

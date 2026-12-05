@@ -6,7 +6,7 @@
 // original pair reverses the fade, other mid-fade changes queue.
 namespace pong_proto {
 using namespace mod_fx;
-struct Params {u32 delay_l,delay_r,feedback,wall,mix;bool parallel;u32 duck=0,duck_attack=149,duck_release=7;u32 wall_loss=unity;u32 sustain=0;};
+struct Params {u32 delay_l,delay_r,feedback,wall,mix;bool parallel;u32 duck=0,duck_attack=149,duck_release=7;u32 wall_loss=unity;u32 sustain=0;bool tape=false,glide=false,comp=false,hold=false;u32 release_feedback=0;};
 struct State {int16_t *line_l=nullptr,*line_r=nullptr;u32 size=0,write=0;i32 low_l=0,low_r=0;level_fx::Ramp wet{},duck{};u32 delay_l=1,delay_r=1,next_l=1,next_r=1,fade=0,detector=0;
 #ifdef PONG_SMOOTH_TAP_TRANSITIONS
  level_fx::Ramp wall_ramp{},feedback_ramp{},players_ramp{};bool tap_ramps_initialized=false;

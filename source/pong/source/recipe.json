@@ -1,9 +1,9 @@
 {
   "about": "Pong stereo delay with four mode switches.",
   "name": "pong",
-  "version": 18,
+  "version": 24,
   "interface": 1,
-  "build": "pong_v18_top_rally_trial",
+  "build": "pong_v24_table_and_kernel_trial",
   "sources": [
     "examples/userpong/pong.cpp",
     "examples/userpong/standard_turns.cpp",

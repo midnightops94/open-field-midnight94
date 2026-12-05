@@ -9,8 +9,8 @@ python3 source/build-approved.py "$OUT/candidates"
 for device in bark fret plonk organ virus wave cube orbit skatter split squash syrup; do
   cmp "$OUT/candidates/$device.pack" "packs/$device.pack"
 done
-# The original 2.0 commands below remain applicable to unchanged stable
-# Ampig 17, SID 11 and Pong 18. Optic 21 is separately catalog-pinned;
+# The original commands still build stable Ampig 17 and SID 11; the
+# Pong command below now builds Pong 24. Optic 21 is separately catalog-pinned;
 # this stable tree retains its original Optic 19 source and pack.
 python3 source/main/extra/ampig/build.py "$SDK20" "$SDK20/open-xy/local/toolchain" "$OUT/preserved"
 sh source/main/src/sid/build.sh "$SDK20" "$OUT/preserved/sid.pack"
@@ -18,3 +18,10 @@ sh source/pong/build.sh "$SDK20" "$OUT/preserved/pong.pack"
 ```
 
 Check release assets from the repository root with `sha256sum -c SHA256SUMS`. The original 2.0 install archive has its own checksum list; it is a historical snapshot.
+
+## Exact Pong 24 pack
+
+```sh
+sh source/pong/build.sh "$SDK20" "$OUT/pong.pack"
+cmp "$OUT/pong.pack" "packs/pong.pack"
+```
