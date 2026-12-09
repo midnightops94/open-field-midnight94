@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "version": 22,
+      "items": [
+        "Warm room reverb with Close and Room mic positions, wet-only low cut, and Off, 20 ms, or 40 ms pre-delay."
+      ]
+    }
+  ]
+}

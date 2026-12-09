@@ -1,6 +1,12 @@
 {
   "changes": [
     {
+      "version": 12,
+      "items": [
+        "In Pump Free, Shift and Blue click select a faster recovery that brings the beat back sooner."
+      ]
+    },
+    {
       "version": 11,
       "items": [
         "Refine Cushion and detector timing.",

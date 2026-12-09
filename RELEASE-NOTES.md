@@ -1,3 +1,36 @@
+# Midnight94 3.0
+
+Four new effects, two rebuilt engines, and six effect updates.
+
+## New effects
+
+- **Dialup**: Packet-loss delay with playable gaps. Tap Orange for one dropout; hold it to repeat.
+- **Tremvelo**: Standard and harmonic tremolo, stereo Lane, and a choice of straight, swinging, or lurching timing.
+- **Ayahuasca**: Stereo tremolo and fuzz. Smooth swells or hard Chop, with pulsing volume and color.
+- **Room**: Warm room reverb with Close and Room mic positions, wet-only low cut, and Off, 20 ms, or 40 ms pre-delay.
+
+## Rebuilt engines
+
+- **Bark**: Five electric pianos, now featuring the Rhodes Mk V. New voicing, mallet sounds, amp rigs, and presets. Hold Shift and click Blue to select the previous model. Back up existing sounds and the older pack before updating; some saved sounds may sound different.
+- **Fret**: Revoiced electric bass with a Lake Green bass illustration. New factory presets and updated pickup, mute, and amp sounds. Fliptop replaces Tube.
+
+## Effect updates
+
+- **Pong**: Tape is the default. In milliseconds mode, move Table for pitch swoops or hold Shift for fine timing. Choose Tape, Worn, Hardcourt, or Foam. Doubles sends later repeats across the table; Comp has its own graphic.
+- **Orbit**: High Space widens the chorus into the midrange without as much metallic edge. Dry audio is unchanged.
+- **Cube**: Material and Vocal move from ringing surfaces to vowel-like sweeps. Updated mode popups.
+- **Skatter**: Capture a lingering layer in Afterimage. Gray click consistently uses Playback.
+- **Syrup**: Drive reads 00–99 and has a wider upper range. More efficient stereo processing preserves the same sound as the previous trial.
+- **Squash**: In Pump Free, Shift and Blue click select a faster recovery that brings the beat back sooner.
+
+## Install and rollback
+
+See the [install instructions](README.md#install) and the [3.0 Quick Reference](docs/Midnight94-3.0-Quick-Reference.pdf). The four new catalog entries become visible after Open-Field merges their PR. The current compatible base is 53; do not replace base or firmware as part of this update.
+
+[Previous stable files](https://github.com/midnightops94/open-field-midnight94/tree/4f1bc926c0b9c0b1f7658d29f68dc0001b4659ee) remain available. Orbit 25 passed emulator checks in both effect slots, not a physical Field test.
+
+## Earlier release notes
+
 ## Pong 24
 
 - Get a tape-style pitch sweep when turning Table in Tape + MS.
