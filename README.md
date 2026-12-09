@@ -13,7 +13,7 @@ Synths and effects by [midnight94](https://github.com/midnightops94/open-field-m
 
 **New effects:** Dialup, Tremvelo, Ayahuasca and Room. These packs can be installed manually from this repository; their installer listings require the Open-Field catalog PR to merge.
 
-[3.0 Quick Reference](docs/Midnight94-3.0-Quick-Reference.pdf) · [Release notes](RELEASE-NOTES.md)
+[Browse all 20 packs](packs/) · [3.0 Quick Reference](docs/Midnight94-3.0-Quick-Reference.pdf) · [Release notes](RELEASE-NOTES.md)
 
 ## Install
 
@@ -24,7 +24,7 @@ Synths and effects by [midnight94](https://github.com/midnightops94/open-field-m
 
 The Open-Field catalog supplies the files beside Optic and Wave when their listings include them. A local `+` pack upload sends only the pack. Catalog companion transfers require base 52 or newer. On an older setup, update Open-Field first and reconnect after it restarts. Use smaller batches if the installer reports a lower available limit. [Catalog companion rules](https://github.com/LaP0573/open-field/blob/25caaab406da7d3ea96a781cd769f8badddcbb86/docs/catalog.md#files-for-the-packs-folders)
 
-The stable repository retains Optic 19 at `packs/optic.pack`; the Open-Field catalog lists Optic as a separately pinned update with the same eight companion files. Use the catalog for the current Optic release.
+All 20 current packs are in [packs/](packs/), including Optic 30. Its eight companion files are unchanged and available in [companions/optic-3/](companions/optic-3/).
 
 **Updating Bark or Fret?** Back up the old packs and any saved sounds before replacing them. The new Bark installs at the same filename; old sounds can interpret some controls differently. Fret’s old Tube selection now plays through Fliptop. To return to the old versions, restore both your original packs and any backed-up sounds. [Previous stable snapshot](https://github.com/midnightops94/open-field-midnight94/tree/4f1bc926c0b9c0b1f7658d29f68dc0001b4659ee).
 

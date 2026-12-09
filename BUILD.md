@@ -15,7 +15,7 @@ for device in bark fret plonk organ virus wave cube orbit skatter split squash s
 done
 # The original commands still build stable Ampig 17 and SID 11; the
 # Pong command below now builds Pong 24. Optic 21 is separately catalog-pinned;
-# this stable tree retains its original Optic 19 source and pack.
+# the commands below are retained for that historical snapshot.
 python3 source/main/extra/ampig/build.py "$SDK20" "$SDK20/open-xy/local/toolchain" "$OUT/preserved"
 sh source/main/src/sid/build.sh "$SDK20" "$OUT/preserved/sid.pack"
 sh source/pong/build.sh "$SDK20" "$OUT/preserved/pong.pack"
