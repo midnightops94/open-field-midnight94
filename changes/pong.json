@@ -1,0 +1,19 @@
+{
+  "changes": [
+    {
+      "version": 33,
+      "items": [
+        "Tape is the default. In milliseconds mode, move Table for pitch swoops or hold Shift for fine timing.",
+        "Choose Tape, Worn, Hardcourt, or Foam. Doubles sends later repeats across the table; Comp has its own graphic."
+      ]
+    },
+    {
+      "version": 24,
+      "items": [
+        "Get a tape-style pitch sweep when turning Table in Tape + MS.",
+        "Turn Table for smaller time steps, or hold Shift for finer control. Sync divisions are unchanged.",
+        "Try Tape Bounce and Comp Players. Max Rally and Input hold the loop."
+      ]
+    }
+  ]
+}

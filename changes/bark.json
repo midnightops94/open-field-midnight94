@@ -1,0 +1,19 @@
+{
+  "changes": [
+    {
+      "version": 26,
+      "items": [
+        "Five electric pianos, now featuring the Rhodes Mk V.",
+        "New voicing, mallet sounds, amp rigs, and presets. Hold Shift and click Blue to select the previous model.",
+        "Back up existing sounds and the older pack before updating; some saved sounds may sound different."
+      ]
+    },
+    {
+      "version": 17,
+      "items": [
+        "Balance electric piano family levels.",
+        "Preserve more center sound at high Wag."
+      ]
+    }
+  ]
+}

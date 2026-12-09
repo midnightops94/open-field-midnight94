@@ -1,0 +1,18 @@
+{
+  "changes": [
+    {
+      "version": 19,
+      "items": [
+        "Revoiced electric bass with a Lake Green bass illustration.",
+        "New factory presets and updated pickup, mute, and amp sounds. Fliptop replaces Tube."
+      ]
+    },
+    {
+      "version": 16,
+      "items": [
+        "Tighten upper palm damping and smooth active-note retriggers.",
+        "Pickup label leaves room for the click cue."
+      ]
+    }
+  ]
+}

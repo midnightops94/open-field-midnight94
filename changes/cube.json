@@ -1,0 +1,17 @@
+{
+  "changes": [
+    {
+      "version": 13,
+      "items": [
+        "Material and Vocal move from ringing surfaces to vowel-like sweeps. Updated mode popups."
+      ]
+    },
+    {
+      "version": 10,
+      "items": [
+        "Add body at intermediate Mix.",
+        "Refine high Resonance and Voice Morph."
+      ]
+    }
+  ]
+}
