@@ -2,6 +2,11 @@
 
 Four new effects, two rebuilt engines, and six effect updates.
 
+## Bark 28 level update
+
+- Raise output by 3 dB across all models and rigs. Controls, presets, artwork and Drive voicings are unchanged.
+- [Download Bark 27 to roll back](https://github.com/midnightops94/open-field-midnight94/blob/a94ddf80a12eb5a149c85fbd766a4c06faec57dc/packs/bark.pack). Replace only the installed Bark pack.
+
 ## Bark 27 amp update
 
 - DI stays nearly clean. Suitcase has rounder breakup, and Combo adds earlier midrange grit.

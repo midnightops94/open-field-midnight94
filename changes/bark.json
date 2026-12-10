@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 28,
+      "items": [
+        "Raise Bark output by 3 dB across all models and rigs.",
+        "Controls, presets, artwork and Drive voicings stay the same."
+      ]
+    },
+    {
       "version": 27,
       "items": [
         "DI stays nearly clean. Suitcase adds rounder breakup, and Combo brings earlier midrange grit.",
