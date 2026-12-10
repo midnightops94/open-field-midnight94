@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 27,
+      "items": [
+        "DI stays nearly clean. Suitcase adds rounder breakup, and Combo brings earlier midrange grit.",
+        "Drive 00 is unchanged. Saved sounds using Drive may sound different; presets and controls are unchanged."
+      ]
+    },
+    {
       "version": 26,
       "items": [
         "Five electric pianos, now featuring the Rhodes Mk V.",

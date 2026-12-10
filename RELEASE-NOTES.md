@@ -2,6 +2,12 @@
 
 Four new effects, two rebuilt engines, and six effect updates.
 
+## Bark 27 amp update
+
+- DI stays nearly clean. Suitcase has rounder breakup, and Combo adds earlier midrange grit.
+- Drive 00 is unchanged. Presets and controls stay the same, but saved sounds using Drive can sound different.
+- [Download Bark 26 to roll back](https://github.com/midnightops94/open-field-midnight94/blob/bbf0165f272102afadd2bba60c009dec574122c4/packs/bark.pack). Replace only the installed Bark pack; no base or firmware update is needed.
+
 ## New effects
 
 - **Dialup**: Packet-loss delay with playable gaps. Tap Orange for one dropout; hold it to repeat.
