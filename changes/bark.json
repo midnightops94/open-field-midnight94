@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 30,
+      "items": [
+        "Balance the five piano models at the same Volume, with the largest lift on Mk I.",
+        "Metal keeps its hard strike without the extra pitch beating on tine, reed, and pad models. The upper Wurli has a little more reed edge."
+      ]
+    },
+    {
       "version": 28,
       "items": [
         "Raise Bark output by 3 dB across all models and rigs.",

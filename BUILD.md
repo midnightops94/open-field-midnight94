@@ -4,6 +4,10 @@ The 3.0 packs are distributed as checksum-verified artifacts. The source trees a
 
 # Build the release packs
 
+## December 11 engine level update
+
+The eight updated engine binaries and exact SHA-256 hashes are listed in MANIFEST.json. The historical build commands below refer to their respective older source snapshots and do not reproduce this level update.
+
 Use the public [Open-Field SDK](https://github.com/LaP0573/open-field) checkouts at `25a8d7f524ec3f46902cbd8a96779df32fa5e9bc` (SDK 20 tooling) and `7470afbcd4f92d82f35278812d1f2b0b89c2a581` (SDK 49 tooling), together with the Open-XY toolchain integration at `f10f6bdc397b2766bb02ee68041687fcc478bdd1`. Set up the Blackfin toolchain as described in the [public build guide](https://github.com/LaP0573/open-field/blob/7470afbcd4f92d82f35278812d1f2b0b89c2a581/docs/build.md). These SDK revisions are build inputs. The released install target is Open-Field 0.35/base 53, revision `25caaab406da7d3ea96a781cd769f8badddcbb86`.
 
 The reference Linux BF707 `bfin-elf-g++` reports 8.0.0 20171013 and SHA-256 `28a1009c58cb99cdb3c58a0f455818831bfc39ac3b79acdabc62a9eae9cff47d`. Set `SDK20`, `SDK49` and an empty `OUT` to absolute paths and add the toolchain `bin` folder to `PATH`. From the repository root, run:

@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 14,
+      "items": [
+        "Raise output by 3 dB and retune the factory levels.",
+        "Reduce the work needed for the Short and Long spring modes without changing their character."
+      ]
+    },
+    {
       "version": 12,
       "items": [
         "Shape Strike decay across a wider useful range.",

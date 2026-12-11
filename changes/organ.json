@@ -1,6 +1,12 @@
 {
   "changes": [
     {
+      "version": 9,
+      "items": [
+        "Balance the factory presets individually. B3 Punch now opens the list; Chapel Air keeps its long swell."
+      ]
+    },
+    {
       "version": 8,
       "items": [
         "Refine Drive blending and the stereo cabinet.",

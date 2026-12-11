@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 20,
+      "items": [
+        "Raise the bass engine’s output without making the Amp knob such a big volume jump.",
+        "Retune factory preset levels while keeping the pickup, mute, and amp sounds distinct."
+      ]
+    },
+    {
       "version": 19,
       "items": [
         "Revoiced electric bass with a Lake Green bass illustration.",

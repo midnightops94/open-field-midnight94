@@ -2,6 +2,19 @@
 
 Four new effects, two rebuilt engines, and six effect updates.
 
+## Engine level update
+
+- **Bark 30:** Balance the five piano models at the same Volume, with the largest lift on Mk I. Metal keeps its hard strike without the extra pitch beating on tine, reed, and pad models. The upper Wurli has a little more reed edge.
+- **Fret 20:** Raise the bass engine’s output without making the Amp knob such a big volume jump. Retune factory preset levels while keeping the pickup, mute, and amp sounds distinct.
+- **Optic 31:** Raise clean output by 6 dB. The lift tapers as Drive takes over to preserve full-Drive headroom. Keep the same SFZ/WAV library and import workflow.
+- **Organ 9:** Balance the factory presets individually. B3 Punch now opens the list; Chapel Air keeps its long swell.
+- **Plonk 14:** Raise output by 3 dB and retune the factory levels. Reduce the work needed for the Short and Long spring modes without changing their character.
+- **Sid 12:** Raise output by 4.5 dB and retune the factory levels. Reduce audio processing work when the controls have settled.
+- **Virus 13:** Raise output by 5 dB after Drive and rebalance factory levels, without changing Drive’s tone curve.
+- **Wave 27:** Raise output by about 3.5 dB and rebalance factory levels. Keep the same factory tables and custom WAV import.
+
+The gain updates also apply to saved sounds. Existing preset files keep their saved Volume. To roll back a pack, download it from the [previous stable snapshot](https://github.com/midnightops94/open-field-midnight94/tree/70ad3679658178b9eb776aeaecb0348b1cfba9e1/packs). No Base or firmware files are included.
+
 ## Bark 28 level update
 
 - Raise output by 3 dB across all models and rigs. Controls, presets, artwork and Drive voicings are unchanged.

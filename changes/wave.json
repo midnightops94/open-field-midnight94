@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 27,
+      "items": [
+        "Raise output by about 3.5 dB and rebalance factory levels.",
+        "Keep the same factory tables and custom WAV import."
+      ]
+    },
+    {
       "version": 25,
       "items": [
         "Remember the selected bank for each sound slot."

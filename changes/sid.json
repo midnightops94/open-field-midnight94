@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "version": 12,
+      "items": [
+        "Raise output by 4.5 dB and retune the factory levels.",
+        "Reduce audio processing work when the controls have settled."
+      ]
+    }
+  ]
+}

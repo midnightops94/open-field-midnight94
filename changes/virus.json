@@ -1,6 +1,12 @@
 {
   "changes": [
     {
+      "version": 13,
+      "items": [
+        "Raise output by 5 dB after Drive and rebalance factory levels, without changing Drive’s tone curve."
+      ]
+    },
+    {
       "version": 12,
       "items": [
         "Tame the hottest Drive settings.",
