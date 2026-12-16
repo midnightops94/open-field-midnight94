@@ -1,6 +1,6 @@
 #include "syrup.hpp"
 
-volatile unsigned syrup_clip_events[OP1F_PLACE_MASTER + 1];
+volatile unsigned syrup_clip_events[syrup_clip_slots];
 
 extern "C" void syrup_reset(unsigned, void* memory) {
     if (memory) static_cast<SyrupPlace*>(memory)->processing = false;
@@ -26,6 +26,7 @@ extern "C" void syrup_process(const Op1fEffectBlock* block) {
     auto* left = reinterpret_cast<int32_t*>(block->left);
     auto* right = reinterpret_cast<int32_t*>(block->right);
     syrup::process(place.dsp, heard, left, right, left, right, 64);
-    if (place.dsp.clipped && !previous_clip && block->place <= OP1F_PLACE_MASTER)
-        ++syrup_clip_events[block->place];
+    const unsigned slot = syrup_clip_slot(block->place);
+    if (place.dsp.clipped && !previous_clip && slot < syrup_clip_slots)
+        ++syrup_clip_events[slot];
 }

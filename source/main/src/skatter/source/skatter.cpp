@@ -29,17 +29,25 @@ struct Setting {
     unsigned capture_seen, direction_seen, encoded;
     bool read, save;
 };
-Setting settings[17]{};
+// Seventeen sound places, then a host's 64 wagons at OP1F_PLACE_HOSTED + n.
+constexpr unsigned hosted_wagons=64,slots=17+hosted_wagons;
+unsigned slot_of(unsigned place) {
+    return place<17 ? place : place-OP1F_PLACE_HOSTED<hosted_wagons ? 17+place-OP1F_PLACE_HOSTED : slots;
+}
+Setting settings[slots]{};
 
 unsigned choice(unsigned place) {
-    const unsigned v=place<17 ? settings[place].active : 0;
+    const unsigned at=slot_of(place);
+    const unsigned v=at<slots ? settings[at].active : 0;
     return v ? v-1 : 2;
 }
 void settings_frame(unsigned ms) {
-    for(unsigned place=0;place<17;++place) {
-        Setting& s=settings[place];
-        const unsigned scope=place==16 ? unsigned(OP1F_KEEP_MASTER) : place>=8 ? OP1F_KEEP_DRUM : OP1F_KEEP_SYNTH;
-        const unsigned slot=place&7;
+    for(unsigned at=0;at<slots;++at) {
+        Setting& s=settings[at];
+        const bool wagon=at>=17;
+        const unsigned place=wagon ? OP1F_PLACE_HOSTED+at-17 : at;
+        const unsigned scope=wagon ? unsigned(OP1F_KEEP_HOSTED) : place==16 ? unsigned(OP1F_KEEP_MASTER) : place>=8 ? OP1F_KEEP_DRUM : OP1F_KEEP_SYNTH;
+        const unsigned slot=wagon ? at-17 : place&7;
         if(s.read || !s.active) {
             char buf[8] = {};
             int n=op1f_value_get(&op1f_card_skatter,scope,slot,"skatter_mode",buf,sizeof(buf));
@@ -196,20 +204,21 @@ extern "C" void skatter_shown(unsigned p,unsigned how) {
 extern "C" void skatter_changed(unsigned,unsigned,unsigned) OP1F_NAMED("skatter_changed");
 extern "C" void skatter_changed(unsigned scope,unsigned slot,unsigned how) {
     if(how==OP1F_KEPT_SAVED || how==OP1F_KEPT_ENGINE) return;
-    unsigned p=scope==OP1F_KEEP_MASTER?16:scope==OP1F_KEEP_SYNTH?slot:8+slot;
-    if(p>16) return;
-    if(p==page_place)direction_popup.open=false;
+    unsigned p=scope==OP1F_KEEP_HOSTED?17+slot:scope==OP1F_KEEP_MASTER?16:scope==OP1F_KEEP_SYNTH?slot:8+slot;
+    if(scope==OP1F_KEEP_HOSTED ? slot>=hosted_wagons : p>16) return;
+    if(p==slot_of(page_place))direction_popup.open=false;
     Setting& s=settings[p];s.read=true;s.save=false;
     s.capture_seen=s.capture_events;s.direction_seen=s.direction_events;
 }
 extern "C" int skatter_input(const Op1fInput* e) OP1F_NAMED("skatter_input");
 extern "C" int skatter_input(const Op1fInput* e) {
-    if(e->bytes<32 || !e->mine || page_place>=17 || !(page_flags&OP1F_SHOWN_UP)) return 0;
+    const unsigned at=slot_of(page_place);
+    if(e->bytes<32 || !e->mine || at>=slots || !(page_flags&OP1F_SHOWN_UP)) return 0;
     if(e->key!=54 && e->key!=56 && e->key!=61 && e->key!=63) return 0;
     if(e->what==OP1F_UP) return 1;
     if(e->what!=OP1F_DOWN && e->what!=OP1F_DOWN_SHIFT) return 0;
-    if(e->key==54) ++settings[page_place].capture_events;
-    if(e->key==56) ++settings[page_place].direction_events;
+    if(e->key==54) ++settings[at].capture_events;
+    if(e->key==56) ++settings[at].direction_events;
     return 1;
 }
 extern "C" void skatter_frame(const Op1fFrame* f) OP1F_NAMED("skatter_frame");

@@ -7,6 +7,7 @@
 template<int Maximum>
 struct StandardFxTurns {
     static constexpr unsigned places = 17; // eight synth, eight drum, master
+    static constexpr unsigned wagons = 64; // a host's, at OP1F_PLACE_HOSTED + n
     static constexpr int fine_step = (Maximum + 50) / 100;
     static constexpr int coarse_step = (3 * Maximum + 50) / 100;
     struct Move {
@@ -24,7 +25,8 @@ struct StandardFxTurns {
 
     void shown(unsigned place, unsigned flags) {
         const bool visible = (flags & OP1F_SHOWN_UP) && !(flags & OP1F_SHOWN_COVERED);
-        const unsigned next = visible && place < places ? place + 1 : 0;
+        const bool ours = place < places || place - OP1F_PLACE_HOSTED < wagons;
+        const unsigned next = visible && ours ? place + 1 : 0;
         const unsigned mask = op1f_mask();
         if (owner != next) {
             for (unsigned axis = 0; axis != 4; ++axis) {

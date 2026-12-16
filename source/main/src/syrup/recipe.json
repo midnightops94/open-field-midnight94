@@ -41,6 +41,7 @@
         "kind": "effect",
         "name": "syrup",
         "rides": "nitro",
+        "wagons": true,
         "mono": false,
         "tails": true,
         "cycles": 80000,

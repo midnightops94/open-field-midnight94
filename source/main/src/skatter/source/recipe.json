@@ -36,6 +36,7 @@
         "kind": "effect",
         "name": "skatter",
         "rides": "grid",
+        "wagons": true,
         "mono": false,
         "tails": false,
         "cycles": 84000,

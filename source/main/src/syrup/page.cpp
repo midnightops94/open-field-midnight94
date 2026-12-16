@@ -71,8 +71,8 @@ extern "C" void syrup_shown(unsigned where, unsigned how) {
 
 extern "C" void syrup_frame(const Op1fFrame* frame) {
     if (!frame || frame->bytes < 40) return;
-    const unsigned context = shown, where = context >> 3;
-    if (!(context & OP1F_SHOWN_UP) || where > OP1F_PLACE_MASTER) {
+    const unsigned context = shown, where = context >> 3, slot = syrup_clip_slot(where);
+    if (!(context & OP1F_SHOWN_UP) || slot >= syrup_clip_slots) {
         clip_place = ~0u;
         return;
     }
@@ -98,7 +98,7 @@ extern "C" void syrup_frame(const Op1fFrame* frame) {
     }
     const unsigned now = op1f_ms();
     ui::detail::set_visuals(pose,now);
-    const unsigned serial = syrup_clip_events[where];
+    const unsigned serial = syrup_clip_events[slot];
     if (clip_place != where || off) holding_clip = false;
     else if (seen_clip != serial) { holding_clip = true; clip_time = now; }
     clip_place = where;
