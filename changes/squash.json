@@ -1,6 +1,12 @@
 {
   "changes": [
     {
+      "version": 15,
+      "items": [
+        "Open the effect’s own screen and controls in compatible Wagon hosts, including Insert 17 and FX Train 33. Each instance keeps its own settings. Sound and standalone controls are unchanged."
+      ]
+    },
+    {
       "version": 14,
       "items": [
         "In Pump Free, lower Timing now speeds recovery as well as attack. There is no separate Recovery control.",

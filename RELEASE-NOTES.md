@@ -2,6 +2,14 @@
 
 Four new effects, two rebuilt engines, and six effect updates.
 
+## Wagon compatibility update
+
+**Cube 14**, **Pong 41**, **Room 24**, **Skatter 15**, **Split 11**, **Squash 15**, **Syrup 17**.
+
+These effects now show their own controls in compatible Wagon hosts and keep settings separately for each instance. Sound and standalone controls are unchanged. Tested with Open-Field 0.54 (Base 82), Insert 17 and FX Train 33 in the OP-1 Field emulator; physical hardware was not tested.
+
+[Previous versions](https://github.com/midnightops94/open-field-midnight94/tree/4799668f4e82d8cd7624343e7ad35b9f5edd5a7a/packs). Replace the affected pack and restart to roll back.
+
 ## Organ 10 clock budget update
 
 - Reduce the rotary clock's shared reservation from 16,000 to 12,000 cycles per block. The engine, factory presets and controls do not change.

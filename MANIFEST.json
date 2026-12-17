@@ -100,9 +100,9 @@
     },
     {
       "id": "cube",
-      "version": 13,
-      "bytes": 24709,
-      "sha256": "30f36d5a2b797782228f88bacfdd46cf39ad01051aa0b04249c12df20683e916",
+      "version": 14,
+      "bytes": 25269,
+      "sha256": "0c9c08a8c9b6fac492eca478670a1204a74d7948833890f418c20534588ca7bf",
       "path": "packs/cube.pack",
       "install": "user/pk/cube.pack",
       "kind": "effect"
@@ -118,27 +118,27 @@
     },
     {
       "id": "pong",
-      "version": 40,
-      "bytes": 333811,
-      "sha256": "23ba9bf9162b6b703a54f4eb31b4996cfb42a18c60d8d3a25c41d3d3434684d9",
+      "version": 41,
+      "bytes": 334579,
+      "sha256": "2aa47fe18f5a8b9dbf644b1e854c3391c993dc37f5c3f54fc6bb2a7889b0ce05",
       "path": "packs/pong.pack",
       "install": "user/pk/pong.pack",
       "kind": "effect"
     },
     {
       "id": "skatter",
-      "version": 14,
-      "bytes": 154109,
-      "sha256": "87beaa4641461a8ffcc0894511f03e81761c76c504b4ff85d902f060528b4db1",
+      "version": 15,
+      "bytes": 154061,
+      "sha256": "bbfb83db400edd4e247db678ca1b328814bc1ba95fbd3ab1bcf86dec369597e7",
       "path": "packs/skatter.pack",
       "install": "user/pk/skatter.pack",
       "kind": "effect"
     },
     {
       "id": "split",
-      "version": 10,
-      "bytes": 60357,
-      "sha256": "17424725fe9cac2482b130f9283152b5cd5d53c607a6b536482f52ee2a2a8faf",
+      "version": 11,
+      "bytes": 59797,
+      "sha256": "0033a5bdded0d3387814c7e63f04c65eb9248de62dfb569225e6a026ad7b0069",
       "path": "packs/split.pack",
       "install": "user/pk/split.pack",
       "source": "source/main/src/split",
@@ -146,18 +146,18 @@
     },
     {
       "id": "squash",
-      "version": 14,
-      "bytes": 64717,
-      "sha256": "fdaa2de6fd2f2d94438a3b2470ef3e7fd748458a9b0fb8e3a3dd1469adb22ccb",
+      "version": 15,
+      "bytes": 65189,
+      "sha256": "300003ef08d29e07a9d2cb6127a7c7a246b9cfefa4777626bf18ebed16298160",
       "path": "packs/squash.pack",
       "install": "user/pk/squash.pack",
       "kind": "effect"
     },
     {
       "id": "syrup",
-      "version": 16,
-      "bytes": 231819,
-      "sha256": "49c2ab623929b30aadeb9648e677a3b69b39e537453340012c1d7cbd2f035273",
+      "version": 17,
+      "bytes": 231895,
+      "sha256": "6abc13c1e82f2d96772353a562bebccbe3f286cc03d3e09981ccddc59f5c7b13",
       "path": "packs/syrup.pack",
       "install": "user/pk/syrup.pack",
       "kind": "effect"
@@ -194,9 +194,9 @@
       "path": "packs/room.pack",
       "install": "user/pk/room.pack",
       "kind": "effect",
-      "version": 23,
-      "bytes": 458284,
-      "sha256": "8c8b08c2cf58130a909fd9f86a8118fa8a922b109419ff887d3e68a8045c6bbd"
+      "version": 24,
+      "bytes": 457600,
+      "sha256": "6b155b4bf686ed561fdd4e11f9fe20cebce29549aa5f97b0269db4d09fcc29a0"
     }
   ],
   "companions": [

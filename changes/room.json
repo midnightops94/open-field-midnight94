@@ -1,6 +1,12 @@
 {
   "changes": [
     {
+      "version": 24,
+      "items": [
+        "Open the effect’s own screen and controls in compatible Wagon hosts, including Insert 17 and FX Train 33. Each instance keeps its own settings. Sound and standalone controls are unchanged."
+      ]
+    },
+    {
       "version": 23,
       "items": [
         "Low Cut now clears bass faster from the reverb tail without changing the dry attack or early reflection. Low Cut Off keeps the previous behavior."

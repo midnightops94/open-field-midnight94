@@ -1,6 +1,12 @@
 {
   "changes": [
     {
+      "version": 15,
+      "items": [
+        "Open the effect’s own screen and controls in compatible Wagon hosts, including Insert 17 and FX Train 33. Each instance keeps its own settings. Sound and standalone controls are unchanged."
+      ]
+    },
+    {
       "version": 14,
       "items": [
         "Capture a lingering layer in Afterimage. Gray click consistently uses Playback."

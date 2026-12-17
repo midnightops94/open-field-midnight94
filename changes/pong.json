@@ -1,6 +1,12 @@
 {
   "changes": [
     {
+      "version": 41,
+      "items": [
+        "Open the effect’s own screen and controls in compatible Wagon hosts, including Insert 17 and FX Train 33. Each instance keeps its own settings. Sound and standalone controls are unchanged."
+      ]
+    },
+    {
       "version": 40,
       "items": [
         "Play straight 1/32 in Sync. The mid-blue Table readout is clearer.",

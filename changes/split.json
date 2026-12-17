@@ -1,6 +1,12 @@
 {
   "changes": [
     {
+      "version": 11,
+      "items": [
+        "Open the effect’s own screen and controls in compatible Wagon hosts, including Insert 17 and FX Train 33. Each instance keeps its own settings. Sound and standalone controls are unchanged."
+      ]
+    },
+    {
       "version": 10,
       "items": [
         "Reduce insertion gain at typical settings.",

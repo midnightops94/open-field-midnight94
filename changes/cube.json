@@ -1,6 +1,12 @@
 {
   "changes": [
     {
+      "version": 14,
+      "items": [
+        "Open the effect’s own screen and controls in compatible Wagon hosts, including Insert 17 and FX Train 33. Each instance keeps its own settings. Sound and standalone controls are unchanged."
+      ]
+    },
+    {
       "version": 13,
       "items": [
         "Material and Vocal move from ringing surfaces to vowel-like sweeps. Updated mode popups."

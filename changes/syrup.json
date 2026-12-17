@@ -1,6 +1,12 @@
 {
   "changes": [
     {
+      "version": 17,
+      "items": [
+        "Open the effect’s own screen and controls in compatible Wagon hosts, including Insert 17 and FX Train 33. Each instance keeps its own settings. Sound and standalone controls are unchanged."
+      ]
+    },
+    {
       "version": 16,
       "items": [
         "Drive reads 00–99 and has a wider upper range. More efficient stereo processing preserves the same sound as the previous trial."
