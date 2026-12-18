@@ -6,7 +6,7 @@ Synths and effects by [midnight94](https://github.com/midnightops94) for **OP-1 
 
 ## Current stable downloads
 
-Versions and file sizes below refer to this branch. Most installer listings follow stable; some are pinned separately. **Room 24** is here, while the installer still lists **Room 23**.
+Versions and file sizes below refer to this branch. Most installer listings follow stable; pinned listings may update separately. The versions in this table are the current direct downloads.
 
 ### Synths
 
@@ -26,21 +26,25 @@ Versions and file sizes below refer to this branch. Most installer listings foll
 | Pack | Download version | Bytes |
 | --- | ---: | ---: |
 | Ampig | [17](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/ampig.pack) | 159,490 |
-| Cube | [14](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/cube.pack) | 25,269 |
+| Cube | [15](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/cube.pack) | 25,481 |
 | Orbit | [25](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/orbit.pack) | 59,574 |
-| Pong | [41](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/pong.pack) | 334,579 |
-| Skatter | [15](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/skatter.pack) | 154,061 |
-| Split | [11](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/split.pack) | 59,797 |
-| Squash | [15](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/squash.pack) | 65,189 |
-| Syrup | [17](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/syrup.pack) | 231,895 |
-| Dialup | [24](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/dialup.pack) | 50,615 |
-| Tremvelo | [9](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/tremvelo.pack) | 276,125 |
-| Ayahuasca | [8](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/ayahuasca.pack) | 127,713 |
+| Pong | [42](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/pong.pack) | 334,771 |
+| Skatter | [16](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/skatter.pack) | 154,477 |
+| Split | [12](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/split.pack) | 60,009 |
+| Squash | [16](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/squash.pack) | 65,401 |
+| Syrup | [18](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/syrup.pack) | 232,271 |
+| Dialup | [25](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/dialup.pack) | 50,939 |
+| Tremvelo | [10](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/tremvelo.pack) | 276,441 |
+| Ayahuasca | [12](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/ayahuasca.pack) | 128,073 |
 | Room | [24](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/room.pack) | 457,600 |
 
 ## Compatibility
 
-The seven Wagon updates (Cube 14, Pong 41, Room 24, Skatter 15, Split 11, Squash 15 and Syrup 17) were tested in the OP-1 Field 1.7.3+0 emulator with **Open-Field 0.54 / Base 82, Insert 17 and FX Train 33**. Compatible hosts can show each effect's own controls and recall separate settings for each instance. This is emulator coverage, not a hardware test. Ampig remains at 17. The manifest records the original 3.0 release baseline separately from this later test setup.
+**Wagon support:** Cube, Pong, Room, Skatter, Split, Squash and Syrup show their own controls in compatible hosts and keep settings separate by instance. The Wagon release was tested with Insert 17 and FX Train 33.
+
+**Master FX M1/M2 recall:** Ayahuasca, Cube, Dialup, Pong, Skatter, Split, Squash, Syrup and Tremvelo now save and recall separate settings. Hold M1 or M2 and turn an encoder to save. Hold again to recall, then release to return to your live settings. Room 24 already passes. Orbit and Ampig are unchanged.
+
+These updates were checked with **Open-Field 0.54 / Base 82** in the OP-1 Field 1.7.3+0 emulator, not on physical hardware. The manifest records the original 3.0 release baseline separately.
 
 ## Install
 

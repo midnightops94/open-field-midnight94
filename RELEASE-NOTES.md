@@ -2,6 +2,14 @@
 
 Four new effects, two rebuilt engines, and six effect updates.
 
+## Master FX M1/M2 recall update
+
+**Ayahuasca 12**, **Cube 15**, **Dialup 25**, **Pong 42**, **Skatter 16**, **Split 12**, **Squash 16**, **Syrup 18** and **Tremvelo 10**.
+
+Hold M1 or M2 and turn a main encoder to store that setting. Hold again to recall it momentarily; releasing returns you to your live settings. Both banks were verified separately in the Base 82 emulator. Sound and normal controls were preserved. Cube, Pong, Skatter, Split, Squash and Syrup retain their Wagon support; Room 24 already passes both recall and Wagon checks. Ampig and Orbit remain on their previous versions.
+
+[Rollback to the previous stable packs](https://github.com/midnightops94/open-field-midnight94/tree/a3b8b1ce67f5dd6f649e2b847056937b229c5bb1/packs). No physical Field testing.
+
 ## Wagon compatibility update
 
 **Cube 14**, **Pong 41**, **Room 24**, **Skatter 15**, **Split 11**, **Squash 15**, **Syrup 17**.

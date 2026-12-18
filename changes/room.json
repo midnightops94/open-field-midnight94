@@ -3,7 +3,8 @@
     {
       "version": 24,
       "items": [
-        "Open the effect’s own screen and controls in compatible Wagon hosts, including Insert 17 and FX Train 33. Each instance keeps its own settings. Sound and standalone controls are unchanged."
+        "Use the full effect screen in compatible Wagon hosts, including Insert 17 and FX Train 33.",
+        "Each instance keeps separate settings. Sound and standalone controls are unchanged."
       ]
     },
     {
