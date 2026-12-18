@@ -1,6 +1,19 @@
 {
   "changes": [
     {
+      "version": 24,
+      "items": [
+        "Use the full effect screen in compatible Wagon hosts, including Insert 17 and FX Train 33.",
+        "Each instance keeps separate settings. Sound and standalone controls are unchanged."
+      ]
+    },
+    {
+      "version": 23,
+      "items": [
+        "Low Cut now clears bass faster from the reverb tail without changing the dry attack or early reflection. Low Cut Off keeps the previous behavior."
+      ]
+    },
+    {
       "version": 22,
       "items": [
         "Warm room reverb with Close and Room mic positions, wet-only low cut, and Off, 20 ms, or 40 ms pre-delay."

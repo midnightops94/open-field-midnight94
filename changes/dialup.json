@@ -1,6 +1,21 @@
 {
   "changes": [
     {
+      "version": 25,
+      "items": [
+        "Master FX M1/M2 now save and recall separate settings for the four main controls.",
+        "Hold M1 or M2 and turn an encoder to save. Hold again to recall; release to return to your live settings.",
+        "Sound and normal controls are unchanged."
+      ]
+    },
+    {
+      "version": 24,
+      "items": [
+        "Hold Orange for repeating dropouts; synced timing follows the selected division and free timing varies.",
+        "As Damage rises, the modem casing chips and exposes the board without obstructing Time."
+      ]
+    },
+    {
       "version": 19,
       "items": [
         "Packet-loss delay with playable gaps. Tap Orange for one dropout; hold it to repeat."
