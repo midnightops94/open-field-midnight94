@@ -2,6 +2,14 @@
 
 Four new effects, two rebuilt engines, and six effect updates.
 
+## Fret 21
+
+Choose Fret Plus for Attack on Blue. Click Blue to change strings independently of your touch. Click Ochre to change pickups. Mute and Amp each sweep through one continuous control. Fret keeps the old sounds and controls. Version 20 cannot play Fret Plus sounds. Do not resave them on 20.
+
+One regular fret.pack supplies both picker entries. Fret 20 files keep the original renderer, artwork, controls and twelve factory sounds. The update leaves them in Fret. Start Fret Plus in a spare synth slot and save under a new name. Tested in the OP-1 Field 1.7.3+0 emulator.
+
+Back up your sounds and original pack before replacing `user/pk/fret.pack`. For a full rollback, restore [Fret 20](https://github.com/midnightops94/open-field-midnight94/blob/ab0320ae245e4947aeb9d969ae56e43f09392352/packs/fret.pack) and the matching sounds.
+
 ## Bark 32
 
 Click Blue after Rhodes Mk V to play the Wurlitzer 140B. Try 140B Line, Velvet or Radio. Hold Shift and turn Gray to set the sound of each key press and release. A burst graphic shows the setting. Shift and Orange still set tremolo rate.

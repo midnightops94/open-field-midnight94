@@ -1,9 +1,17 @@
 {
   "changes": [
     {
+      "version": 21,
+      "items": [
+        "Choose Fret Plus for Attack on Blue. Click Blue to change strings independently of your touch.",
+        "Click Ochre to change pickups. Mute and Amp each sweep through one continuous control.",
+        "Fret keeps the old sounds and controls. Version 20 cannot play Fret Plus sounds. Do not resave them on 20."
+      ]
+    },
+    {
       "version": 20,
       "items": [
-        "Raise the bass engine’s output without making the Amp knob such a big volume jump.",
+        "Raise the bass engine's output without making the Amp knob such a big volume jump.",
         "Retune factory preset levels while keeping the pickup, mute, and amp sounds distinct."
       ]
     },

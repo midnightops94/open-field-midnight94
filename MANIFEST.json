@@ -22,9 +22,9 @@
     },
     {
       "id": "fret",
-      "version": 20,
-      "bytes": 137690,
-      "sha256": "219e684dedaebe2c507828d4454a34a2a33149aa939a7a6b04708ddc35f8658c",
+      "version": 21,
+      "bytes": 439203,
+      "sha256": "6d9b4ab9f4c24b70a253fa091f20106cc46eb7d970de33baa1b0c9810facf59c",
       "path": "packs/fret.pack",
       "install": "user/pk/fret.pack",
       "kind": "synth"
