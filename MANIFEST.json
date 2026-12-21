@@ -184,9 +184,9 @@
       "path": "packs/ayahuasca.pack",
       "install": "user/pk/ayahuasca.pack",
       "kind": "effect",
-      "version": 13,
-      "bytes": 152864,
-      "sha256": "0c9123eebb34b5cd0b696bbbf948401d8e01c66d1a08dd5ecb32070b57f436ea"
+      "version": 12,
+      "bytes": 128073,
+      "sha256": "9f0af2370f542650402b05f91ad0752fe048e2b5faa7531de46205b676fbae0d"
     },
     {
       "id": "room",

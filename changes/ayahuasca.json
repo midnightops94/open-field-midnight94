@@ -1,14 +1,6 @@
 {
   "changes": [
     {
-      "version": 13,
-      "items": [
-        "Turn Fuzz to sweep through circuit voices and edge. Mix reaches full wet at 80. Turn past 80 for wider stereo movement.",
-        "Use all four controls on the main panel. Master M1/M2 and individual FX Train wagon settings are supported.",
-        "Back up sounds before updating. Version 12 settings load, but Mix is wetter and high Fuzz can change levels."
-      ]
-    },
-    {
       "version": 12,
       "items": [
         "Master FX M1/M2 now save and recall separate settings for the four main controls.",
