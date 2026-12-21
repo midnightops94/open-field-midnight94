@@ -1,6 +1,14 @@
 {
   "changes": [
     {
+      "version": 32,
+      "items": [
+        "Click Blue to cycle through six pianos, including the Wurlitzer 140B. Three new 140B sounds join the seven familiar presets.",
+        "Hold Shift and turn Gray for Mechanics. The noise burst shows how much key sound you add. Shift and Orange still set tremolo rate.",
+        "Back up Bark 31 and your sounds first. Saved levels can be louder than fresh presets. On 31 a 140B plays as Mk V. Avoid saving over it."
+      ]
+    },
+    {
       "version": 31,
       "items": [
         "Smooth the metallic tick at key release across all piano models and strike materials.",

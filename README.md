@@ -1,6 +1,6 @@
 # Midnight94 3.0
 
-Synths and effects by [midnight94](https://github.com/midnightops94) for **OP-1 Field 1.7.3+0**. Install [Open-Field](https://github.com/LaP0573/open-field/blob/main/docs/guide.md) separately. This branch holds the current public packs, not private test builds.
+Synths and effects by [midnight94](https://github.com/midnightops94/open-field-midnight94) for **OP-1 Field 1.7.3+0**. Install [Open-Field](https://github.com/LaP0573/open-field/blob/main/docs/guide.md) separately. This branch holds the current public packs, not private test builds.
 
 [Open-Field installer](https://lap0573.github.io/open-field/) · [Release notes](RELEASE-NOTES.md) · [Exact file manifest](MANIFEST.json) · [3.0 quick reference (original release)](docs/Midnight94-3.0-Quick-Reference.pdf)
 
@@ -12,7 +12,7 @@ Versions and file sizes below refer to this branch. Most installer listings foll
 
 | Pack | Download version | Bytes |
 | --- | ---: | ---: |
-| Bark | [31](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/bark.pack) | 162,980 |
+| Bark | [32](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/bark.pack) | 426,312 |
 | Fret | [20](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/fret.pack) | 137,690 |
 | Optic | [31](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/optic.pack) | 162,654 |
 | Organ | [10](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/organ.pack) | 167,018 |
@@ -57,7 +57,7 @@ The Open-Field catalog supplies the files beside Optic and Wave when their listi
 
 All 20 current packs are in [packs/](packs/), including Optic 31. Its eight companion files are unchanged and available in [companions/optic-3/](companions/optic-3/).
 
-**Updating Bark or Fret?** Back up the old packs and any saved sounds before replacing them. The new Bark installs at the same filename; old sounds can interpret some controls differently. Fret’s old Tube selection now plays through Fliptop. To return to the old versions, restore both your original packs and any backed-up sounds. [Previous stable snapshot](https://github.com/midnightops94/open-field-midnight94/tree/4f1bc926c0b9c0b1f7658d29f68dc0001b4659ee).
+**Updating Bark or Fret?** Back up the old packs and any saved sounds before replacing them. [Bark 32](manuals/bark/manual.md) needs Base 65 or later. Existing presets keep their saved T2 Volume. Bark 31 plays 140B sounds as Mk V, so avoid resaving them in 31. Fret’s old Tube selection now plays through Fliptop. To return to the old versions, restore both your original packs and any backed-up sounds. [Previous stable snapshot](https://github.com/midnightops94/open-field-midnight94/tree/4f1bc926c0b9c0b1f7658d29f68dc0001b4659ee).
 
 ## Starter sounds
 

@@ -2,6 +2,14 @@
 
 Four new effects, two rebuilt engines, and six effect updates.
 
+## Bark 32
+
+Click Blue after Rhodes Mk V to play the Wurlitzer 140B. Try 140B Line, Velvet or Radio. Hold Shift and turn Gray to set the sound of each key press and release. A burst graphic shows the setting. Shift and Orange still set tremolo rate.
+
+Bark 32 uses `user/pk/bark.pack` and requires Open-Field Base 65 or later. Testing on the 1.7.3+0 emulator with Base 82 preserved a player snapshot and all seven existing factory files through an upgrade and rollback. Saved T2 Volume can be higher than on a fresh install.
+
+Back up the pack and sounds before updating. [Bark 31](https://github.com/midnightops94/open-field-midnight94/blob/bd487cc9b8110859bb62d7f7d485959d5170c0dc/packs/bark.pack) plays a new 140B sound as Mk V. Do not save over that sound in 31. Restore the matching backup to undo the update.
+
 ## Master FX M1/M2 recall update
 
 **Ayahuasca 12**, **Cube 15**, **Dialup 25**, **Pong 42**, **Skatter 16**, **Split 12**, **Squash 16**, **Syrup 18** and **Tremvelo 10**.

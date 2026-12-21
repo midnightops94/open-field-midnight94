@@ -1,24 +1,32 @@
 # Bark
 
-Five electric pianos, now featuring the Rhodes Mk V alongside biting reeds and punchy stage-grand tones. Swap the mallet to reshape the strike, then let a driven amp or stereo tremolo color the sustain.
+Six electric pianos share a choice of mallets, amp rigs and tremolo. Try the Wurlitzer 140B with a felt mallet, then turn up Mechanics to hear the keys move as you press and release them.
 
 ![Bark on the Field display](screen.png)
 
 ## Open Bark
 
-`shift` + `T1`
-
-Choose **Bark** in the synth picker. Press `T1` to come back to the engine page.
+Press `shift` + `T1` on a synth sound and choose **Bark**. Press `T1` to return to the piano.
 
 ## Encoder controls
 
-| Encoder | Turn | Click | Shift |
+| Encoder | Turn | Click | Shift and turn |
 | --- | --- | --- | --- |
-| `blue` | **Bark**: Bring out the bite of the selected piano. | **Model:** Mk V / Mk I / Wurli 200A / Pianet T / CP80 | **Turn:** Touch. **Click:** Previous model. |
-| `ochre` | **Voicing**: Change the character and balance of the piano’s tone. | **Mallet:** Original / Felt / Wood / Metal | **Turn:** Decay. |
-| `gray` | **Drive**: Push the chosen rig into breakup. | **Rig:** DI / Suitcase / Combo | – |
-| `orange` | **Tremolo**: Set the amount of tremolo. | **Tremolo:** Mono / Stereo | **Turn:** Rate. |
+| `blue` | Bark adds bite to the strike | Rhodes Mk I, Wurli 200A, Pianet T, CP80, Rhodes Mk V, Wurli 140B | Touch |
+| `ochre` | Voicing changes the tone | Original, Felt, Wood, Metal | Decay |
+| `gray` | Drive pushes the amp into breakup | DI, Suitcase, Combo | Mechanics |
+| `orange` | Tremolo sets the depth | Mono or Stereo | Rate |
 
-## Start here
+Hold `shift` and click `blue` to step back one model.
 
-Start with **Mk V Open**. Try the same phrase with Original and Felt before adding Drive; Felt rounds the strike without taking away the body. Click `blue` for the next piano or hold `shift` and click `blue` to step back.
+## Play the 140B
+
+Start with **Mk V Open** and click `blue` once. Play a short phrase, then hold `shift` and turn `gray`. The burst graphic shows how much key noise you will hear on the next strike or release. Turn down for quieter keys or up for a more pronounced mechanical sound.
+
+The three new presets are **140B Line**, **140B Velvet** and **140B Radio**. Hold a sound key to save an edit as a snapshot.
+
+## Updating from Bark 31
+
+Back up your sounds and previous pack. Bark 32 uses the same filename and needs Open-Field Base 65 or later. Existing presets keep their saved T2 Volume and can sound louder than a fresh install. The original seven factory sounds retain their names.
+
+If you return to Bark 31, a 140B sound plays as a Rhodes Mk V. Keep the original snapshot and avoid saving over it there. Restore the matching sound backup along with the older pack for a full rollback.
