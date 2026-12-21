@@ -35,14 +35,16 @@ Versions and file sizes below refer to this branch. Most installer listings foll
 | Syrup | [18](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/syrup.pack) | 232,271 |
 | Dialup | [25](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/dialup.pack) | 50,939 |
 | Tremvelo | [10](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/tremvelo.pack) | 276,441 |
-| Ayahuasca | [12](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/ayahuasca.pack) | 128,073 |
+| Ayahuasca | [13](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/ayahuasca.pack) | 152,864 |
 | Room | [24](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/room.pack) | 457,600 |
 
 ## Compatibility
 
+**[Ayahuasca 13](manuals/ayahuasca/manual.md)** puts the full fuzz sweep on Ochre. Orange reaches full wet at 80 and widens the stereo motion above it. Use the direct download here for 13. The Open-Field installer lists a separately pinned version.
+
 **Fret 21** keeps Fret 20 sounds on their original controls. Choose [Fret Plus](manuals/fret/manual.md) from the synth picker to try the new layout. Both choices are in one fret.pack.
 
-**Wagon support:** Cube, Pong, Room, Skatter, Split, Squash and Syrup show their own controls in compatible hosts and keep settings separate by instance. The Wagon release was tested with Insert 17 and FX Train 33.
+**Wagon support:** Ayahuasca, Cube, Pong, Room, Skatter, Split, Squash and Syrup show their own controls in compatible hosts and keep settings separate by instance. The Wagon release was tested with Insert 17 and FX Train 33.
 
 **Master FX M1/M2 recall:** Ayahuasca, Cube, Dialup, Pong, Skatter, Split, Squash, Syrup and Tremvelo now save and recall separate settings. Hold M1 or M2 and turn an encoder to save. Hold again to recall, then release to return to your live settings. Room 24 already passes. Orbit and Ampig are unchanged.
 

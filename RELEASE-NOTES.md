@@ -2,6 +2,14 @@
 
 Four new effects, two rebuilt engines, and six effect updates.
 
+## Ayahuasca 13
+
+Turn Fuzz to sweep through circuit voices and edge. Mix reaches full wet at 80. Turn past 80 for wider stereo movement. Use all four controls on the main panel. Master M1/M2 and individual FX Train wagon settings are supported. Back up sounds before updating. Version 12 settings load, but Mix is wetter and high Fuzz can change levels.
+
+Click Blue for Sync, Ochre for Chop or Gray to switch between Volume, Color and Both. There is no separate Shift page. See the [Ayahuasca manual](manuals/ayahuasca/manual.md).
+
+Tested in the OP-1 Field 1.7.3+0 emulator with Master Memo, Insert 17 and FX Train 33. Check the level of older sounds before saving edits under new names. To roll back, restore [Ayahuasca 12](https://github.com/midnightops94/open-field-midnight94/blob/7c68f903736347901e3a1e656cccda4b21f0a3c6/packs/ayahuasca.pack) at `user/pk/ayahuasca.pack` and restore the matching sounds.
+
 ## Fret 21
 
 Choose Fret Plus for Attack on Blue. Click Blue to change strings independently of your touch. Click Ochre to change pickups. Mute and Amp each sweep through one continuous control. Fret keeps the old sounds and controls. Version 20 cannot play Fret Plus sounds. Do not resave them on 20.
