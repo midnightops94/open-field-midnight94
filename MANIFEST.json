@@ -70,12 +70,11 @@
     },
     {
       "id": "virus",
-      "version": 13,
-      "bytes": 28486,
-      "sha256": "12f73976557b8b7f471e0ded38429df013d5a469741e4a7a2a554532a7b00878",
+      "version": 17,
+      "bytes": 31576,
+      "sha256": "9e3108e1d28dbea2adc4eb0902fc49d02c90d89ad00a9211cb08c0a5e6498337",
       "path": "packs/virus.pack",
       "install": "user/pk/virus.pack",
-      "source": "source/virus",
       "kind": "synth"
     },
     {

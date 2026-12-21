@@ -2,6 +2,16 @@
 
 Four new effects, two rebuilt engines, and six effect updates.
 
+## Virus 17
+
+Shape changes the Classic cell outline and balances the three oscillators in Stacked. Drive roughens and warms the rim. Gray moves the filter curve, and Shift + gray adjusts resonance on the same curve. The Shift labels and diagrams follow the encoder colors.
+
+The engine uses fewer cycles in the tested six-voice cases. Virus keeps the +5 dB post-Drive trim from version 13. Existing presets, saved Volume, control ranges and Blue mode selection carry over. Back up your sounds first. A fresh installation adds eight factory sounds, which can need one more restart to appear. Existing sounds with the same names stay in place.
+
+Tested in the OP-1 Field 1.7.3+0 emulator with Open-Field 0.56 Base 85. The Blue click takes effect on a display update. The exact audio block can vary with scheduling. Physical-device and USB-audio timing remain unverified.
+
+See the [Virus manual](manuals/virus/manual.md). To roll back, restore [Virus 13](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/58cf764acd890424fc4efe3f163e289f14203f7a/packs/virus.pack) at `user/pk/virus.pack`, restart and check the saved mode and T2 Volume. Restore your matching sounds from backup if needed.
+
 ## Fret 22
 
 One Fret in the picker. Turn Blue for Attack and click Blue for strings. The 12 new factory sounds start with 22. Back up sounds first. Earlier Fret sounds can change. Fret Plus sounds are silent on 22 and need version 21. Save edits under new names. Keep version 21 for older sounds.

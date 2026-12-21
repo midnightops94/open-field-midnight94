@@ -18,7 +18,7 @@ Versions and file sizes below refer to this branch. Most installer listings foll
 | Organ | [10](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/organ.pack) | 167,018 |
 | Plonk | [14](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/plonk.pack) | 61,281 |
 | SID | [12](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/sid.pack) | 48,985 |
-| Virus | [13](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/virus.pack) | 28,486 |
+| Virus | [17](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/virus.pack) | 31,576 |
 | Wave | [27](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/wave.pack) | 198,393 |
 
 ### Effects
