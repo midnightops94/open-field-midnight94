@@ -1,6 +1,14 @@
 {
   "changes": [
     {
+      "version": 22,
+      "items": [
+        "One Fret in the picker. Turn Blue for Attack and click Blue for strings. The 12 new factory sounds start with 22.",
+        "Back up sounds first. Earlier Fret sounds can change. Fret Plus sounds are silent on 22 and need version 21.",
+        "Save edits under new names. Keep version 21 for older sounds."
+      ]
+    },
+    {
       "version": 21,
       "items": [
         "Choose Fret Plus for Attack on Blue. Click Blue to change strings independently of your touch.",

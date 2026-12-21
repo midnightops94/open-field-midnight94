@@ -2,6 +2,14 @@
 
 Four new effects, two rebuilt engines, and six effect updates.
 
+## Fret 22
+
+One Fret in the picker. Turn Blue for Attack and click Blue for strings. The 12 new factory sounds start with 22. Back up sounds first. Earlier Fret sounds can change. Fret Plus sounds are silent on 22 and need version 21. Save edits under new names. Keep version 21 for older sounds.
+
+Click Ochre for pickup type. Turn Gray for Mute and Orange for Amp. See the [Fret manual](manuals/fret/manual.md).
+
+The pack keeps the regular Fret name. Older files stay on disk. Fret 20 and the original Fret in 21 use different controls. Avoid resaving old sounds on 22 or new sounds on 21. To roll back, restore [Fret 21](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/7c68f903736347901e3a1e656cccda4b21f0a3c6/packs/fret.pack) at `user/pk/fret.pack` and your matching backup. Tested in the OP-1 Field 1.7.3+0 emulator.
+
 ## Ayahuasca 13
 
 Turn Fuzz to sweep through circuit voices and edge. Mix reaches full wet at 80. Turn past 80 for wider stereo movement. Use all four controls on the main panel. Master M1/M2 and individual FX Train wagon settings are supported. Back up sounds before updating. Version 12 settings load, but Mix is wetter and high Fuzz can change levels.

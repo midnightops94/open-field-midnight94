@@ -13,7 +13,7 @@ Versions and file sizes below refer to this branch. Most installer listings foll
 | Pack | Download version | Bytes |
 | --- | ---: | ---: |
 | Bark | [32](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/bark.pack) | 426,312 |
-| Fret | [21](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/fret.pack) | 439,203 |
+| Fret | [22](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/fret.pack) | 295,009 |
 | Optic | [31](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/optic.pack) | 162,654 |
 | Organ | [10](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/organ.pack) | 167,018 |
 | Plonk | [14](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/plonk.pack) | 61,281 |
@@ -42,7 +42,7 @@ Versions and file sizes below refer to this branch. Most installer listings foll
 
 **[Ayahuasca 13](manuals/ayahuasca/manual.md)** puts the full fuzz sweep on Ochre. Orange reaches full wet at 80 and widens the stereo motion above it. Use the direct download here for 13. The Open-Field installer lists a separately pinned version.
 
-**Fret 21** keeps Fret 20 sounds on their original controls. Choose [Fret Plus](manuals/fret/manual.md) from the synth picker to try the new layout. Both choices are in one fret.pack.
+**[Fret 22](manuals/fret/manual.md)** has one Fret entry. Turn Blue for Attack and click Blue for strings. Choose a factory sound beginning with 22 to try the new controls.
 
 **Wagon support:** Ayahuasca, Cube, Pong, Room, Skatter, Split, Squash and Syrup show their own controls in compatible hosts and keep settings separate by instance. The Wagon release was tested with Insert 17 and FX Train 33.
 
@@ -61,7 +61,7 @@ The Open-Field catalog supplies the files beside Optic and Wave when their listi
 
 All 20 current packs are in [packs/](packs/), including Optic 31. Its eight companion files are unchanged and available in [companions/optic-3/](companions/optic-3/).
 
-**Updating Bark or Fret?** Back up the old packs and any saved sounds before replacing them. [Bark 32](manuals/bark/manual.md) needs Base 65 or later. Existing presets keep their saved T2 Volume. Bark 31 plays 140B sounds as Mk V, so avoid resaving them in 31. Fret 20 sounds keep their controls. Fret Plus sounds require 21 or later. Do not resave them in 20. To return to the old versions, restore both your original packs and any backed-up sounds. [Previous stable snapshot](https://github.com/midnightops94/open-field-midnight94/tree/4f1bc926c0b9c0b1f7658d29f68dc0001b4659ee).
+**Updating Bark or Fret?** Back up the old packs and any saved sounds before replacing them. [Bark 32](manuals/bark/manual.md) needs Base 65 or later. Existing presets keep their saved T2 Volume. Bark 31 plays 140B sounds as Mk V, so avoid resaving them in 31. Older Fret sounds can change on 22. Fret Plus sounds are silent on 22. Use [Fret 21](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/7c68f903736347901e3a1e656cccda4b21f0a3c6/packs/fret.pack) to play them. Save edits under new names. To return to the old versions, restore both your original packs and any backed-up sounds. [Previous stable snapshot](https://github.com/midnightops94/open-field-midnight94/tree/4f1bc926c0b9c0b1f7658d29f68dc0001b4659ee).
 
 ## Starter sounds
 

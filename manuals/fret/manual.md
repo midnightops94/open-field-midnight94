@@ -1,41 +1,32 @@
 # Fret
 
-An electric-bass model for round fingerstyle, sharp pick attacks and slap. Move the pickup, swap strings and damp the notes for a tight pocket, or bring in fuzz for a bass line that takes the lead.
-
-![Fret on the Field display](screen.png)
+Fret 22 is an electric bass with one entry in the synth picker. Turn Blue to change how you play a note. Click Blue to change the strings while keeping the same attack.
 
 ## Open Fret
 
-`shift` + `T1`
+1. Choose a spare synth slot. Hold `shift` and press `T1`.
+2. Turn `blue` to **Fret** and confirm. Press `T1` to return to the bass.
+3. For a starting sound, hold `shift` and press a sound key. In the Fret folder, choose **22 P Round**.
 
-Choose **Fret** in the synth picker. Press `T1` to come back to the engine page.
-
-## Fret controls
-
-| Encoder | Turn | Click | Shift |
-| --- | --- | --- | --- |
-| `blue` | **Hand**: Move from thumb and finger to pick and slap. | **Strings:** Roundwound / Flatwound / Steel | – |
-| `ochre` | **Pickup**: Move the pickup from neck to bridge. | **Pickup:** Single Coil / Split Coil / Twin Coil | – |
-| `gray` | **Mute**: Increase damping and shorten notes. | **Mute:** Palm / Foam / Gate | – |
-| `orange` | **Amp**: Set how hard you drive the selected circuit. | **Amp:** DI / Fliptop / Fuzz | – |
-
-## Start here
-
-Start with **P Round**. Keep the pickup toward the neck and add a little Palm mute for a short, round bass that sits under chords. Switch to Fuzz when the bass needs to take the lead.
-
-## Play Fret Plus
-
-Save your current sound first. On a spare synth slot, use `shift` + `T1` and choose **Fret Plus**. This second choice lives in the same pack. Select **Fret** to play existing sounds with their original eight controls.
+## Shape the sound
 
 | Encoder | Turn | Click |
 | --- | --- | --- |
 | `blue` | Attack moves from thumb through fingers and pick to slap. | Choose Roundwound, Flatwound or Steel. |
-| `ochre` | Move the pickup from neck to bridge. | Choose Single, Split or Twin Coil. |
-| `gray` | Increase Mute through palm, foam and tight damping. | None |
-| `orange` | Sweep Amp from clean through driven to fuzz. | None |
+| `ochre` | Move the pickup from neck to bridge. | Choose Single Coil, Split Coil or Twin Coil. |
+| `gray` | Mute moves from light palm damping to a short, tight sound. | None |
+| `orange` | Amp moves from clean through driven to fuzz. | None |
 
-Play the same note after each Blue click. The new string and attack take effect at the next strike. Move the pickup as a note rings to hear the change immediately.
+Play the same low note after each Blue click to hear the new strings. Leave the string choice alone and turn Blue through its range. Each new strike uses the playing technique you set. Move the pickup while a note rings to hear the tone shift.
 
-## Keep older sounds
+## Try two sounds
 
-Back up fret.pack and your sounds before updating. Fret Plus saves under its own engine name. Save edits as new sounds. Fret 20 shows Fret Plus as unavailable and those sounds are silent. Do not resave them on 20. Reinstall 21 to play them again.
+For a short bass line, load **22 Foam Pocket**, move the pickup toward the neck and turn up Mute. For a sharper attack, try **22 J Bridge**, click Blue for Steel and turn up Amp.
+
+## Updating and rolling back
+
+Back up your sounds and pack first. The 12 new factory names start with **22**. Your old files stay on disk. Leave enough preset space for the new bank.
+
+- Fret 20 and the original Fret in 21 use different controls. Their sounds may play differently on 22.
+- Fret Plus saves from 21 are silent on 22. They need [Fret 21](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/7c68f903736347901e3a1e656cccda4b21f0a3c6/packs/fret.pack) to play.
+- Save new work under new names. Avoid resaving older sounds on 22 or new sounds on 21. To roll back, restore the 21 pack at `user/pk/fret.pack` and your matching backup.
