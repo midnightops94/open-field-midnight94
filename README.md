@@ -2,9 +2,10 @@
 
 Synth engines and stereo effects for the Teenage Engineering OP-1 Field, by `midnightops94`.
 
-**[Current releases: all 20 packs, version numbers and downloads](https://github.com/midnightops94/open-field-midnight94/tree/stable#current-stable-downloads)**
+**[Midnight94 4.0: all 29 packs, version numbers and downloads](https://github.com/midnightops94/open-field-midnight94/tree/stable#current-stable-downloads)**
 
 - [Open-Field installer](https://lap0573.github.io/open-field/)
+- [4.0 Quick Reference](https://github.com/midnightops94/open-field-midnight94/blob/stable/docs/Midnight94-4.0-Quick-Reference.pdf)
 - [Current release notes](https://github.com/midnightops94/open-field-midnight94/blob/stable/RELEASE-NOTES.md)
 - [Pack checksums and exact versions](https://github.com/midnightops94/open-field-midnight94/blob/stable/MANIFEST.json)
 

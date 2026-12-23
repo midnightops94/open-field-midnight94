@@ -1,24 +1,21 @@
 # Ayahuasca
+**Build 15**
 
-A stereo fuzz tremolo that makes held notes breathe, drift or break into hard chops. Pulse the volume, the tone or both, with more side-to-side movement as you turn up the depth.
+Make held notes breathe, sway and tear apart. Move from smooth stereo pulses to hard rhythmic chops, or step into the mangled fuzz of Wreck.
 
-![Ayahuasca on the Field display](screen.png)
+![Main display](screen.png)
 
-## Open Ayahuasca
+## Controls
 
-`shift` + `T3`
-
-Choose **Ayahuasca** in the effect picker. Press `T3` to come back to the effect page.
-
-## Encoder controls
-
-| Encoder | Turn | Click | Shift |
+| Encoder | Turn | Click / Hold | Shift |
 | --- | --- | --- | --- |
-| `blue` | **Rate**: Set how fast the pulse moves. | Free / Sync | **Turn:** Fine Rate in Free. Sync uses tempo divisions. |
-| `ochre` | **Fuzz**: Move from gentle color to heavy breakup. | **Smooth / Chop:** flowing pulse or hard gaps | – |
-| `gray` | **Pulse**: Set pulse depth and increase stereo motion. | Volume / Color / Both | – |
-| `orange` | **Mix**: Blend the dry and processed signal. | – | – |
+| Blue | **Rate** — Set pulse rate. | Free / Sync | Turn: Fine in Free. |
+| Ochre | **Fuzz** — Shape the breakup. | Smooth / Chop / Wreck | — |
+| Gray | **Pulse** — Set depth and stereo motion. | Volume / Color / Both | — |
+| Orange | **Mix** — Blend dry and effected audio. | — | — |
 
 ## Start here
 
-Start with **Smooth** and **Both**. For harder rhythmic gaps, choose Chop and raise Pulse. Try it on headphones to hear the stereo drift.
+Smooth and Chop retain the original sound. Wreck is a distinct mode: a brief dry handoff on a mode change is audible on some sustained sources.
+
+For installation, saved sounds and compatibility guidance, see the [Midnight94 4.0 Quick Reference](../../docs/Midnight94-4.0-Quick-Reference.pdf).

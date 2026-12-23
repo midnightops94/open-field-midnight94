@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 26,
+      "items": [
+        "Four selectable circuits: Valve, Diode, Starved and Transistor, with a wider range of breakup and supply sag.",
+        "Normalize the four circuit levels and expand Tone control; the larger pig reacts to drive and sag.",
+        "Independent Master M1/M2, two Train wagons and two Insert slots passed targeted emulator checks. Rapid extreme transitions leave little CPU margin."
+      ]
+    }
+  ]
+}

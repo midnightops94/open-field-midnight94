@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 5,
+      "items": [
+        "Stereo flanger with Free/Sync speed, Auto/Manual travel and a momentary Sonic accent on Gray hold.",
+        "Cockpit shows mode changes directly. Reduced visual shake; stock FX OFF overlay.",
+        "For standalone audition keep 9 dB input headroom, 12 dB for sustained high Thrust. Master cold recall can revert; stacked use unverified."
+      ]
+    }
+  ]
+}

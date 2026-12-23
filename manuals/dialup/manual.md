@@ -1,24 +1,21 @@
 # Dialup
+**Build 27**
 
-A broken-connection delay for grainy echoes, stuttering repeats and gaps you can play by hand. Tap Orange for a single drop or hold it to break up a sustained phrase in real time.
+Turn a phrase into the echo of a failing connection. Tap out rhythmic gaps or hold for repeating dropouts while the echoes crumble and skip.
 
-![Dialup on the Field display](screen.png)
+![Main display](screen.png)
 
-## Open Dialup
+## Controls
 
-`shift` + `T3`
-
-Choose **Dialup** in the effect picker. Press `T3` to come back to the effect page.
-
-## Encoder controls
-
-| Encoder | Turn | Click | Shift |
+| Encoder | Turn | Click / Hold | Shift |
 | --- | --- | --- | --- |
-| `blue` | **Damage**: Add packet loss and texture. | **Damage:** Fade / Retry | – |
-| `ochre` | **Time**: Set the repeat division. | **Dropouts:** Free / Sync | – |
-| `gray` | **Feedback**: Feed more signal back for longer repeats. | **Stereo:** Split / Linked | – |
-| `orange` | **Mix**: Blend dry and processed audio. | Tap for one dropout or hold to repeat. Release stops new gaps. | – |
+| Blue | **Damage** — Add packet loss and texture. | Fade / Retry | — |
+| Ochre | **Time** — Set the repeat division. | Free / Sync | — |
+| Gray | **Feedback** — Lengthen the repeats. | Split / Linked | — |
+| Orange | **Mix** — Blend the effect. | Tap: gap. Hold: repeat. | — |
 
 ## Start here
 
-Play a sustained sound with Mix above zero. In **Sync**, held gaps repeat at the Time division starting from the press, not from the tape downbeat. In **Free**, shorter Time is quicker, more Feedback makes gaps more frequent, and more Damage adds timing scatter. The modem breaks up visually as Damage rises.
+Play a phrase with Mix above zero; hold Orange to repeat gaps. The circle beside Mix lights while held, not a toggle.
+
+For installation, saved sounds and compatibility guidance, see the [Midnight94 4.0 Quick Reference](../../docs/Midnight94-4.0-Quick-Reference.pdf).

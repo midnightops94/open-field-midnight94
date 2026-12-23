@@ -1,6 +1,42 @@
 {
   "changes": [
     {
+      "version": 32,
+      "items": [
+        "Click Blue to cycle through six pianos, including the Wurlitzer 140B. Three new 140B sounds join the seven familiar presets.",
+        "Hold Shift and turn Gray for Mechanics. The noise burst shows how much key sound you add. Shift and Orange still set tremolo rate.",
+        "Back up Bark 31 and your sounds first. Saved levels can be louder than fresh presets. On 31 a 140B plays as Mk V. Avoid saving over it."
+      ]
+    },
+    {
+      "version": 31,
+      "items": [
+        "Smooth the metallic tick at key release across all piano models and strike materials.",
+        "Attacks, held tone, amp voicings, presets, and controls are unchanged."
+      ]
+    },
+    {
+      "version": 30,
+      "items": [
+        "Balance the five piano models at the same Volume, with the largest lift on Mk I.",
+        "Metal keeps its hard strike without the extra pitch beating on tine, reed, and pad models. The upper Wurli has a little more reed edge."
+      ]
+    },
+    {
+      "version": 28,
+      "items": [
+        "Raise Bark output by 3 dB across all models and rigs.",
+        "Controls, presets, artwork and Drive voicings stay the same."
+      ]
+    },
+    {
+      "version": 27,
+      "items": [
+        "DI stays nearly clean. Suitcase adds rounder breakup, and Combo brings earlier midrange grit.",
+        "Drive 00 is unchanged. Saved sounds using Drive may sound different; presets and controls are unchanged."
+      ]
+    },
+    {
       "version": 26,
       "items": [
         "Five electric pianos, now featuring the Rhodes Mk V.",

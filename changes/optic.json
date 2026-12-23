@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 31,
+      "items": [
+        "Raise clean output by 6 dB. The lift tapers as Drive takes over to preserve full-Drive headroom.",
+        "Keep the same SFZ/WAV library and import workflow."
+      ]
+    },
+    {
       "version": 30,
       "items": [
         "Load SFZ instruments with up to 12 MiB of WAV data per instrument.",

@@ -1,6 +1,37 @@
 {
   "changes": [
     {
+      "version": 45,
+      "items": [
+        "Clean/Worn tape colors, Singles/Doubles/Comp, and 12/8/4-bit repeat textures.",
+        "New simplified table, amber Rally trail and broader stereo movement. Turn Table for pitch bends; Input controls the fresh feed while repeats ring out.",
+        "Reduce processing cost in stress cases without changing exact R4 sound; still keep heavy effect stacks light."
+      ]
+    },
+    {
+      "version": 42,
+      "items": [
+        "Master FX M1/M2 now save and recall separate settings for the four main controls.",
+        "Hold M1 or M2 and turn an encoder to save. Hold again to recall; release to return to your live settings.",
+        "Keeps the full effect screen and separate settings per instance in Insert 17 and FX Train 33."
+      ]
+    },
+    {
+      "version": 41,
+      "items": [
+        "Use the full effect screen in compatible Wagon hosts, including Insert 17 and FX Train 33.",
+        "Each instance keeps separate settings. Sound and standalone controls are unchanged."
+      ]
+    },
+    {
+      "version": 40,
+      "items": [
+        "Play straight 1/32 in Sync. The mid-blue Table readout is clearer.",
+        "Comp glows red; Singles and Doubles glow cool. The paddle stays solid through extreme Spin, and the arrow follows its direction.",
+        "Texture changes stay within the emulator callback budget on Instrument and Master."
+      ]
+    },
+    {
       "version": 33,
       "items": [
         "Tape is the default. In milliseconds mode, move Table for pitch swoops or hold Shift for fine timing.",

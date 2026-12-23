@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 2,
+      "items": [
+        "Stereo phaser with re-phased delay trails and Past/Present/Future character.",
+        "Free/Sync rate; park the sweep at zero. Revised wiper artwork and standard FX OFF overlay.",
+        "Instrument and Master M1/M2 cold recall checked; stacking combinations remain unverified."
+      ]
+    }
+  ]
+}

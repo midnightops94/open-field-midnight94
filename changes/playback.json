@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 6,
+      "items": [
+        "VHS tape colors, tracking instability, age and saturation; format-specific response.",
+        "Hold Ochre for tracking breakup; Shift Blue Rate and Gray Tone allow independent overrides. Hold Blue to relink the macros.",
+        "Wider extreme ranges without changing the default sound. Remove legacy homevideo.pack before installing to avoid save conflicts."
+      ]
+    }
+  ]
+}

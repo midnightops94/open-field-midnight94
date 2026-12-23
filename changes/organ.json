@@ -1,0 +1,23 @@
+{
+  "changes": [
+    {
+      "version": 10,
+      "items": [
+        "Reduce the rotary clock reservation from 16,000 to 12,000 cycles per block. Sound, controls and presets are unchanged."
+      ]
+    },
+    {
+      "version": 9,
+      "items": [
+        "Balance the factory presets individually. B3 Punch now opens the list; Chapel Air keeps its long swell."
+      ]
+    },
+    {
+      "version": 8,
+      "items": [
+        "Refine Drive blending and the stereo cabinet.",
+        "Smooth low-level crossover behavior."
+      ]
+    }
+  ]
+}

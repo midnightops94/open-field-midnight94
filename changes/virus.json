@@ -1,0 +1,25 @@
+{
+  "changes": [
+    {
+      "version": 17,
+      "items": [
+        "Shape changes the cell outline. Drive roughens the rim and turns it red.",
+        "Cutoff and Resonance share one response curve. Shift shows four color-matched diagrams.",
+        "Reduce oscillator processing cost. Keep the existing factory sounds, saved volume and Virus 13 output trim."
+      ]
+    },
+    {
+      "version": 13,
+      "items": [
+        "Raise output by 5 dB after Drive and rebalance factory levels, without changing Drive's tone curve."
+      ]
+    },
+    {
+      "version": 12,
+      "items": [
+        "Tame the hottest Drive settings.",
+        "Smooth held-note mode changes."
+      ]
+    }
+  ]
+}

@@ -1,24 +1,21 @@
 # Room
+**Build 24**
 
-A warm reverb with the feel of a small recording space. Move between a close mic sound and a soft room tail. Give the attack a little air with pre-delay, or keep the kick out of the wash with low cut.
+Give a dry drum hit the intimacy of a close studio mic, or let a chord settle into a warm room tail without losing its attack.
 
-![Room on the Field display](screen.png)
+![Main display](screen.png)
 
-## Open Room
+## Controls
 
-`shift` + `T3`
-
-Choose **Room** in the effect picker. Press `T3` to come back to the effect page.
-
-## Encoder controls
-
-| Encoder | Turn | Click | Shift |
+| Encoder | Turn | Click / Hold | Shift |
 | --- | --- | --- | --- |
-| `blue` | **Room**: Change the apparent size of the space. | **Mic:** Room / Close | – |
-| `ochre` | **Decay**: Set how long the room rings. | **Pre-delay:** Off / 20 ms / 40 ms | – |
-| `gray` | **Color**: Go from dark and warm to bright. | **Low Cut:** Off / On | – |
-| `orange` | **Mix**: Blend the dry signal and the room return. | – | – |
+| Blue | **Room** — Change the apparent size of the space. | Mic: Room / Close | — |
+| Ochre | **Decay** — Set how long the room rings. | Pre-delay: Off / 20 ms / 40 ms | — |
+| Gray | **Color** — Go from dark and warm to bright. | Low Cut: Off / On | — |
+| Orange | **Mix** — Blend the dry signal and the room return. | — | — |
 
 ## Start here
 
-Start with low Mix. On kick, try **Low Cut On** to keep the low end from lingering in the tail. On keys, start with 20 ms of pre-delay for some space before the room swells.
+Low Cut and Pre-delay start Off and affect the reverb only. For kick, try Low Cut first. For keys, try 20 ms to give the attack more space.
+
+For installation, saved sounds and compatibility guidance, see the [Midnight94 4.0 Quick Reference](../../docs/Midnight94-4.0-Quick-Reference.pdf).

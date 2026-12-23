@@ -1,6 +1,28 @@
 {
   "changes": [
     {
+      "version": 16,
+      "items": [
+        "Master FX M1/M2 now save and recall separate settings for the four main controls.",
+        "Hold M1 or M2 and turn an encoder to save. Hold again to recall; release to return to your live settings.",
+        "Keeps the full effect screen and separate settings per instance in Insert 17 and FX Train 33."
+      ]
+    },
+    {
+      "version": 15,
+      "items": [
+        "Use the full effect screen in compatible Wagon hosts, including Insert 17 and FX Train 33.",
+        "Each instance keeps separate settings. Sound and standalone controls are unchanged."
+      ]
+    },
+    {
+      "version": 14,
+      "items": [
+        "In Pump Free, lower Timing now speeds recovery as well as attack. There is no separate Recovery control.",
+        "Lid and Cushion stay. Tight, Glue and Pump Tempo are unchanged."
+      ]
+    },
+    {
       "version": 12,
       "items": [
         "In Pump Free, Shift and Blue click select a faster recovery that brings the beat back sooner."

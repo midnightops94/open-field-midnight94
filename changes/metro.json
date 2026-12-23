@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 4,
+      "items": [
+        "Feedback tunnel with Free/Sync time and playable Rush via Gray hold.",
+        "Rush uses the played source and adds guarded feedback even at low Mix, then releases back to the original controls.",
+        "Keep monitor low and at least 6 dB input headroom for dense material; standalone use tested."
+      ]
+    }
+  ]
+}
