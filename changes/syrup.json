@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 24,
+      "items": [
+        "Sixth-order Butterworth low-pass with responsive saturation and envelope movement.",
+        "Updated Freq, Res, Drive and Mix macros and pouring-bottle visual feedback. Existing saved patches can sound different from build 18."
+      ]
+    },
+    {
       "version": 18,
       "items": [
         "Master FX M1/M2 now save and recall separate settings for the four main controls.",

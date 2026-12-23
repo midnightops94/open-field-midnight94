@@ -1,6 +1,13 @@
 {
-  "name": "Midnight94 3.0",
+  "name": "Midnight94 4.0",
   "target": {
+    "open_field": "0.58",
+    "base": 88,
+    "loader": "N2",
+    "op_1_field_os": "1.7.3+0",
+    "base_bundled": false
+  },
+  "previous_release_target": {
     "open_field": "0.35",
     "base": 53,
     "loader": "N2",
@@ -27,6 +34,15 @@
       "sha256": "7c18e18b5fbeef600c27022b8c561680f340cc803561ef40ae7d718e7796843a",
       "path": "packs/fret.pack",
       "install": "user/pk/fret.pack",
+      "kind": "synth"
+    },
+    {
+      "id": "keyroom",
+      "version": 13,
+      "bytes": 1403084,
+      "sha256": "1649773f8aae025675877d6732bef9f4785eed93845cc13cbafb386beb67ec35",
+      "path": "packs/keyroom.pack",
+      "install": "user/pk/keyroom.pack",
       "kind": "synth"
     },
     {
@@ -69,6 +85,15 @@
       "kind": "synth"
     },
     {
+      "id": "tutti",
+      "version": 6,
+      "bytes": 127635,
+      "sha256": "26f091c8004ced72a2e4dd9d494456648abd2e5d996814ebb13f5a1d2e9fee87",
+      "path": "packs/tutti.pack",
+      "install": "user/pk/tutti.pack",
+      "kind": "synth"
+    },
+    {
       "id": "virus",
       "version": 17,
       "bytes": 31576,
@@ -89,12 +114,29 @@
     },
     {
       "id": "ampig",
-      "version": 17,
-      "bytes": 159490,
-      "sha256": "4da56a8e6cad43aa508065d943a4ad3e34fa79ffa635a6863cbc4f3003787774",
+      "version": 26,
+      "bytes": 190780,
+      "sha256": "e3203e65b8334ba3e06d0a4a816c9a766aabdddd8024c97b6a3fce66596046c3",
       "path": "packs/ampig.pack",
       "install": "user/pk/ampig.pack",
-      "source": "source/main/extra/ampig",
+      "kind": "effect"
+    },
+    {
+      "id": "ayahuasca",
+      "version": 15,
+      "bytes": 81674,
+      "sha256": "3134220e212b9dfc58e19fcfe20c2dec1d952014b74834391fe0136e3e45e3df",
+      "path": "packs/ayahuasca.pack",
+      "install": "user/pk/ayahuasca.pack",
+      "kind": "effect"
+    },
+    {
+      "id": "contact",
+      "version": 1,
+      "bytes": 57103,
+      "sha256": "0297ff931141dcfb0bfb39a6ab52facee6962ddb8ab8fdbca8e5bdf8661652bd",
+      "path": "packs/contact.pack",
+      "install": "user/pk/contact.pack",
       "kind": "effect"
     },
     {
@@ -107,22 +149,76 @@
       "kind": "effect"
     },
     {
+      "id": "dialup",
+      "version": 27,
+      "bytes": 73101,
+      "sha256": "4d717559cade5f9669f5b3d6e76afb77a80a1c489700bb2087ec21bef4ec816a",
+      "path": "packs/dialup.pack",
+      "install": "user/pk/dialup.pack",
+      "kind": "effect"
+    },
+    {
+      "id": "flyby",
+      "version": 5,
+      "bytes": 112592,
+      "sha256": "8dcae33f738f7fc6df101c2769edc6f1ed38022cc5ab1474e3f033cbb5e4da49",
+      "path": "packs/flyby.pack",
+      "install": "user/pk/flyby.pack",
+      "kind": "effect"
+    },
+    {
+      "id": "metro",
+      "version": 4,
+      "bytes": 58634,
+      "sha256": "3d8651eec66877d886596a59a93d229e188241d6c2e00dba9e2e8cf10f94575a",
+      "path": "packs/metro.pack",
+      "install": "user/pk/metro.pack",
+      "kind": "effect"
+    },
+    {
       "id": "orbit",
-      "version": 25,
-      "bytes": 59574,
-      "sha256": "eb0f8e0b17d1da13623419afb023cfa250f4c91f53db2d2232f32f5af990355a",
+      "version": 31,
+      "bytes": 26006,
+      "sha256": "d767a10e51470db18e275428122f2e0f75025889e1943a23321cfe7375e2ecb1",
       "path": "packs/orbit.pack",
       "install": "user/pk/orbit.pack",
       "kind": "effect"
     },
     {
+      "id": "outpost",
+      "version": 13,
+      "bytes": 79539,
+      "sha256": "e0b9f7af0162b016d3a5f65d952006e6c266a99776354e752416203bef1068bb",
+      "path": "packs/outpost.pack",
+      "install": "user/pk/outpost.pack",
+      "kind": "effect"
+    },
+    {
+      "id": "playback",
+      "version": 6,
+      "bytes": 47455,
+      "sha256": "37e4c548a5eeae3eb28310a12944425f99984050c41cc810cc62b90e9fdf4031",
+      "path": "packs/playback.pack",
+      "install": "user/pk/playback.pack",
+      "kind": "effect"
+    },
+    {
       "id": "pong",
-      "version": 42,
-      "bytes": 334771,
-      "sha256": "903e383a872088eaeb3bc5d4ea8fa79cf26374c6b80e32987be351bf503800c5",
+      "version": 45,
+      "bytes": 338829,
+      "sha256": "e3e5c07fb1551252f2493ba57a4109cd9d0653961b311dd981047732273eb915",
       "path": "packs/pong.pack",
       "install": "user/pk/pong.pack",
       "kind": "effect"
+    },
+    {
+      "id": "room",
+      "path": "packs/room.pack",
+      "install": "user/pk/room.pack",
+      "kind": "effect",
+      "version": 24,
+      "bytes": 457600,
+      "sha256": "6b155b4bf686ed561fdd4e11f9fe20cebce29549aa5f97b0269db4d09fcc29a0"
     },
     {
       "id": "skatter",
@@ -153,21 +249,12 @@
     },
     {
       "id": "syrup",
-      "version": 18,
-      "bytes": 232271,
-      "sha256": "f81207bfee01e12b740dc65584e9abc4899ef90e8561e0783d73d56762bc68e5",
+      "version": 24,
+      "bytes": 96757,
+      "sha256": "b20f5a2f487a10a64e19b3b8cea5dc1fc0ba3e5b06d641b2eadc577e6ac4aff2",
       "path": "packs/syrup.pack",
       "install": "user/pk/syrup.pack",
       "kind": "effect"
-    },
-    {
-      "id": "dialup",
-      "path": "packs/dialup.pack",
-      "install": "user/pk/dialup.pack",
-      "kind": "effect",
-      "version": 25,
-      "bytes": 50939,
-      "sha256": "b77d4e1a78674eeabd3f2df8bf37d683cebce47749a4ee5ea66658b78d2596d7"
     },
     {
       "id": "tremvelo",
@@ -179,22 +266,23 @@
       "sha256": "b4e87dc7c1841fb6ec4be1abd6d23da3bbe5d0a1c3bb315b9b62ada399a3f8be"
     },
     {
-      "id": "ayahuasca",
-      "path": "packs/ayahuasca.pack",
-      "install": "user/pk/ayahuasca.pack",
-      "kind": "effect",
-      "version": 12,
-      "bytes": 128073,
-      "sha256": "9f0af2370f542650402b05f91ad0752fe048e2b5faa7531de46205b676fbae0d"
+      "id": "wiper",
+      "version": 2,
+      "bytes": 50839,
+      "sha256": "0f579fdf5e77a56725afa359f8d2a89d36e39fd0e093b2d60cbc7691d72b06db",
+      "path": "packs/wiper.pack",
+      "install": "user/pk/wiper.pack",
+      "kind": "effect"
     },
     {
-      "id": "room",
-      "path": "packs/room.pack",
-      "install": "user/pk/room.pack",
-      "kind": "effect",
-      "version": 24,
-      "bytes": 457600,
-      "sha256": "6b155b4bf686ed561fdd4e11f9fe20cebce29549aa5f97b0269db4d09fcc29a0"
+      "id": "relay78",
+      "version": 25,
+      "bytes": 250981,
+      "sha256": "d71e16afe6f9d01381ffdb69ea6ff372fd5b0cd3577287113b722627149f3ec7",
+      "path": "packs/relay78.pack",
+      "install": "user/pk/relay78.pack",
+      "kind": "sequencer",
+      "minimum_base": 86
     }
   ],
   "companions": [
@@ -294,5 +382,6 @@
       "bytes": 2857100,
       "sha256": "723b7f2c4ac9b06c93e7d2a306280597ceb3330fad45d70d4841f5de4a8160e9"
     }
-  ]
+  ],
+  "previous_stable": "1334570703a2c5b1491710022a7bf1990d8f4e63"
 }

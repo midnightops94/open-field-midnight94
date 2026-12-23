@@ -1,6 +1,14 @@
 {
   "changes": [
     {
+      "version": 31,
+      "items": [
+        "Stereo chorus, ensemble and double modes with wide motion and Space macro.",
+        "Hold Ochre for a momentary Sling throw, returning to your chosen setting on release.",
+        "Tested single-wagon Train and two Insert slots; duplicated Train is over budget."
+      ]
+    },
+    {
       "version": 25,
       "items": [
         "High Space widens the chorus into the midrange without as much metallic edge. Dry audio is unchanged."

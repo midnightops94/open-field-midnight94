@@ -1,24 +1,21 @@
 # Cube
+**Build 15**
 
 A resonator that gives a dry sound a body of its own. Make a drum hit ring like a struck object, or sweep a sustained chord through vowel shapes that sound almost sung.
 
-![Cube on the Field display](screen.png)
+![Main display](screen.png)
 
-## Open Cube
+## Controls
 
-`shift` + `T3`
-
-Choose **Cube** in the effect picker. Press `T3` to come back to the effect page.
-
-## Encoder controls
-
-| Encoder | Turn | Click | Shift |
+| Encoder | Turn | Click / Hold | Shift |
 | --- | --- | --- | --- |
-| `blue` | **Shape**: Choose the resonator shape and sharpen its peaks. | **Mode:** Material / Vocal | – |
-| `ochre` | **Morph**: Move the resonances; explore vowel-like shapes in Vocal. | – | – |
-| `gray` | **Reso**: Set how sharply the resonances ring. | – | – |
-| `orange` | **Mix**: Blend the original and resonant sound. | – | – |
+| Blue | **Shape** — Choose the resonator shape and sharpen its peaks. | Mode: Material / Vocal | — |
+| Ochre | **Morph** — Move the resonances; explore vowel-like shapes in Vocal. | — | — |
+| Gray | **Reso** — Set how sharply the resonances ring. | — | — |
+| Orange | **Mix** — Blend the original and resonant sound. | — | — |
 
 ## Start here
 
-Try a held chord with moderate Reso. Click `blue` for Vocal and sweep Morph; Material is a better starting point when you want a percussion hit to ring like an object.
+Try a held chord with moderate Reso and sweep Morph in Vocal.
+
+For installation, saved sounds and compatibility guidance, see the [Midnight94 4.0 Quick Reference](../../docs/Midnight94-4.0-Quick-Reference.pdf).

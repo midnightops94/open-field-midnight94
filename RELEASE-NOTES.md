@@ -1,4 +1,151 @@
-# Midnight94 3.0
+# Midnight94 4.0
+
+Nine new devices and a set of reworked favorites for OP-1 Field. Includes the latest stable Bark, Fret, and Virus updates.
+
+## New in 4.0
+
+### Keyroom 13
+
+- Ten model keys engine spanning tines, reeds, clavinet and grand piano. Model-specific controls and picker.
+- Normalized output and default T2 Volume 50; previously saved volume remains unchanged.
+
+[Manual](manuals/keyroom/manual.md)
+
+### Tutti 6
+
+- Vintage string ensemble with continuous register blend, Bow, Tone and Ensemble. Five presets included.
+- New rocker switches; no extra shift view. Shift gives fine adjustment.
+- Native identity is Tutti, not Section. Remove the old section.pack to avoid a duplicate listing; old sounds are not automatically migrated.
+
+[Manual](manuals/tutti/manual.md)
+
+### Contact 1
+
+- Tune a synthetic voice into any sound, from airy articulation to alien transmission.
+- Hold Blue for pitch scan, Ochre for vowel scan or both together. Release to return to each setting.
+- Standalone Instrument and Master M1/M2 tested; simultaneous hosted combinations not established.
+
+[Manual](manuals/contact/manual.md)
+
+### Flyby 5
+
+- Stereo flanger with Free/Sync speed, Auto/Manual travel and a momentary Sonic accent on Gray hold.
+- Cockpit shows mode changes directly. Reduced visual shake; stock FX OFF overlay.
+- For standalone audition keep 9 dB input headroom, 12 dB for sustained high Thrust. Master cold recall can revert; stacked use unverified.
+
+[Manual](manuals/flyby/manual.md)
+
+### Metro 4
+
+- Feedback tunnel with Free/Sync time and playable Rush via Gray hold.
+- Rush uses the played source and adds guarded feedback even at low Mix, then releases back to the original controls.
+- Keep monitor low and at least 6 dB input headroom for dense material; standalone use tested.
+
+[Manual](manuals/metro/manual.md)
+
+### Outpost 13
+
+- Stereo echo and space texture with Free/Sync Span, Bloom, Trail and Mix.
+- Stock Sync typography and popup font, plus independent Master M1/M2 recall in tested configuration.
+- Outpost now has its own pack identity. Back up the old outpost.pack or plume.pack and saved settings, remove any legacy copies, install only 13, reselect Outpost and recreate the affected saved settings. Old Plume Master slots may open as bypassed Delay. Base 88 paired audio and display tests matched the previous sound and art, and direct M1/M2 live and cold recall passed. Duplicate Train/Insert placement is unverified.
+
+[Manual](manuals/outpost/manual.md)
+
+### Playback 6
+
+- VHS tape colors, tracking instability, age and saturation; format-specific response.
+- Hold Ochre for tracking breakup; Shift Blue Rate and Gray Tone allow independent overrides. Hold Blue to relink the macros.
+- Wider extreme ranges without changing the default sound. Remove legacy homevideo.pack before installing to avoid save conflicts.
+
+[Manual](manuals/playback/manual.md)
+
+### Wiper 2M
+
+- Stereo phaser with re-phased delay trails and Past/Present/Future character.
+- Free/Sync rate; park the sweep at zero. Revised wiper artwork and standard FX OFF overlay.
+- Instrument and Master M1/M2 cold recall checked; stacking combinations remain unverified.
+
+[Manual](manuals/wiper/manual.md)
+
+### Relay78 25
+
+- Perform drum patterns with family and pattern changes, Density and Swing, fills, A/B and Hold.
+- Cabinet UI with stronger labels and easier to read shift controls; goes in the Drum sequencer picker, not Synth.
+- Requires Base 86 or later. Base 88 emulator drum sequencing and independent active Master effect recall tested.
+
+[Manual](manuals/relay78/manual.md)
+
+## Updated effects
+
+### Ampig 26
+
+- Four selectable circuits: Valve, Diode, Starved and Transistor, with a wider range of breakup and supply sag.
+- Normalize the four circuit levels and expand Tone control; the larger pig reacts to drive and sag.
+- Independent Master M1/M2, two Train wagons and two Insert slots passed targeted emulator checks. Rapid extreme transitions leave little CPU margin.
+
+[Manual](manuals/ampig/manual.md)
+
+### Ayahuasca 15
+
+- Retain the original Smooth and Chop sounds, with a separate Ochre-click Wreck mode for mangled fuzz.
+- Vault artwork responds earlier across the macro controls; updated Master recall and UI.
+- Mode changes into and out of Wreck can have a short dry handoff.
+
+[Manual](manuals/ayahuasca/manual.md)
+
+### Dialup 27
+
+- New modem presentation with a visible hold cue beside Mix; hold Orange for repeating dropouts.
+- Underlying repeat and dropout sound preserved. Independent M1/M2 recall and tested single-wagon Insert behavior retained.
+
+[Manual](manuals/dialup/manual.md)
+
+### Orbit 31
+
+- Stereo chorus, ensemble and double modes with wide motion and Space macro.
+- Hold Ochre for a momentary Sling throw, returning to your chosen setting on release.
+- Tested single-wagon Train and two Insert slots; duplicated Train is over budget.
+
+[Manual](manuals/orbit/manual.md)
+
+### Pong 45 R5
+
+- Clean/Worn tape colors, Singles/Doubles/Comp, and 12/8/4-bit repeat textures.
+- New simplified table, amber Rally trail and broader stereo movement. Turn Table for pitch bends; Input controls the fresh feed while repeats ring out.
+- Reduce processing cost in stress cases without changing exact R4 sound; still keep heavy effect stacks light.
+
+[Manual](manuals/pong/manual.md)
+
+### Syrup 24
+
+- Sixth-order Butterworth low-pass with responsive saturation and envelope movement.
+- Updated Freq, Res, Drive and Mix macros and pouring-bottle visual feedback. Existing saved patches can sound different from build 18.
+
+[Manual](manuals/syrup/manual.md)
+
+## Recent synth updates already in stable
+
+- **Bark 32:** Six electric pianos including Wurlitzer 140B, Mechanics and tactile Shift visualizations. Existing saved volumes remain unchanged.
+- **Fret 22:** One bass engine in the picker, simplified Attack/Pickup/Mute/Amp controls and separate string selection. Legacy sounds may sound different; Fret Plus sounds need version 21.
+- **Virus 17:** Updated cell art, graphic Shift controls and shared Cutoff/Resonance curve; retains the +5 dB output lift from version 13.
+
+## Installation and compatibility
+
+Use Open-Field separately. Base 88 / Open-Field 0.58 is recommended for the complete set; Relay78 requires Base 86 or later. These release packs were individually evaluated in the 1.7.3+0 emulator on their indicated compatible bases; the entire set and all possible FX stacks have not been tested as one hardware configuration. Do not assume arbitrary Train/Insert or duplicate placement is safe. Leave available processing and audio headroom. Flyby's cold Master recall remains unqualified; see its manual. Built-in presets and saved sounds can differ when you update an engine, and some old settings may not transfer automatically.
+
+Before updating, back up packs, sounds, and relevant companion folders. Remove old private trial aliases (Section, Chatter, Home Video, Plume) when installing their successors, not their saved-sound folders. Never install two aliases of the same device. Existing stock effects are not replaced by this release. No firmware or Base pack is included.
+
+Organ, Plonk, Optic, SID, Wave, Cube, Room, Skatter, Split, Squash and Tremvelo remain on their current stable builds. Their companion files are unchanged.
+
+- [Installation and current downloads](README.md#install)
+- [4.0 Quick Reference](docs/Midnight94-4.0-Quick-Reference.pdf)
+- [Exact manifest](MANIFEST.json)
+- [Immutable 3.0 + subsequent stable rollback](https://github.com/midnightops94/open-field-midnight94/tree/1334570703a2c5b1491710022a7bf1990d8f4e63)
+- Installer catalog changes require independent upstream review. Until then, use the direct stable pack files.
+
+---
+
+# Archived Midnight94 3.0 and earlier notes
 
 Four new effects, two rebuilt engines, and six effect updates.
 

@@ -1,6 +1,14 @@
 {
   "changes": [
     {
+      "version": 15,
+      "items": [
+        "Retain the original Smooth and Chop sounds, with a separate Ochre-click Wreck mode for mangled fuzz.",
+        "Vault artwork responds earlier across the macro controls; updated Master recall and UI.",
+        "Mode changes into and out of Wreck can have a short dry handoff."
+      ]
+    },
+    {
       "version": 12,
       "items": [
         "Master FX M1/M2 now save and recall separate settings for the four main controls.",

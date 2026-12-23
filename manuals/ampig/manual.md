@@ -1,24 +1,21 @@
 # Ampig
+**Build 26**
 
-An amp drive that reacts to how hard you hit it. Lean in for valve grit or starved breakup; with Sag up, the sound buckles under a hard strike and swells back as the circuit recovers.
+Play softly for sweet breakup, then dig in to make the supply sag and cough. Four amp circuits range from warm valves to raw transistor rasp.
 
-![Ampig on the Field display](screen.png)
+![Main display](screen.png)
 
-## Open Ampig
+## Controls
 
-`shift` + `T3`
-
-Choose **Ampig** in the effect picker. Press `T3` to come back to the effect page.
-
-## Encoder controls
-
-| Encoder | Turn | Click | Shift |
+| Encoder | Turn | Click / Hold | Shift |
 | --- | --- | --- | --- |
-| `blue` | **Drive**: Push the input into saturation. | **Circuit:** Valve / Diode / Starved | – |
-| `ochre` | **Sag**: Deepen the supply collapse. | **Recover:** Flow / Fast / Slow | – |
-| `gray` | **Tone**: Darken or brighten the wet speaker response. | – | – |
-| `orange` | **Mix**: Blend the dry and driven signals. | – | – |
+| Blue | **Drive** — Push into breakup. | Valve / Diode / Starved / Transistor | — |
+| Ochre | **Sag** — Deepen supply collapse. | Recover: Flow / Fast / Slow | — |
+| Gray | **Tone** — Shape speaker response. | — | — |
+| Orange | **Mix** — Blend dry and driven signals. | — | — |
 
 ## Start here
 
-Start in Valve with low Sag. Play softly, then hit harder as you raise Sag. Back off Mix to keep the original attack underneath the breakup.
+Compare Valve and Starved using the same phrase. Leave headroom. Extreme rapid transitions leave little CPU margin.
+
+For installation, saved sounds and compatibility guidance, see the [Midnight94 4.0 Quick Reference](../../docs/Midnight94-4.0-Quick-Reference.pdf).

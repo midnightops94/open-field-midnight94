@@ -1,6 +1,14 @@
 {
   "changes": [
     {
+      "version": 45,
+      "items": [
+        "Clean/Worn tape colors, Singles/Doubles/Comp, and 12/8/4-bit repeat textures.",
+        "New simplified table, amber Rally trail and broader stereo movement. Turn Table for pitch bends; Input controls the fresh feed while repeats ring out.",
+        "Reduce processing cost in stress cases without changing exact R4 sound; still keep heavy effect stacks light."
+      ]
+    },
+    {
       "version": 42,
       "items": [
         "Master FX M1/M2 now save and recall separate settings for the four main controls.",

@@ -1,6 +1,6 @@
 # Build and verify
 
-The 3.0 packs are distributed as checksum-verified artifacts. The source trees and rebuild commands below describe the previous release snapshot; do not use them to claim byte-for-byte reproduction of the 3.0 updates. See MANIFEST.json for current pack identities. The original install archives are historical snapshots.
+The 4.0 packs are distributed as checksum-verified artifacts. The source trees and rebuild commands below describe older release snapshots; do not use them to claim byte-for-byte reproduction of the 4.0 updates. See MANIFEST.json for exact current pack identities and README.md for the recommended install base. The original install archives are historical snapshots.
 
 # Build the release packs
 

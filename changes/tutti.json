@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 6,
+      "items": [
+        "Vintage string ensemble with continuous register blend, Bow, Tone and Ensemble. Five presets included.",
+        "New rocker switches; no extra shift view. Shift gives fine adjustment.",
+        "Native identity is Tutti, not Section. Remove the old section.pack to avoid a duplicate listing; old sounds are not automatically migrated."
+      ]
+    }
+  ]
+}

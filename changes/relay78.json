@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 25,
+      "items": [
+        "Perform drum patterns with family and pattern changes, Density and Swing, fills, A/B and Hold.",
+        "Cabinet UI with stronger labels and easier to read shift controls; goes in the Drum sequencer picker, not Synth.",
+        "Requires Base 86 or later. Base 88 emulator drum sequencing and independent active Master effect recall tested."
+      ]
+    }
+  ]
+}

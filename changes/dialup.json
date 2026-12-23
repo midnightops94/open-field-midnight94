@@ -1,6 +1,13 @@
 {
   "changes": [
     {
+      "version": 27,
+      "items": [
+        "New modem presentation with a visible hold cue beside Mix; hold Orange for repeating dropouts.",
+        "Underlying repeat and dropout sound preserved. Independent M1/M2 recall and tested single-wagon Insert behavior retained."
+      ]
+    },
+    {
       "version": 25,
       "items": [
         "Master FX M1/M2 now save and recall separate settings for the four main controls.",

@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 13,
+      "items": [
+        "Stereo echoes and space texture with Free/Sync Span, Bloom, Trail and Mix.",
+        "Stock Sync typography and popup font, clear independent Master M1/M2 live and cold recall in targeted emulator tests.",
+        "True Outpost identity; remove old outpost.pack or plume.pack, reselect Outpost and recreate affected saved settings."
+      ]
+    }
+  ]
+}

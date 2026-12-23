@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "version": 1,
+      "items": [
+        "Tune a synthetic voice into any sound, from airy articulation to alien transmission.",
+        "Hold Blue for pitch scan, Ochre for vowel scan or both together. Release to return to each setting.",
+        "Standalone Instrument and Master M1/M2 tested; simultaneous hosted combinations not established."
+      ]
+    }
+  ]
+}

@@ -1,24 +1,21 @@
 # Orbit
+**Build 31**
 
-A stereo chorus that keeps the note in focus. Move from soft doubling to a wide swirl with a gentler top end, or switch to Slip for a lopsided wobble.
+Turn one voice into a shimmering ensemble or a wide, slightly seasick double. Hold Drift to throw a phrase outward, then settle back into the groove.
 
-![Orbit on the Field display](screen.png)
+![Main display](screen.png)
 
-## Open Orbit
+## Controls
 
-`shift` + `T3`
-
-Choose **Orbit** in the effect picker. Press `T3` to come back to the effect page.
-
-## Encoder controls
-
-| Encoder | Turn | Click | Shift |
+| Encoder | Turn | Click / Hold | Shift |
 | --- | --- | --- | --- |
-| `blue` | **Speed**: Set how fast the chorus moves. | **Mod Shape:** Sine / Triangle / Slip | **Turn:** Depth. **Click:** While `shift` is held, swap Depth for fine Speed. |
-| `ochre` | **Drift**: Vary how differently the three voices move. | – | – |
-| `gray` | **Space**: Spread the outside voices around the center. | – | **Turn:** Lag. Offset the taps. |
-| `orange` | **Mix**: Blend dry and modulated signals. | – | **Turn:** Tone. Set wet brightness. |
+| Blue | **Speed** — Set motion rate. | Chorus / Ensemble / Double | — |
+| Ochre | **Drift** — Set motion and pitch travel. | Hold: Sling | — |
+| Gray | **Space** — Stereo width and delay spread. | — | — |
+| Orange | **Mix** — Blend and darken the wet sound. | — | — |
 
 ## Start here
 
-Choose Slip for an uneven wobble or Sine for smooth doubling. Raise Space on headphones, then check the sound in mono before using it across a whole mix.
+Hold Ochre for a momentary throw. Single Train and two Insert slots checked; duplicated Train is over budget.
+
+For installation, saved sounds and compatibility guidance, see the [Midnight94 4.0 Quick Reference](../../docs/Midnight94-4.0-Quick-Reference.pdf).

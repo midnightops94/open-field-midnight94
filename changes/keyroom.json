@@ -1,0 +1,11 @@
+{
+  "changes": [
+    {
+      "version": 13,
+      "items": [
+        "Ten model keys engine spanning tines, reeds, clavinet and grand piano. Model-specific controls and picker.",
+        "Normalized output and default T2 Volume 50; previously saved volume remains unchanged."
+      ]
+    }
+  ]
+}

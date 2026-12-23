@@ -1,24 +1,21 @@
 # Syrup
+**Build 24**
 
-A steep low-pass filter that sweeps bright sounds down to a rounded murmur. Let the cutoff sing with resonance, or drive the input for thicker breakup before the highs roll away.
+Pour a sixth-order Butterworth filter over bright sounds. Sweep from a clean, steep low-pass to resonant, saturated tones that respond to the music.
 
-![Syrup on the Field display](screen.png)
+![Main display](screen.png)
 
-## Open Syrup
+## Controls
 
-`shift` + `T3`
-
-Choose **Syrup** in the effect picker. Press `T3` to come back to the effect page.
-
-## Encoder controls
-
-| Encoder | Turn | Click | Shift |
+| Encoder | Turn | Click / Hold | Shift |
 | --- | --- | --- | --- |
-| `blue` | **Freq**: Set the low-pass cutoff. | – | – |
-| `ochre` | **Res**: Bring out the filter peak. | – | – |
-| `gray` | **Drive**: Saturate the signal before it hits the filter. | – | – |
-| `orange` | **Mix**: Blend between dry and filtered audio. | – | – |
+| Blue | **Freq** — Sweep the cutoff; bottle pours. | — | — |
+| Ochre | **Res** — Filter peak and syrup spread. | — | — |
+| Gray | **Drive** — Responsive saturation and heat. | — | — |
+| Orange | **Mix** — Blend dry and filter; melt butter. | — | — |
 
 ## Start here
 
-Start with low Drive for a clean filter sweep. Raise Res until the cutoff comes forward, then add Drive for weight before the highs roll away.
+Try a dark sweep with low Drive. Back up saved sounds; taper differs from build 18.
+
+For installation, saved sounds and compatibility guidance, see the [Midnight94 4.0 Quick Reference](../../docs/Midnight94-4.0-Quick-Reference.pdf).
