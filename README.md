@@ -2,7 +2,7 @@
 
 Synths, stereo effects and a drum sequencer by [midnight94](https://github.com/midnightops94/open-field-midnight94) for **OP-1 Field 1.7.3+0**. Nine new devices, six reworked effects, and the recent Bark, Fret and Virus updates come together with the existing collection.
 
-[Open-Field installer](https://lap0573.github.io/open-field/) · [4.0 Quick Reference](docs/Midnight94-4.0-Quick-Reference.pdf) · [Release notes](RELEASE-NOTES.md) · [Exact files](MANIFEST.json) · [3.0 archive](docs/Midnight94-3.0-Quick-Reference.pdf)
+[Open-Field installer](https://lap0573.github.io/open-field/) · [4.0 online device guide and manuals](https://midnightops94.github.io/open-field-midnight94/) · [4.0 Quick Reference](docs/Midnight94-4.0-Quick-Reference.pdf) · [Release notes](RELEASE-NOTES.md) · [Exact files](MANIFEST.json) · [3.0 archive](docs/Midnight94-3.0-Quick-Reference.pdf)
 
 ## Current stable downloads
 
