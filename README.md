@@ -37,7 +37,7 @@ These 29 packs are the current direct downloads. Open-Field catalog updates may 
 | Orbit | [31](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/orbit.pack) | 26,006 | [Open](manuals/orbit/manual.md) |
 | Outpost | [13](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/outpost.pack) | 79,539 | [Open](manuals/outpost/manual.md) |
 | Playback | [6](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/playback.pack) | 47,455 | [Open](manuals/playback/manual.md) |
-| Pong | [45 R5](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/pong.pack) | 338,829 | [Open](manuals/pong/manual.md) |
+| Pong | [46 R1](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/pong.pack) | 337,797 | [Open](manuals/pong/manual.md) |
 | Room | [24](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/room.pack) | 457,600 | [Open](manuals/room/manual.md) |
 | Skatter | [16](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/skatter.pack) | 154,477 | [Open](manuals/skatter/manual.md) |
 | Split | [12](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/stable/packs/split.pack) | 60,009 | [Open](manuals/split/manual.md) |

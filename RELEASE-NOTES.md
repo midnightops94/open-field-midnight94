@@ -2,6 +2,14 @@
 
 Nine new devices and a set of reworked favorites for OP-1 Field. Includes the latest stable Bark, Fret, and Virus updates.
 
+## Pong 46 R1 — FX OFF hotfix
+
+- FX OFF now cuts the existing repeats with a short, click-free fade.
+- Turn Input to zero to stop feeding new audio into Pong while its existing repeats ring out.
+- The delay controls, Line Touch table artwork and sound remain unchanged.
+
+[Manual](manuals/pong/manual.md) · [Exact B45 R5 rollback](https://raw.githubusercontent.com/midnightops94/open-field-midnight94/e9fe3ec0b177d27cbf07bb06160f8c5095d0c4ed/packs/pong.pack)
+
 ## New in 4.0
 
 ### Keyroom 13
