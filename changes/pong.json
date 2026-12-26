@@ -1,6 +1,14 @@
 {
   "changes": [
     {
+      "version": 46,
+      "items": [
+        "FX OFF now fades and cuts the existing delay repeats instead of leaving the old tail ringing.",
+        "Turn Input to zero when you want the musical spillover: new feed stops while existing repeats ring out.",
+        "Same controls, Line Touch table artwork and delay character."
+      ]
+    },
+    {
       "version": 45,
       "items": [
         "Clean/Worn tape colors, Singles/Doubles/Comp, and 12/8/4-bit repeat textures.",
